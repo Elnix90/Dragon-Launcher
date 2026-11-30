@@ -127,7 +127,7 @@ object UiSettingsStore : MapSettingsStore() {
 			title = R.string.line_preview_snap_to_action,
 			description = R.string.line_preview_snap_to_action_description,
 			icon = R.drawable.flash_auto,
-			default = false
+			default = true
 		)
 
 	@SettingKey
@@ -136,7 +136,7 @@ object UiSettingsStore : MapSettingsStore() {
 			title = R.string.animation_when_snapping,
 			description = R.string.animation_when_snapping_desc,
 			icon = R.drawable.animation,
-			default = false
+			default = true
 		)
 
 	@SettingKey
