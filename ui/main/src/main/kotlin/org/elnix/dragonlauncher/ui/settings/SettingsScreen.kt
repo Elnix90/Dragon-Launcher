@@ -208,11 +208,6 @@ fun SettingsScreen(
 					.fillMaxSize()
 					.verticalScroll(rememberScrollState())
 			) {
-				val showGoogleLockDownWarning by DebugSettingsStore.showGoogleLockDownWarning.asState()
-				if (GoogleWarningManager.showWarning() && showGoogleLockDownWarning && ctx.getBuildType() != VersionsUtils.BuildType.playstore) {
-					GoogleWarningReminder()
-				}
-
 				val showBetaVersionWarning by viewModel.showBetaVersionWarning.collectAsState()
 				AnimatedVisibility(showBetaVersionWarning) {
 					BetaVersionWarning(BetaVersionType.App)
@@ -267,6 +262,11 @@ fun SettingsScreen(
 					AnimatedVisibility(isDebugModeEnabled) {
 						RouteItem(NavigationRoute.Debug)
 					}
+				}
+
+				val showGoogleLockDownWarning by DebugSettingsStore.showGoogleLockDownWarning.asState()
+				if (GoogleWarningManager.showWarning() && showGoogleLockDownWarning && ctx.getBuildType() != VersionsUtils.BuildType.playstore) {
+					GoogleWarningReminder()
 				}
 
 				DragonSettingsGroup(R.string.about) {
