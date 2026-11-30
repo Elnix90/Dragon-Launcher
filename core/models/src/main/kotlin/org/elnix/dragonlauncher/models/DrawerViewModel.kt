@@ -121,7 +121,12 @@ class DrawerViewModel
 				results = results,
 				autoOpenSingleMatch = autoOpenSingleMatch,
 				disableAutoLaunchWhenFirstCharIs = disableAutoLaunchWhenFirstCharIs,
-				labelOf = { it.label }
+				labelOf = { it.label },
+				aliasesOf = { app ->
+					appOverrideManager.appOverrides.value[app.key]
+						?.aliases
+						.orEmpty()
+				}
 			)
 
 		fun reloadApps(): Job =

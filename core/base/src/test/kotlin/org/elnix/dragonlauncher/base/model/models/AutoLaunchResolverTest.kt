@@ -19,8 +19,12 @@ class AutoLaunchResolverTest {
 		query: String,
 		results: List<String>,
 		autoOpenSingleMatch: Boolean = true,
-		disableAutoLaunchWhenFirstCharIs: String = ""
-	): String? = resolver.resolve(query, results, autoOpenSingleMatch, disableAutoLaunchWhenFirstCharIs) { it }
+		disableAutoLaunchWhenFirstCharIs: String = "",
+		aliases: Map<String, List<String>> = emptyMap()
+	): String? =
+		resolver.resolve(query, results, autoOpenSingleMatch, disableAutoLaunchWhenFirstCharIs, { it }) {
+			aliases[it].orEmpty()
+		}
 
 	@Test
 	fun `exact match launches even when fuzzy matches exist`() {
@@ -80,6 +84,11 @@ class AutoLaunchResolverTest {
 	@Test
 	fun `duplicate exact labels do not launch`() {
 		assertNull(resolve("chronal", listOf("Chronal", "Chronal")))
+	}
+
+	@Test
+	fun `alias match makes an exact app match ambiguous`() {
+		assertNull(resolve("App B", listOf("App A", "App B"), aliases = mapOf("App A" to listOf("App B"))))
 	}
 
 	@Test

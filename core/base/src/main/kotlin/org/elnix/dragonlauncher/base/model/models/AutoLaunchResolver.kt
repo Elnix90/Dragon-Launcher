@@ -18,7 +18,8 @@ class AutoLaunchResolver(
 		results: List<T>,
 		autoOpenSingleMatch: Boolean,
 		disableAutoLaunchWhenFirstCharIs: String,
-		labelOf: (T) -> String
+		labelOf: (T) -> String,
+		aliasesOf: (T) -> Iterable<String>
 	): T? {
 		if (!autoOpenSingleMatch) return null
 		if (query.isEmpty()) return null
@@ -32,12 +33,16 @@ class AutoLaunchResolver(
 		// original behavior: a single match (even a fuzzy one) launches
 		if (results.size == 1) return results.first()
 
-		val normalizedLabels = results.map { normalizer.normalize(labelOf(it)) }
+		val normalizedLabels =
+			results.map { result ->
+				(labelOf(result).let(::listOf) + aliasesOf(result))
+					.map(normalizer::normalize)
+			}
 		val tiers =
 			listOf(
-				results.filterIndexed { index, _ -> normalizedLabels[index] == normalizedQuery },
-				results.filterIndexed { index, _ -> normalizedLabels[index].startsWith(normalizedQuery) },
-				results.filterIndexed { index, _ -> normalizedQuery in normalizedLabels[index] }
+				results.filterIndexed { index, _ -> normalizedLabels[index].any { it == normalizedQuery } },
+				results.filterIndexed { index, _ -> normalizedLabels[index].any { it.startsWith(normalizedQuery) } },
+				results.filterIndexed { index, _ -> normalizedLabels[index].any { normalizedQuery in it } }
 			)
 
 		// tiers are nested (exact ⊆ prefix ⊆ substring): the first non-empty tier decides
