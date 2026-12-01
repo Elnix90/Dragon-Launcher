@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastRoundToInt
 import androidx.graphics.shapes.Morph
+import androidx.graphics.shapes.RoundedPolygon
 import io.github.elnix90.shared.ui.animation.bouncySpec
 import io.github.elnix90.shared.ui.base.animation.MorphPolygonShape
 import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
@@ -91,7 +92,11 @@ fun UsageStatsCard(
 	}
 }
 
-private fun newShape() = randomShapesSelection.random()
+private fun newShape(current: RoundedPolygon?): RoundedPolygon = if (current != null) {
+	randomShapesSelection.filterNot { it == current }.random()
+} else {
+	randomShapesSelection.random()
+}
 
 @Composable
 private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
@@ -100,11 +105,11 @@ private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 		revolutionCountAnimation.animateTo(1f, tween(3000))
 	}
 
-	var currentShape by remember { mutableStateOf(newShape().normalized()) }
-	var nextShape by remember { mutableStateOf(newShape().normalized()) }
+	var currentShape by remember { mutableStateOf(newShape(null)) }
+	var nextShape by remember { mutableStateOf(newShape(currentShape)) }
 
 	val morphProgress = remember { Animatable(0f) }
-	val morph = remember(currentShape, nextShape) { Morph(currentShape, nextShape) }
+	val morph = remember(currentShape, nextShape) { Morph(currentShape.normalized(), nextShape.normalized()) }
 
 	val shape = remember(morph, morphProgress.value) {
 		MorphPolygonShape(morph, morphProgress.value)
@@ -119,14 +124,15 @@ private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 			launch { rotationSpeedModifier.animateTo(3f, tween(2000)) }
 			launch { scaleModifier.animateTo(0.8f, bouncySpec()) }
 			launch {
-				morphProgress.animateTo(1f)
-				nextShape = currentShape
-				currentShape = newShape().normalized()
+				morphProgress.animateTo(1f, bouncySpec())
+				val nextNextShape = newShape(nextShape)
+				currentShape = nextShape
+				morphProgress.snapTo(0f)
+				nextShape = nextNextShape
 			}
 		} else {
 			launch { rotationSpeedModifier.animateTo(1f, tween(2000)) }
 			launch { scaleModifier.animateTo(1f, bouncySpec()) }
-			launch { morphProgress.animateTo(0f) }
 		}
 	}
 
