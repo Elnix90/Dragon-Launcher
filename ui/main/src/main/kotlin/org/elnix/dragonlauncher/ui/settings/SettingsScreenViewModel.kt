@@ -11,18 +11,21 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.elnix.dragonlauncher.base.utils.VersionsUtils.isBetaVersion
 import org.elnix.dragonlauncher.settings.stores.map.PrivateSettingsStore
+import org.elnix.dragonlauncher.usagestats.UsageStatsService
 import javax.inject.Inject
 
 @HiltViewModel
 class SettingsScreenViewModel
 	@Inject
 	constructor(
-		application: Application
+		application: Application,
+		usageStatsService: UsageStatsService
 	) : AndroidViewModel(application) {
 		var showLanguageSheet = mutableStateOf(false)
 
 		var showBottomSearch = mutableStateOf(false)
 		val textFieldState = TextFieldState()
+		val usageStats = usageStatsService.stats
 
 		private val hideBetaVersionWarning = PrivateSettingsStore.hideBetaVersionWarning.stateFlow(application, viewModelScope)
 		val showBetaVersionWarning = hideBetaVersionWarning

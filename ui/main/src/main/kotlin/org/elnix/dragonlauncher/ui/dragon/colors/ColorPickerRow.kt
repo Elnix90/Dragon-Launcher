@@ -16,7 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -43,7 +42,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
-import androidx.graphics.shapes.RoundedPolygon
 import io.github.elnix90.runtime.asMutableState
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.components.Spacer
@@ -73,36 +71,9 @@ import org.elnix.dragonlauncher.ktx.showToast
 import org.elnix.dragonlauncher.ktx.specifiedOrNull
 import org.elnix.dragonlauncher.ktx.toHexWithAlpha
 import org.elnix.dragonlauncher.settings.stores.map.ColorModesSettingsStore
+import org.elnix.dragonlauncher.ui.components.randomShapesSelection
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
-
-/**
- * A selection of shapes for the colorPicker that makes them pretty. not all of the [MaterialShapes] fit
- * The selected ones are more rounded and not spiky
- */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-private val colorPickerMaterialShapes: Set<RoundedPolygon> =
-	setOf(
-		MaterialShapes.Slanted,
-		MaterialShapes.Arrow,
-		MaterialShapes.Oval,
-		MaterialShapes.Pill,
-		MaterialShapes.Triangle,
-		MaterialShapes.Diamond,
-		MaterialShapes.Pentagon,
-		MaterialShapes.Gem,
-		MaterialShapes.Cookie4Sided,
-		MaterialShapes.Cookie7Sided,
-		MaterialShapes.Cookie9Sided,
-		MaterialShapes.Cookie12Sided,
-		MaterialShapes.SoftBurst,
-		MaterialShapes.Cookie12Sided,
-		MaterialShapes.Flower,
-		MaterialShapes.Clover4Leaf,
-		MaterialShapes.Sunny,
-		MaterialShapes.VerySunny,
-		MaterialShapes.Clover4Leaf
-	)
 
 /**
  * Color picker row
@@ -132,13 +103,13 @@ fun DragonGroupScope.ColorPickerRow(
 	var actualColor by remember(initialColorNotNull) { mutableStateOf(initialColorNotNull) }
 
 	var currentMode by ColorModesSettingsStore.colorPickerMode.asMutableState()
-	var previewBoxShape by remember { mutableStateOf(colorPickerMaterialShapes.random()) }
+	var previewBoxShape by remember { mutableStateOf(randomShapesSelection.random()) }
 
 	var showPicker by remember { mutableStateOf(false) }
 	LaunchedEffect(showPicker) {
 		if (showPicker) {
 			delay(50.milliseconds)
-			previewBoxShape = colorPickerMaterialShapes.random()
+			previewBoxShape = randomShapesSelection.random()
 		}
 	}
 

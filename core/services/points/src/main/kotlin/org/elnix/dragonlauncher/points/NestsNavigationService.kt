@@ -3,6 +3,7 @@ package org.elnix.dragonlauncher.points
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import org.elnix.dragonlauncher.usagestats.UsageStatsService
 
 interface NestsNavigationService {
 	/**
@@ -26,7 +27,8 @@ interface NestsNavigationService {
 }
 
 internal class NestsNavigationServiceImpl(
-	private val pointsService: PointsService
+	private val pointsService: PointsService,
+	private val usageStatsService: UsageStatsService
 ) : NestsNavigationService {
 	/**
 	 *  Navigation stack holding visited nest ids.
@@ -55,6 +57,7 @@ internal class NestsNavigationServiceImpl(
 		}
 
 		if (newNestId != _currentNestId.value) {
+			usageStatsService.recordNestOpened()
 			nestsStack.remove(newNestId)
 			nestsStack.add(newNestId)
 			_currentNestId.value = newNestId

@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
@@ -115,6 +116,20 @@ fun MainScreenOverlay(
 
 	val isAnyLiveNestActive = activeLevelIndex > 0
 
+	val recordedLiveNestDepth = remember { mutableIntStateOf(0) }
+	LaunchedEffect(isDragging, activeLevelIndex) {
+		if (!isDragging) {
+			recordedLiveNestDepth.intValue = 0
+		} else {
+			if (activeLevelIndex > recordedLiveNestDepth.intValue) {
+				for (depth in recordedLiveNestDepth.intValue + 1..activeLevelIndex) {
+					swipeService.recordLiveNestEntry(depth)
+				}
+			}
+			recordedLiveNestDepth.intValue = activeLevelIndex
+		}
+	}
+
 	val hoveredPoint =
 		liveNestControllersStack
 			.findLast { liveNestState ->
@@ -208,7 +223,7 @@ fun MainScreenOverlay(
 			isDragging = isDragging
 		) { firedPoint ->
 			// Hold & Run auto-fires mid-hold, so the cycle stage under the finger is what must fire.
-			swipeService.launchAction(pointsService.cycleStageAction.value ?: firedPoint.action)
+			swipeService.launchActionFromDrag(pointsService.cycleStageAction.value ?: firedPoint.action)
 		}
 
 	LaunchedEffect(hoveredPoint?.id, liveNestControllersStack.count { it.isActive }) {

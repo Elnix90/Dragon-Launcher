@@ -1193,4 +1193,22 @@
     <string name="point_detail_glow">Glow</string>
     <string name="point_detail_selected_glow">Selected glow</string>
     <string name="point_detail_stage_haptic">Stage haptic feedback</string>
+		<string name="usage_stats_title">Your stats</string>
+		<string name="usage_stats_desc">Launcher usage stats</string>
+		<string name="usage_stats_apps_launched">Apps opened</string>
+    <string name="usage_stats_apps_dragged">Apps opened by drag</string>
+    <string name="usage_stats_nests_opened">Nests opened</string>
+    <string name="usage_stats_live_nests">Live nest entries</string>
+    <string name="usage_stats_deepest_live_nest">Deepest live nest</string>
+    <string name="usage_stats_drawer_opens">App drawer opens</string>
+    <string name="usage_stats_completed_drags">Completed drags</string>
+    <string name="usage_stats_drag_distance">Approx. total drag distance</string>
+    <string name="usage_stats_drag_distance_value">%1$d dp</string>
+    <string name="usage_stats_turn_degrees">Total turn angle</string>
+    <string name="usage_stats_turn_degrees_value">%1$d°</string>
+    <string name="usage_stats_estimated_turns">Estimated turns / circles</string>
+    <string name="usage_stats_estimated_turns_value">%1$.1f</string>
+    <string name="usage_stats_current_nests">Current nests</string>
+    <string name="usage_stats_current_points">Current points</string>
+	<string name="usage_stats_revolutions_count">Total Revolutions</string>
 </resources>

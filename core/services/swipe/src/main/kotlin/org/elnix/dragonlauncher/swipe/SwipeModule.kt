@@ -13,6 +13,7 @@ import org.elnix.dragonlauncher.lifecycle.LifecycleService
 import org.elnix.dragonlauncher.points.NestsNavigationService
 import org.elnix.dragonlauncher.points.PointsService
 import org.elnix.dragonlauncher.shizuku.ShizukuService
+import org.elnix.dragonlauncher.usagestats.UsageStatsService
 import org.elnix.dragonlauncher.widgets.WidgetsService
 
 @Module
@@ -28,7 +29,8 @@ internal object SwipeModule {
 		appLaunchService: AppLaunchService,
 		appRepository: AppRepository,
 		shizukuService: ShizukuService,
-		lifecycleService: LifecycleService
+		lifecycleService: LifecycleService,
+		usageStatsService: UsageStatsService
 	): SwipeService = SwipeServiceImpl(
 		ctx = ctx,
 		nestsNavigationService = nestsNavigationService,
@@ -37,6 +39,7 @@ internal object SwipeModule {
 		appLaunchService = appLaunchService,
 		appRepository = appRepository,
 		shizukuService = shizukuService,
-		lifecycleService = lifecycleService
+		lifecycleService = lifecycleService,
+		usageStatsService = usageStatsService
 	)
 }
