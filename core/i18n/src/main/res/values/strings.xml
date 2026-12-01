@@ -1202,7 +1202,7 @@
     <string name="usage_stats_deepest_live_nest">Deepest live nest</string>
     <string name="usage_stats_drawer_opens">App drawer opens</string>
     <string name="usage_stats_completed_drags">Completed drags</string>
-    <string name="usage_stats_drag_distance">Approx. total drag distance</string>
+    <string name="usage_stats_drag_distance">Approx. total drag distance: </string>
     <string name="usage_stats_drag_distance_value">%1$d dp</string>
     <string name="usage_stats_turn_degrees">Total turn angle</string>
     <string name="usage_stats_turn_degrees_value">%1$d°</string>

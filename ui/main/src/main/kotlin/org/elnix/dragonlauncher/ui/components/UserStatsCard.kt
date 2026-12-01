@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,12 +40,14 @@ import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import io.github.elnix90.shared.ui.animation.bouncySpec
 import io.github.elnix90.shared.ui.base.animation.MorphPolygonShape
+import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.usagestats.UsageStats
+import kotlin.math.exp
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
@@ -87,7 +90,10 @@ fun UsageStatsCard(
 			horizontalAlignment = Alignment.CenterHorizontally
 		) {
 			RevolutionCountBox(stats.totalDragTurnDegrees)
-			OtherVariousInfosExpandable(stats, currentPoints, currentNests)
+			Spacer(20.dp)
+			TotalDragDistance(stats)
+			Spacer(5.dp)
+			OtherVariousInfosExpandable(currentPoints, currentNests)
 		}
 	}
 }
@@ -185,18 +191,61 @@ private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 	}
 }
 
+private fun asymptoticProgress(value: Long, scale: Double = 500_000.0): Float {
+	if (value <= 0L) return 0f
+	return (1.0 - exp(-value / scale)).toFloat().coerceIn(0f, 0.9999f)
+}
+
+@Composable
+private fun TotalDragDistance(stats: UsageStats) {
+	val dragAnimation = remember { Animatable(0f) }
+	LaunchedEffect(Unit) {
+		dragAnimation.animateTo(1f, tween(3000))
+	}
+
+	val animProgress = dragAnimation.value
+	val targetProgress = asymptoticProgress(stats.totalDragDistanceDp)
+
+	Row(
+		modifier = Modifier.fillMaxWidth(),
+		verticalAlignment = Alignment.CenterVertically,
+		horizontalArrangement = Arrangement.spacedBy(12.dp)
+	) {
+		Column(
+			verticalArrangement = Arrangement.spacedBy(8.dp),
+			modifier = Modifier.weight(1f)
+		) {
+			Text(
+				text = stringResource(R.string.usage_stats_drag_distance),
+				style = MaterialTheme.typography.labelMedium
+			)
+			LinearWavyProgressIndicator(
+				progress = { targetProgress * animProgress }
+			)
+		}
+		Box(
+			modifier = Modifier
+				.scale(0.85f + 0.15f * animProgress)
+				.clip(MaterialTheme.shapes.medium)
+				.background(MaterialTheme.colorScheme.primaryContainer)
+				.padding(horizontal = 12.dp, vertical = 6.dp),
+			contentAlignment = Alignment.Center
+		) {
+			Text(
+				text = (stats.totalDragDistanceDp * animProgress).toLong().toString(),
+				style = MaterialTheme.typography.labelLargeEmphasized,
+				color = MaterialTheme.colorScheme.onPrimaryContainer,
+				fontSize = 20.sp
+			)
+		}
+	}
+}
+
 @Composable
 private fun OtherVariousInfosExpandable(
-	stats: UsageStats,
 	currentPoints: Int,
 	currentNests: Int
 ) {
-	Row(
-		modifier = Modifier.fillMaxWidth()
-	) {
-		CurrentThing(R.string.usage_stats_drag_distance, stats.totalDragDistanceDp)
-	}
-
 	Row(
 		modifier = Modifier.fillMaxWidth()
 	) {
@@ -216,9 +265,20 @@ private fun RowScope.CurrentThing(title: Int, value: Number) {
 			text = "${stringResource(title)}: ",
 			style = MaterialTheme.typography.labelMedium
 		)
-		Text(
-			text = value.toString(),
-			style = MaterialTheme.typography.labelLargeEmphasized
-		)
+
+		Box(
+			modifier = Modifier
+				.clip(MaterialTheme.shapes.medium)
+				.background(MaterialTheme.colorScheme.primaryContainer)
+				.padding(horizontal = 12.dp, vertical = 6.dp),
+			contentAlignment = Alignment.Center
+		) {
+			Text(
+				text = value.toString(),
+				style = MaterialTheme.typography.labelLargeEmphasized,
+				color = MaterialTheme.colorScheme.onPrimaryContainer,
+				fontSize = 20.sp
+			)
+		}
 	}
 }
