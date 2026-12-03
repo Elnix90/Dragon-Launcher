@@ -11,6 +11,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.model.serializables.GlobalDraggingMode
 import org.elnix.dragonlauncher.swipe.SwipeService
+import org.elnix.dragonlauncher.usagestats.UsageStatsService
 import kotlin.time.Duration.Companion.seconds
 
 @HiltViewModel
@@ -18,7 +19,8 @@ import kotlin.time.Duration.Companion.seconds
 class BehaviorTabViewModel
 	@Inject
 	constructor(
-		private val swipeService: SwipeService
+		private val swipeService: SwipeService,
+		private val usageStatsService: UsageStatsService
 	) : ViewModel() {
 		val showPaddingBox = SettingFlow(false)
 		val showSecretButtonBox = SettingFlow(false)
@@ -42,4 +44,6 @@ class BehaviorTabViewModel
 				showSecretButtonBox.value = false
 			}
 		}
+
+		fun onDisableUsageState() = usageStatsService.resetStats()
 	}

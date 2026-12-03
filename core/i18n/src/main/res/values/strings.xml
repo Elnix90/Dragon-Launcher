@@ -1211,4 +1211,6 @@
     <string name="usage_stats_current_nests">Current nests</string>
     <string name="usage_stats_current_points">Current points</string>
 	<string name="usage_stats_revolutions_count">Total Revolutions</string>
+	<string name="enable_usage_stats">Enable usage stats</string>
+	<string name="enable_usage_stats_desc">If off, no usage stats will be displayed, collected, and all currently saved will be deleted, warning, there\'s no confirmation on that button!</string>
 </resources>

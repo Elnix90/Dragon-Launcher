@@ -122,6 +122,9 @@ fun BehaviorTab(
 				Setting(BehaviorSettingsStore.openRootNestEachTime)
 				Setting(BehaviorSettingsStore.createLiveNestByDefaultWhenCreatingOpenCircleNestPoint)
 				Setting(BehaviorSettingsStore.offScreenTimeout)
+				Setting(BehaviorSettingsStore.enableUsageStats) {
+					if (!it) viewModel.onDisableUsageState()
+				}
 			}
 
 			DragonSettingsGroup(R.string.padding) {

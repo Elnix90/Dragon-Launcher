@@ -142,6 +142,7 @@ import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.alphaMultiplier
 import org.elnix.dragonlauncher.models.PointsViewModel
 import org.elnix.dragonlauncher.models.SecurityViewModel
+import org.elnix.dragonlauncher.settings.stores.map.BehaviorSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.DebugSettingsStore
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.components.BetaVersionType
@@ -187,6 +188,7 @@ fun SettingsScreen(
 	val usageStats by viewModel.usageStats.collectAsStateWithLifecycle()
 	val points by pointsViewModel.pointsService.points.collectAsStateWithLifecycle()
 	val nests by pointsViewModel.pointsService.nests.collectAsStateWithLifecycle()
+	val enableUsageStats by BehaviorSettingsStore.enableUsageStats.asState()
 
 	var isDebugModeEnabled by DebugSettingsStore.debugEnabled.asMutableState()
 
@@ -215,12 +217,13 @@ fun SettingsScreen(
 					.fillMaxSize()
 					.verticalScroll(rememberScrollState())
 			) {
-				UsageStatsCard(
-					stats = usageStats,
-					currentPoints = points.size,
-					currentNests = nests.size
-				)
-
+				if (enableUsageStats) {
+					UsageStatsCard(
+						stats = usageStats,
+						currentPoints = points.size,
+						currentNests = nests.size
+					)
+				}
 				val showBetaVersionWarning by viewModel.showBetaVersionWarning.collectAsState()
 				AnimatedVisibility(showBetaVersionWarning) {
 					BetaVersionWarning(BetaVersionType.App)

@@ -9,10 +9,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.model.DragonJson
+import org.elnix.dragonlauncher.settings.stores.map.BehaviorSettingsStore
 import org.elnix.dragonlauncher.settings.stores.objects.UsageStatsSettingsStore
 
 private val USAGE_STATS_TAG = LogTag("UsageStats")
@@ -36,7 +38,7 @@ interface UsageStatsService {
 }
 
 internal class UsageStatsServiceImpl(
-	private val context: Context
+	private val ctx: Context
 ) : UsageStatsService {
 	private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 	private val events = Channel<UsageStatsEvent>(Channel.UNLIMITED)
@@ -44,10 +46,12 @@ internal class UsageStatsServiceImpl(
 
 	override val stats: StateFlow<UsageStats> = _stats.asStateFlow()
 
+	private val enableUsageStatsCollection = BehaviorSettingsStore.enableUsageStats.stateFlow(ctx, scope, SharingStarted.Eagerly)
+
 	init {
 		scope.launch {
 			_stats.value = UsageStatsJson.decode(
-				UsageStatsSettingsStore.jsonSetting.get(context),
+				UsageStatsSettingsStore.jsonSetting.get(ctx),
 				UsageStats()
 			)
 
@@ -57,7 +61,7 @@ internal class UsageStatsServiceImpl(
 
 				try {
 					UsageStatsJson.encode(updatedStats)?.let { encoded ->
-						UsageStatsSettingsStore.jsonSetting.set(context, encoded)
+						UsageStatsSettingsStore.jsonSetting.set(ctx, encoded)
 					}
 				} catch (e: CancellationException) {
 					throw e
@@ -69,32 +73,39 @@ internal class UsageStatsServiceImpl(
 	}
 
 	override fun recordAppLaunch(fromDrag: Boolean) {
+		if (!enableUsageStatsCollection.value) return
 		events.trySend(UsageStatsEvent.AppLaunch(fromDrag))
 	}
 
 	override fun recordNestOpened() {
+		if (!enableUsageStatsCollection.value) return
 		events.trySend(UsageStatsEvent.NestOpened)
 	}
 
 	override fun recordLiveNestEntry(depth: Int) {
+		if (!enableUsageStatsCollection.value) return
 		events.trySend(UsageStatsEvent.LiveNestEntered(depth))
 	}
 
 	override fun recordAppDrawerOpened() {
+		if (!enableUsageStatsCollection.value) return
 		events.trySend(UsageStatsEvent.AppDrawerOpened)
 	}
 
 	override fun recordDrag(distanceDp: Long, turnDegrees: Long) {
+		if (!enableUsageStatsCollection.value) return
 		if (distanceDp > 0L && turnDegrees >= 0L) {
 			events.trySend(UsageStatsEvent.DragCompleted(distanceDp, turnDegrees))
 		}
 	}
 
 	override fun replaceStats(stats: UsageStats) {
+		if (!enableUsageStatsCollection.value) return
 		events.trySend(UsageStatsEvent.Replace(stats.sanitized()))
 	}
 
 	override fun resetStats() {
+		if (!enableUsageStatsCollection.value) return
 		events.trySend(UsageStatsEvent.Replace(UsageStats()))
 	}
 
