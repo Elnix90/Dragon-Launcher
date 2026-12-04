@@ -1193,4 +1193,5 @@
     <string name="point_detail_glow">Glow</string>
     <string name="point_detail_selected_glow">Selected glow</string>
     <string name="point_detail_stage_haptic">Stage haptic feedback</string>
+	<string name="accept">Accept</string>
 </resources>
