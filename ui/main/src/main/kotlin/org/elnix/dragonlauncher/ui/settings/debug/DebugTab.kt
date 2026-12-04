@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +41,7 @@ import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.animation.Icon
 import io.github.elnix90.shared.ui.base.animation.rememberAnimatedIcon
+import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
@@ -48,30 +50,39 @@ import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
 import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.TextRow
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.Constants
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.dragonlauncher.base.utils.LifecycleUtils
+import org.elnix.dragonlauncher.base.utils.VersionsUtils.BuildType
+import org.elnix.dragonlauncher.base.utils.VersionsUtils.getBuildType
 import org.elnix.dragonlauncher.base.utils.detectSystemLauncher
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.getCurrentSignatures
 import org.elnix.dragonlauncher.ktx.hashSignature
 import org.elnix.dragonlauncher.ktx.showToast
+import org.elnix.dragonlauncher.models.SecurityViewModel
 import org.elnix.dragonlauncher.settings.AllStores
 import org.elnix.dragonlauncher.settings.stores.map.DebugSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.PrivateSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.UiSettingsStore
 import org.elnix.dragonlauncher.timer.AppTimerService
 import org.elnix.dragonlauncher.timer.OverlayReminderService
+import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.dialogs.OverlayPermissionDialog
 import org.elnix.dragonlauncher.ui.helpers.settings.RouteItem
 import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 import org.elnix.dragonlauncher.ui.warning.GoogleWarningManager
+import org.elnix.dragonlauncher.usagestats.UsageStats
 
 @SettingScreen(NavigationRoute.Debug::class)
 @Composable
-fun DebugTab(viewModel: DebugTabViewModel) {
+fun DebugTab(
+	viewModel: DebugTabViewModel,
+	securityViewModel: SecurityViewModel = activityViewModel()
+) {
 	val ctx = LocalContext.current
 	val focusManager = LocalFocusManager.current
 
@@ -88,6 +99,7 @@ fun DebugTab(viewModel: DebugTabViewModel) {
 	var showOverlayPermissionDialog by viewModel.showOverlayPermissionDialog
 	var packageQuery by viewModel.packageQuery
 	var customSystemPackage by viewModel.customSystemPackage
+	val usageStats by viewModel.usageStats.collectAsState()
 
 	SettingsScaffold(
 		title = stringResource(R.string.debug),
@@ -384,6 +396,25 @@ fun DebugTab(viewModel: DebugTabViewModel) {
 			}
 		}
 
+		DragonSettingsGroup(R.string.usage_stats_title) {
+			Button(
+				onClick = viewModel::resetUsageStats
+			) {
+				Text("Reset usage stats")
+			}
+			val signatureMatched by securityViewModel.signatureMatched.asState()
+
+			// Only display the editor on the version I only can build, to make it harder for cheaters.
+			// Still have that data on the backups, but it will maybe reduce a bit, and I want to keep
+			// it from there to allow people to easily switch phones
+			if (signatureMatched && ctx.getBuildType() == BuildType.debug) {
+				UsageStatsEditor(
+					stats = usageStats,
+					onUpdate = viewModel::replaceUsageStats
+				)
+			}
+		}
+
 		DragonSettingsGroup(R.string.risky) {
 			DragonButton(
 				onClick = {
@@ -425,6 +456,95 @@ fun DebugTab(viewModel: DebugTabViewModel) {
 	if (showOverlayPermissionDialog) {
 		OverlayPermissionDialog { showOverlayPermissionDialog = false }
 	}
+}
+
+@Composable
+private fun DragonGroupScope.UsageStatsEditor(
+	stats: UsageStats,
+	onUpdate: (UsageStats) -> Unit
+) {
+	fun update(
+		value: String?,
+		update: (UsageStats, Long) -> UsageStats
+	) {
+		val parsed = value?.toLongOrNull()?.takeIf { it >= 0 } ?: if (value.isNullOrBlank()) 0L else return
+		onUpdate(update(stats, parsed))
+	}
+
+	TextRow(
+		currentValue = stats.appLaunches.toString(),
+		defaultValue = "0",
+		label = "Apps opened",
+		placeHolder = "0",
+		onFinish = { value ->
+			update(value) { current, parsed ->
+				if (parsed >= current.appLaunchesFromDrag) current.copy(appLaunches = parsed) else current
+			}
+		}
+	)
+	TextRow(
+		currentValue = stats.appLaunchesFromDrag.toString(),
+		defaultValue = "0",
+		label = "Apps opened by drag",
+		placeHolder = "0",
+		onFinish = { value ->
+			update(value) { current, parsed ->
+				if (parsed <= current.appLaunches) current.copy(appLaunchesFromDrag = parsed) else current
+			}
+		}
+	)
+	TextRow(
+		currentValue = stats.nestOpens.toString(),
+		defaultValue = "0",
+		label = "Nests opened",
+		placeHolder = "0",
+		onFinish = { update(it) { current, parsed -> current.copy(nestOpens = parsed) } }
+	)
+	TextRow(
+		currentValue = stats.liveNestEntries.toString(),
+		defaultValue = "0",
+		label = "Live nest entries",
+		placeHolder = "0",
+		onFinish = { update(it) { current, parsed -> current.copy(liveNestEntries = parsed) } }
+	)
+	TextRow(
+		currentValue = stats.deepestLiveNestDepth.toString(),
+		defaultValue = "0",
+		label = "Deepest live nest",
+		placeHolder = "0",
+		onFinish = {
+			val parsed = it?.toIntOrNull()?.takeIf { value -> value >= 0 } ?: if (it.isNullOrBlank()) 0 else return@TextRow
+			onUpdate(stats.copy(deepestLiveNestDepth = parsed))
+		}
+	)
+	TextRow(
+		currentValue = stats.appDrawerOpens.toString(),
+		defaultValue = "0",
+		label = "App drawer opens",
+		placeHolder = "0",
+		onFinish = { update(it) { current, parsed -> current.copy(appDrawerOpens = parsed) } }
+	)
+	TextRow(
+		currentValue = stats.completedDrags.toString(),
+		defaultValue = "0",
+		label = "Completed drags",
+		placeHolder = "0",
+		onFinish = { update(it) { current, parsed -> current.copy(completedDrags = parsed) } }
+	)
+	TextRow(
+		currentValue = stats.totalDragDistanceDp.toString(),
+		defaultValue = "0",
+		label = "Drag distance (dp)",
+		placeHolder = "0",
+		onFinish = { update(it) { current, parsed -> current.copy(totalDragDistanceDp = parsed) } }
+	)
+	TextRow(
+		currentValue = stats.totalDragTurnDegrees.toString(),
+		defaultValue = "0",
+		label = "Turn degrees",
+		placeHolder = "0",
+		onFinish = { update(it) { current, parsed -> current.copy(totalDragTurnDegrees = parsed) } }
+	)
 }
 
 @Composable

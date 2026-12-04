@@ -64,6 +64,7 @@ include(":core:services:security")
 include(":core:services:applaunch")
 include(":core:services:lifecycle")
 include(":core:services:appshortcuts")
+include(":core:services:usagestats")
 
 include(":core:i18n")
 include(":data:database")

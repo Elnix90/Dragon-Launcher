@@ -244,4 +244,16 @@ object BehaviorSettingsStore : MapSettingsStore() {
 			icon = R.drawable.shape_line,
 			default = ""
 		)
+
+	/**
+	 * Whether to enable the usage stats data collection or not
+	 */
+	@SettingKey
+	val enableUsageStats =
+		boolean(
+			title = R.string.enable_usage_stats,
+			description = R.string.enable_usage_stats_desc,
+			icon = R.drawable._1k_plus,
+			default = true
+		)
 }

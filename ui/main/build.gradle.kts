@@ -110,4 +110,5 @@ dependencies {
 	implementation(project(":core:services:widgets"))
 	implementation(project(":core:services:lifecycle"))
 	implementation(project(":core:services:applaunch"))
+	implementation(project(":core:services:usagestats"))
 }

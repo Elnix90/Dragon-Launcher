@@ -79,6 +79,8 @@ import org.elnix.dragonlauncher.settings.stores.objects.HoldToActivateObject
 import org.elnix.dragonlauncher.settings.stores.objects.LineObjectSettingStore
 import org.elnix.dragonlauncher.settings.stores.objects.StartObjectSettingStore
 import org.elnix.dragonlauncher.shizuku.ShizukuService
+import org.elnix.dragonlauncher.usagestats.DragTracker
+import org.elnix.dragonlauncher.usagestats.UsageStatsService
 import org.elnix.dragonlauncher.widgets.WidgetsService
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration.Companion.milliseconds
@@ -163,6 +165,10 @@ interface SwipeService {
 
 	fun launchAction(action: Action)
 
+	fun launchActionFromDrag(action: Action)
+
+	fun recordLiveNestEntry(depth: Int)
+
 	fun setting(route: NavigationRoute)
 
 	fun dismissMenu()
@@ -185,7 +191,8 @@ internal class SwipeServiceImpl(
 	private val appLaunchService: AppLaunchService,
 	private val appRepository: AppRepository,
 	private val shizukuService: ShizukuService,
-	private val lifecycleService: LifecycleService
+	private val lifecycleService: LifecycleService,
+	private val usageStatsService: UsageStatsService
 ) : SwipeService {
 	private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
@@ -289,6 +296,8 @@ internal class SwipeServiceImpl(
 
 				lastClickTime = currentTime
 
+				val dragTracker = DragTracker(pos.x, pos.y)
+
 				while (true) {
 					val event = awaitPointerEvent(PointerEventPass.Initial)
 					val change = event.changes.firstOrNull { it.id == pointerId }
@@ -306,16 +315,31 @@ internal class SwipeServiceImpl(
 						break
 					}
 
+					dragTracker.addPosition(change.position.x, change.position.y)
+
 					if (change.pressed) {
 						change.consume()
 						current.value = change.position
 					} else {
+						val fromDrag = dragTracker.distancePx >= viewConfiguration.touchSlop
+						if (fromDrag) {
+							dragTracker.finish()
+							usageStatsService.recordDrag(
+								distanceDp = dragTracker.distancePx / density.toLong(),
+								turnDegrees = dragTracker.turnDegrees
+							)
+						}
+
 						pointsService.selectedPointsIds.value.firstOrNull()?.let { selectedPointId ->
 							pointsService.findPointById(selectedPointId)?.let { point ->
 								// A cycle stage under the finger overrides the point's own action;
 								// the overlay publishes it while the point is held.
 								val staged = pointsService.cycleStageAction.value
-								launchAction(staged ?: point.action)
+								if (fromDrag) {
+									launchActionFromDrag(staged ?: point.action)
+								} else {
+									launchAction(staged ?: point.action)
+								}
 							}
 						}
 						clearAfterLaunch()
@@ -433,7 +457,24 @@ internal class SwipeServiceImpl(
 		}
 	}
 
-	override fun launchAction(action: Action) {
+	override fun launchAction(action: Action) = launchAction(action, fromDrag = false)
+
+	override fun launchActionFromDrag(action: Action) = launchAction(action, fromDrag = true)
+
+	override fun recordLiveNestEntry(depth: Int) {
+		usageStatsService.recordLiveNestEntry(depth)
+	}
+
+	private fun launchAction(
+		action: Action,
+		fromDrag: Boolean
+	) {
+		when (action) {
+			is Action.LaunchApp, is Action.LaunchShortcut, is Action.LaunchActivity -> usageStatsService.recordAppLaunch(fromDrag)
+			is Action.OpenAppDrawer -> usageStatsService.recordAppDrawerOpened()
+			else -> Unit
+		}
+
 		clearAfterLaunch()
 
 		lastClickTime = 0L

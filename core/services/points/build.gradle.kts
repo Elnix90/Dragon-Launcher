@@ -33,6 +33,7 @@ dependencies {
 
 	implementation(project(":core:ktx"))
 	implementation(project(":core:settings"))
+	implementation(project(":core:services:usagestats"))
 	api(project(":core:base"))
 	implementation(project(":core:i18n"))
 }

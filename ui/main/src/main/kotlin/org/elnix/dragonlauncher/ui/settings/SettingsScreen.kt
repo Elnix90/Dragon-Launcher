@@ -86,6 +86,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.core.util.clearAllData
 import io.github.elnix90.runtime.asMutableState
@@ -139,7 +140,9 @@ import org.elnix.dragonlauncher.base.utils.VersionsUtils.getVersionCode
 import org.elnix.dragonlauncher.base.utils.VersionsUtils.getVersionNumber
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.alphaMultiplier
+import org.elnix.dragonlauncher.models.PointsViewModel
 import org.elnix.dragonlauncher.models.SecurityViewModel
+import org.elnix.dragonlauncher.settings.stores.map.BehaviorSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.DebugSettingsStore
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.components.BetaVersionType
@@ -147,6 +150,7 @@ import org.elnix.dragonlauncher.ui.components.BetaVersionWarning
 import org.elnix.dragonlauncher.ui.components.BuildTypeChip
 import org.elnix.dragonlauncher.ui.components.CodeNameChip
 import org.elnix.dragonlauncher.ui.components.LocalePickerSheet
+import org.elnix.dragonlauncher.ui.components.UsageStatsCard
 import org.elnix.dragonlauncher.ui.components.VersionCodeChip
 import org.elnix.dragonlauncher.ui.components.VersionNumberChip
 import org.elnix.dragonlauncher.ui.compositionslocals.LocalNavigator
@@ -167,7 +171,8 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun SettingsScreen(
 	viewModel: SettingsScreenViewModel,
-	securityViewModel: SecurityViewModel = activityViewModel()
+	securityViewModel: SecurityViewModel = activityViewModel(),
+	pointsViewModel: PointsViewModel = activityViewModel()
 ) {
 	val ctx = LocalContext.current
 	val uriHandler = LocalUriHandler.current
@@ -180,6 +185,10 @@ fun SettingsScreen(
 
 	val versionCode = ctx.getVersionCode()
 	val versionName = ctx.getVersionNumber()
+	val usageStats by viewModel.usageStats.collectAsStateWithLifecycle()
+	val points by pointsViewModel.pointsService.points.collectAsStateWithLifecycle()
+	val nests by pointsViewModel.pointsService.nests.collectAsStateWithLifecycle()
+	val enableUsageStats by BehaviorSettingsStore.enableUsageStats.asState()
 
 	var isDebugModeEnabled by DebugSettingsStore.debugEnabled.asMutableState()
 
@@ -208,6 +217,13 @@ fun SettingsScreen(
 					.fillMaxSize()
 					.verticalScroll(rememberScrollState())
 			) {
+				if (enableUsageStats) {
+					UsageStatsCard(
+						stats = usageStats,
+						currentPoints = points.size,
+						currentNests = nests.size
+					)
+				}
 				val showBetaVersionWarning by viewModel.showBetaVersionWarning.collectAsState()
 				AnimatedVisibility(showBetaVersionWarning) {
 					BetaVersionWarning(BetaVersionType.App)

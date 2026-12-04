@@ -30,6 +30,7 @@ dependencies {
 	api(project(":core:services:widgets"))
 	api(project(":core:services:applaunch"))
 	api(project(":core:services:lifecycle"))
+	api(project(":core:services:usagestats"))
 
 	api(project(":core:base"))
 	implementation(project(":core:i18n"))
