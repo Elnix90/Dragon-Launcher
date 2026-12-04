@@ -1197,10 +1197,10 @@
 		<string name="usage_stats_desc">Launcher usage stats</string>
 		<string name="usage_stats_apps_launched">Apps opened</string>
     <string name="usage_stats_apps_dragged">Apps opened by drag</string>
-	<string name="usage_stats_nests_opened">Nests opened</string>
-	<string name="usage_stats_drawer_opens">Drawer opened</string>
-	<string name="usage_stats_live_nests">Live nest entries</string>
-	<string name="usage_stats_deepest_live_nest">Deepest live nest</string>
+    <string name="usage_stats_nests_opened">Nests opened</string>
+    <string name="usage_stats_drawer_opens">Drawer opened</string>
+    <string name="usage_stats_live_nests">Live nest entries</string>
+    <string name="usage_stats_deepest_live_nest">Deepest live nest</string>
     <string name="usage_stats_completed_drags">Completed drags</string>
     <string name="usage_stats_drag_distance">Approx. total drag distance: </string>
     <string name="usage_stats_drag_distance_value">%1$d dp</string>
@@ -1210,7 +1210,8 @@
     <string name="usage_stats_estimated_turns_value">%1$.1f</string>
     <string name="usage_stats_current_nests">Nests</string>
     <string name="usage_stats_current_points">Points</string>
-	<string name="usage_stats_revolutions_count">Total Revolutions</string>
-	<string name="enable_usage_stats">Enable usage stats</string>
-	<string name="enable_usage_stats_desc">If off, no usage stats will be displayed, collected, and all currently saved will be deleted, warning, there\'s no confirmation on that button!</string>
+	  <string name="usage_stats_revolutions_count">Total Revolutions</string>
+    <string name="enable_usage_stats">Enable usage stats</string>
+    <string name="enable_usage_stats_desc">If off, no usage stats will be displayed, collected, and all currently saved will be deleted, warning, there\'s no confirmation on that button!</string>
+    <string name="accept">Accept</string>
 </resources>
