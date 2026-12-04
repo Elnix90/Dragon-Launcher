@@ -45,6 +45,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.BACKUP_TAG
@@ -123,19 +124,31 @@ fun BackupTab(backupViewModel: BackupViewModel = activityViewModel()) {
 			horizontalArrangement = Arrangement.spacedBy(20.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			BackupButton(
-				icon = R.drawable.cloud_upload,
-				text = R.string.export_settings,
-				color = MaterialTheme.colorScheme.secondary
-			) { showExportDialog = true }
-
-			ImportBackupButton {
+			SettingAction(
+				title = R.string.export_settings,
+				description = R.string.export_settings_desc,
+				icon = R.drawable.cloud_upload
+			) {
 				BackupButton(
-					icon = R.drawable.download,
-					text = R.string.import_settings,
-					color = MaterialTheme.colorScheme.tertiary,
-					onClick = it
-				)
+					icon = icon!!,
+					text = title,
+					color = MaterialTheme.colorScheme.secondary
+				) { showExportDialog = true }
+			}
+
+			SettingAction(
+				title = R.string.import_settings,
+				description = R.string.import_settings_desc,
+				icon = R.drawable.download
+			) {
+				ImportBackupButton {
+					BackupButton(
+						icon = R.drawable.download,
+						text = R.string.import_settings,
+						color = MaterialTheme.colorScheme.tertiary,
+						onClick = it
+					)
+				}
 			}
 		}
 

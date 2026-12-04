@@ -1214,4 +1214,6 @@
     <string name="enable_usage_stats">Enable usage stats</string>
     <string name="enable_usage_stats_desc">If off, no usage stats will be displayed, collected, and all currently saved will be deleted, warning, there\'s no confirmation on that button!</string>
     <string name="accept">Accept</string>
+	<string name="import_settings_desc">Import from file</string>
+	<string name="export_settings_desc">Export to file</string>
 </resources>

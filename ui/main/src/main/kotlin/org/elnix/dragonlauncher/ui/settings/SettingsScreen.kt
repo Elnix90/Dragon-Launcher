@@ -104,6 +104,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import io.github.elnix90.shared.ui.dragon.components.DragonModalBottomSheet
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -285,105 +286,111 @@ fun SettingsScreen(
 					GoogleWarningReminder()
 				}
 
-				DragonSettingsGroup(R.string.about) {
-					Row(
-						modifier =
-							Modifier
-								.height(60.dp)
-								.dragonSettingGroup(padding = false),
-						horizontalArrangement = Arrangement.SpaceEvenly,
-						verticalAlignment = Alignment.CenterVertically
-					) {
-						fun ButtonGroupScope.ic(
-							@DrawableRes icon: Int,
-							@StringRes title: Int,
-							link: String,
-							interactionSource: MutableInteractionSource
+				SettingAction(
+					title = R.string.about,
+					description = R.string.about,
+					icon = R.drawable.info
+				) {
+					DragonSettingsGroup(title) {
+						Row(
+							modifier =
+								Modifier
+									.height(60.dp)
+									.dragonSettingGroup(padding = false),
+							horizontalArrangement = Arrangement.SpaceEvenly,
+							verticalAlignment = Alignment.CenterVertically
 						) {
-							customItem(
-								buttonGroupContent = {
-									Box(
-										modifier =
-											Modifier
-												.weight(1f)
-												.animateWidth(interactionSource)
-												.fillMaxHeight()
-												.clip(MaterialTheme.shapes.extraLarge)
-												.clickable(interactionSource = interactionSource) { uriHandler.openUri(link) }
-												.padding(vertical = 8.dp),
-										contentAlignment = Alignment.Center
-									) {
-										Icon(
-											painter = painterResource(icon),
-											contentDescription = stringResource(title),
-											tint = Color.Unspecified,
-											modifier = Modifier.size(32.dp)
-										)
+							fun ButtonGroupScope.ic(
+								@DrawableRes icon: Int,
+								@StringRes title: Int,
+								link: String,
+								interactionSource: MutableInteractionSource
+							) {
+								customItem(
+									buttonGroupContent = {
+										Box(
+											modifier =
+												Modifier
+													.weight(1f)
+													.animateWidth(interactionSource)
+													.fillMaxHeight()
+													.clip(MaterialTheme.shapes.extraLarge)
+													.clickable(interactionSource = interactionSource) { uriHandler.openUri(link) }
+													.padding(vertical = 8.dp),
+											contentAlignment = Alignment.Center
+										) {
+											Icon(
+												painter = painterResource(icon),
+												contentDescription = stringResource(title),
+												tint = Color.Unspecified,
+												modifier = Modifier.size(32.dp)
+											)
+										}
 									}
-								}
-							) {}
-						}
-
-						val githubIcon =
-							if (MaterialTheme.colorScheme.background.luminance() < 0.5) {
-								R.drawable.github_invertocat_white
-							} else {
-								R.drawable.github_invertocat_black
+								) {}
 							}
 
-						val interactionSources = remember { List(7) { MutableInteractionSource() } }
-						ButtonGroup(
-							overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-							horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
-						) {
-							ic(githubIcon, R.string.github, GITHUB_REPO_LINK, interactionSources[0])
-							ic(R.drawable.discord_symbol_blurple, R.string.discord, DISCORD_INVITE_LINK, interactionSources[1])
-							ic(R.drawable.reddit_icon_fullcolor, R.string.reddit, REDDIT_LINK, interactionSources[2])
-							ic(R.drawable.dragon_launcher_foreground, R.string.website, DRAGON_WEBSITE, interactionSources[3])
-							ic(R.drawable.weblate_icon, R.string.weblate, WEBLATE_LINK, interactionSources[4])
-							ic(R.drawable.protonmail_icon, R.string.mail, MAILTO_LINK, interactionSources[5])
-							ic(R.drawable.telegram, R.string.telegram, TELEGRAM_LINK, interactionSources[6])
+							val githubIcon =
+								if (MaterialTheme.colorScheme.background.luminance() < 0.5) {
+									R.drawable.github_invertocat_white
+								} else {
+									R.drawable.github_invertocat_black
+								}
+
+							val interactionSources = remember { List(7) { MutableInteractionSource() } }
+							ButtonGroup(
+								overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+								horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
+							) {
+								ic(githubIcon, R.string.github, GITHUB_REPO_LINK, interactionSources[0])
+								ic(R.drawable.discord_symbol_blurple, R.string.discord, DISCORD_INVITE_LINK, interactionSources[1])
+								ic(R.drawable.reddit_icon_fullcolor, R.string.reddit, REDDIT_LINK, interactionSources[2])
+								ic(R.drawable.dragon_launcher_foreground, R.string.website, DRAGON_WEBSITE, interactionSources[3])
+								ic(R.drawable.weblate_icon, R.string.weblate, WEBLATE_LINK, interactionSources[4])
+								ic(R.drawable.protonmail_icon, R.string.mail, MAILTO_LINK, interactionSources[5])
+								ic(R.drawable.telegram, R.string.telegram, TELEGRAM_LINK, interactionSources[6])
+							}
 						}
+
+						SettingsItem(
+							title = R.string.source_code,
+							description = null,
+							icon = R.drawable.code,
+							github(GITHUB_REPO_LINK),
+							gitlab(GITLAB_REPO_LINK),
+							codeberg(CODEBERG_REPO_LINK)
+						) { uriHandler.openUri(GITHUB_REPO_LINK) }
+
+						SettingsItem(
+							title = R.string.documentation,
+							description = R.string.documentation_help,
+							icon = R.drawable.unknown_document,
+							openInNew(DOCUMENTATION_LINK)
+						) { uriHandler.openUri(DOCUMENTATION_LINK) }
+
+						SplitSettingsItem(
+							title = R.string.changelogs,
+							description = R.string.see_changelogs,
+							icon = R.drawable.source_notes,
+							openInNew("$GITHUB_REPO_LINK/blob/main/fastlane/metadata/android/en-US/changelogs/$versionCode.txt"),
+							firstHalfEnabled = true,
+							firstHalfOnClick = { navigator.navigate(NavigationRoute.Changelogs) }
+						)
+
+						SettingsItem(
+							title = R.string.check_for_update,
+							description = R.string.check_for_updates_github,
+							icon = R.drawable.reset,
+							openInNew(GITHUB_REPO_RELEASES_LINK)
+						) { uriHandler.openUri(GITHUB_REPO_RELEASES_LINK) }
+
+						SettingsItem(
+							title = R.string.report_a_bug,
+							description = R.string.open_an_issue_on_github,
+							icon = R.drawable.report,
+							openInNew(GITHUB_REPO_ISSUES_LINK)
+						) { uriHandler.openUri(GITHUB_REPO_ISSUES_LINK) }
 					}
-
-					SettingsItem(
-						title = R.string.source_code,
-						description = null,
-						icon = R.drawable.code,
-						github(GITHUB_REPO_LINK),
-						gitlab(GITLAB_REPO_LINK),
-						codeberg(CODEBERG_REPO_LINK)
-					) { uriHandler.openUri(GITHUB_REPO_LINK) }
-
-					SettingsItem(
-						title = R.string.documentation,
-						description = R.string.documentation_help,
-						icon = R.drawable.unknown_document,
-						openInNew(DOCUMENTATION_LINK)
-					) { uriHandler.openUri(DOCUMENTATION_LINK) }
-
-					SplitSettingsItem(
-						title = R.string.changelogs,
-						description = R.string.see_changelogs,
-						icon = R.drawable.source_notes,
-						openInNew("$GITHUB_REPO_LINK/blob/main/fastlane/metadata/android/en-US/changelogs/$versionCode.txt"),
-						firstHalfEnabled = true,
-						firstHalfOnClick = { navigator.navigate(NavigationRoute.Changelogs) }
-					)
-
-					SettingsItem(
-						title = R.string.check_for_update,
-						description = R.string.check_for_updates_github,
-						icon = R.drawable.reset,
-						openInNew(GITHUB_REPO_RELEASES_LINK)
-					) { uriHandler.openUri(GITHUB_REPO_RELEASES_LINK) }
-
-					SettingsItem(
-						title = R.string.report_a_bug,
-						description = R.string.open_an_issue_on_github,
-						icon = R.drawable.report,
-						openInNew(GITHUB_REPO_ISSUES_LINK)
-					) { uriHandler.openUri(GITHUB_REPO_ISSUES_LINK) }
 				}
 
 				DragonSettingsGroup(R.string.app_developer) {
