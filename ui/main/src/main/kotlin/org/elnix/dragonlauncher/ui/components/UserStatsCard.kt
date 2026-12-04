@@ -104,6 +104,11 @@ private fun newShape(current: RoundedPolygon?): RoundedPolygon = if (current != 
 	randomShapesSelection.random()
 }
 
+private fun asymptoticProgress(value: Long, scale: Float): Float {
+	if (value <= 0L) return 0f
+	return (1.0 - exp(-value / scale)).toFloat().coerceIn(0f, 1f)
+}
+
 @Composable
 private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 	val scope = rememberCoroutineScope()
@@ -156,11 +161,13 @@ private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 		boxScale.animateTo(1f, tween(500))
 	}
 
+	val delayDuration = asymptoticProgress(totalDragTurnDegrees, 0.1f)
+
 	var rotation by remember { mutableFloatStateOf(0f) }
 	LaunchedEffect(Unit) {
-		while (isActive) {
+		while (isActive && totalDragTurnDegrees > 0) {
 			rotation = (rotation + 1) % 360
-			delay((16 * rotationSpeedModifier.value).toInt().milliseconds)
+			delay((16 * delayDuration * rotationSpeedModifier.value).toInt().milliseconds)
 		}
 	}
 
@@ -227,11 +234,6 @@ private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 	)
 }
 
-private fun asymptoticProgress(value: Long, scale: Double = 500_000.0): Float {
-	if (value <= 0L) return 0f
-	return (1.0 - exp(-value / scale)).toFloat().coerceIn(0f, 0.9999f)
-}
-
 @Composable
 private fun TotalDragDistance(stats: UsageStats) {
 	val dragAnimation = remember { Animatable(0f) }
@@ -240,7 +242,7 @@ private fun TotalDragDistance(stats: UsageStats) {
 	}
 
 	val animProgress = dragAnimation.value
-	val targetProgress = asymptoticProgress(stats.totalDragDistanceDp)
+	val targetProgress = asymptoticProgress(stats.totalDragDistanceDp, 500_000f)
 
 	val value = (stats.totalDragDistanceDp * animProgress).toLong()
 	Row(
@@ -362,6 +364,7 @@ fun MasterOf(
 			)
 			Image(
 				painter = painterResource(R.drawable.discord_symbol_blurple),
+				modifier = Modifier.size(24.dp),
 				contentDescription = null
 			)
 		}
