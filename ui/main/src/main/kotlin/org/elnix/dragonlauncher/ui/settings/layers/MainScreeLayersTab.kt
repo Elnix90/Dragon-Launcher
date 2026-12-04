@@ -1,4 +1,4 @@
-package org.elnix.dragonlauncher.ui.dialogs
+package org.elnix.dragonlauncher.ui.settings.layers
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
