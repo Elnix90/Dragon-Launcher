@@ -2,6 +2,7 @@ package org.elnix.dragonlauncher.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -37,6 +38,10 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -46,6 +51,7 @@ import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import io.github.elnix90.shared.ui.animation.bouncySpec
 import io.github.elnix90.shared.ui.base.animation.MorphPolygonShape
+import io.github.elnix90.shared.ui.base.components.AnimatedFab
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
 import kotlinx.coroutines.delay
@@ -62,44 +68,32 @@ fun UsageStatsCard(
 	currentPoints: Int,
 	currentNests: Int
 ) {
-// 	val items =
-// 		listOf(
-// 			R.string.usage_stats_apps_launched to stats.appLaunches.toString(),
-// 			R.string.usage_stats_apps_dragged to stats.appLaunchesFromDrag.toString(),
-// 			R.string.usage_stats_nests_opened to stats.nestOpens.toString(),
-// 			R.string.usage_stats_live_nests to stats.liveNestEntries.toString(),
-// 			R.string.usage_stats_deepest_live_nest to stats.deepestLiveNestDepth.toString(),
-// 			R.string.usage_stats_drawer_opens to stats.appDrawerOpens.toString(),
-// 			R.string.usage_stats_completed_drags to stats.completedDrags.toString(),
-// 			R.string.usage_stats_drag_distance to stringResource(
-// 				R.string.usage_stats_drag_distance_value,
-// 				stats.totalDragDistanceDp.toLong()
-// 			),
-// 			R.string.usage_stats_turn_degrees to stringResource(
-// 				R.string.usage_stats_turn_degrees_value,
-// 				stats.totalDragTurnDegrees.toLong()
-// 			),
-// 			R.string.usage_stats_estimated_turns to stringResource(
-// 				R.string.usage_stats_estimated_turns_value,
-// 				stats.totalDragTurnDegrees / 360.0
-// 			),
-// 			R.string.usage_stats_current_nests to currentNests.toString(),
-// 			R.string.usage_stats_current_points to currentPoints.toString()
-// 		)
+	var expanded by remember { mutableStateOf(false) }
+	val rotation by animateFloatAsState(if (expanded) 0f else -90f, bouncySpec())
 
 	Card(shape = MaterialTheme.shapes.extraLarge) {
-		Column(
-			modifier = Modifier
-				.fillMaxWidth()
-				.padding(16.dp),
-			verticalArrangement = Arrangement.spacedBy(12.dp),
-			horizontalAlignment = Alignment.CenterHorizontally
-		) {
-			RevolutionCountBox(stats.totalDragTurnDegrees)
-			Spacer(20.dp)
-			TotalDragDistance(stats)
-			Spacer(5.dp)
-			OtherVariousInfosExpandable(currentPoints, currentNests, stats)
+		Box {
+			Column(
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(16.dp),
+				verticalArrangement = Arrangement.spacedBy(12.dp),
+				horizontalAlignment = Alignment.CenterHorizontally
+			) {
+				RevolutionCountBox(stats.totalDragTurnDegrees)
+				Spacer(20.dp)
+				TotalDragDistance(stats)
+				OtherVariousInfosExpandable(expanded, currentPoints, currentNests, stats)
+			}
+
+			AnimatedFab(
+				icon = R.drawable.arrow_down,
+				minSize = 50.dp,
+				modifier = Modifier
+					.padding(12.dp)
+					.align(Alignment.TopEnd)
+					.rotate(rotation)
+			) { expanded = !expanded }
 		}
 	}
 }
@@ -142,6 +136,19 @@ private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 			launch { rotationSpeedModifier.animateTo(1f, tween(2000)) }
 			launch { scaleModifier.animateTo(1f, bouncySpec()) }
 		}
+	}
+
+	val fontFamily = remember(scaleModifier.value) {
+		FontFamily(
+			Font(
+				resId = R.font.google_sans_flex,
+				variationSettings = FontVariation.Settings(
+					FontVariation.Setting("ROND", 100f),
+					FontVariation.weight(FontWeight.Bold.weight),
+					FontVariation.width(110f * scaleModifier.value)
+				)
+			)
+		)
 	}
 
 	val boxScale = remember { Animatable(0f) }
@@ -207,6 +214,7 @@ private fun RevolutionCountBox(totalDragTurnDegrees: Long) {
 			fontSize = 30.sp,
 			maxLines = 1,
 			softWrap = false,
+			fontFamily = fontFamily,
 			overflow = TextOverflow.Visible,
 			textAlign = TextAlign.Center
 		)
@@ -265,23 +273,21 @@ private fun TotalDragDistance(stats: UsageStats) {
 
 @Composable
 private fun OtherVariousInfosExpandable(
+	expanded: Boolean,
 	currentPoints: Int,
 	currentNests: Int,
 	stats: UsageStats
 ) {
-	Row(Modifier.fillMaxWidth()) {
+	AnimatedVisibility(expanded) {
 		Column(
 			verticalArrangement = Arrangement.spacedBy(5.dp),
-			modifier = Modifier.weight(1f)
+			modifier = Modifier.fillMaxWidth(1f)
 		) {
+			Spacer(5.dp)
 			CurrentThing(R.string.usage_stats_current_nests, currentNests)
 			CurrentThing(R.string.usage_stats_current_points, currentPoints)
 			CurrentThing(R.string.usage_stats_apps_launched, stats.appLaunches)
-		}
-		Column(
-			verticalArrangement = Arrangement.spacedBy(5.dp),
-			modifier = Modifier.weight(1f)
-		) {
+
 			CurrentThing(R.string.usage_stats_nests_opened, stats.nestOpens)
 			CurrentThing(R.string.usage_stats_drawer_opens, stats.appDrawerOpens)
 			CurrentThing(R.string.usage_stats_completed_drags, stats.completedDrags)
