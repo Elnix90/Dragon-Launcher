@@ -1,6 +1,7 @@
 package org.elnix.dragonlauncher.ui.settings.permissions
 
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
@@ -33,4 +34,6 @@ class PermissionsViewModel
 		fun requestPermission(permissionGroup: PermissionGroup) {
 			permissionsManager.requestPermission(permissionGroup)
 		}
+
+		var showAccessibilityDialog = mutableStateOf(false)
 	}
