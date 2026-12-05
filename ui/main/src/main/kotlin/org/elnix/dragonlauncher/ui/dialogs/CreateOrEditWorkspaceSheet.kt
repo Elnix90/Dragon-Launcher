@@ -1,6 +1,7 @@
 package org.elnix.dragonlauncher.ui.dialogs
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -22,7 +23,7 @@ import org.elnix.dragonlauncher.i18n.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CreateOrEditWorkspaceDialog(
+fun CreateOrEditWorkspaceSheet(
 	visible: Boolean,
 	title: String,
 	name: String,
@@ -35,7 +36,10 @@ fun CreateOrEditWorkspaceDialog(
 
 	var selectedType by remember { mutableStateOf(type ?: WorkspaceType.Custom) }
 
-	DragonModalBottomSheet(onDismissRequest = onDismiss) {
+	DragonModalBottomSheet(
+		onDismissRequest = onDismiss,
+		modifier = Modifier.imePadding()
+	) {
 		Text(
 			text = title,
 			modifier = Modifier.fillMaxWidth().align(Alignment.CenterHorizontally),

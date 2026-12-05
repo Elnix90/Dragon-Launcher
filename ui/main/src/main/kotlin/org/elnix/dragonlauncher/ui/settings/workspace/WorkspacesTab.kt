@@ -29,7 +29,7 @@ import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.models.DrawerViewModel
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.compositionslocals.LocalNavigator
-import org.elnix.dragonlauncher.ui.dialogs.CreateOrEditWorkspaceDialog
+import org.elnix.dragonlauncher.ui.dialogs.CreateOrEditWorkspaceSheet
 import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -120,7 +120,7 @@ fun WorkspacesTab(drawerViewModel: DrawerViewModel = activityViewModel()) {
 		)
 	}
 
-	CreateOrEditWorkspaceDialog(
+	CreateOrEditWorkspaceSheet(
 		visible = showCreateDialog,
 		title = stringResource(R.string.create_workspace),
 		name = nameBuffer,
@@ -133,7 +133,7 @@ fun WorkspacesTab(drawerViewModel: DrawerViewModel = activityViewModel()) {
 		onDismiss = { showCreateDialog = false }
 	)
 
-	CreateOrEditWorkspaceDialog(
+	CreateOrEditWorkspaceSheet(
 		visible = renameTarget != null,
 		title = stringResource(R.string.edit_workspace),
 		name = nameBuffer,
