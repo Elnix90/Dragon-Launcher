@@ -87,6 +87,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.elnix90.annotations.SettingHidden
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.core.util.clearAllData
 import io.github.elnix90.runtime.asMutableState
@@ -277,7 +278,10 @@ fun SettingsScreen(
 
 					RouteItem(NavigationRoute.Permissions)
 					AnimatedVisibility(isDebugModeEnabled) {
-						RouteItem(NavigationRoute.Debug)
+						@SettingHidden
+						@Composable
+						fun debug() = RouteItem(NavigationRoute.Debug)
+						debug()
 					}
 				}
 

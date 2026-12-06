@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import io.github.elnix90.annotations.SettingHidden
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
@@ -78,6 +79,7 @@ import org.elnix.dragonlauncher.ui.warning.GoogleWarningManager
 import org.elnix.dragonlauncher.usagestats.UsageStats
 
 @SettingScreen(NavigationRoute.Debug::class)
+@SettingHidden
 @Composable
 fun DebugTab(
 	viewModel: DebugTabViewModel,
