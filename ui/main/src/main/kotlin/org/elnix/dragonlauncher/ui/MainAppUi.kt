@@ -491,7 +491,6 @@ fun MainAppUi(
 								HoldToActivateTab(viewModel)
 							}
 							entry<NavigationRoute.MainScreenLayers>(metadata = horizontalMetadata) { MainScreeLayersTab() }
-							entry<NavigationRoute.UiPointsSettings>(metadata = horizontalMetadata) { MainScreeLayersTab() }
 							entry<NavigationRoute.Workspace>(metadata = horizontalMetadata) { WorkspacesTab() }
 
 							entry<NavigationRoute.NestEdit>(metadata = horizontalMetadata) { NestEditScreen() }
