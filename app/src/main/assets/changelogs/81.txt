@@ -1,0 +1,8 @@
+4.7.2 (Têtard)
+2026-12-06
+[NEW]
+* Usage stats feature!
+* Vietnamese language
+[FIXED]
+* Drawer search engine
+* Accessibility disclosure screen
