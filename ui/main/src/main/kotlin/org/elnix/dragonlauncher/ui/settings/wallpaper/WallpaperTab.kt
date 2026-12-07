@@ -143,17 +143,22 @@ fun WallpaperTab() {
 		}
 
 		DragonSettingsGroup(R.string.plain_wallpaper) {
-			this.DragonButton(
-				onClick = {
-					originalBitmap =
-						wallpaperHelper.createPlainWallpaperBitmap(ctx, plainColor)
-					showTargetDialog = true
-				}
+			SettingAction(
+				title = R.string.set_plain_wallpaper,
+				icon = R.drawable.wallpaper
 			) {
-				Text(
-					stringResource(R.string.set_plain_wallpaper),
-					textAlign = TextAlign.Center
-				)
+				DragonButton(
+					onClick = {
+						originalBitmap =
+							wallpaperHelper.createPlainWallpaperBitmap(ctx, plainColor)
+						showTargetDialog = true
+					}
+				) {
+					Text(
+						stringResource(R.string.set_plain_wallpaper),
+						textAlign = TextAlign.Center
+					)
+				}
 			}
 
 			ColorPickerRow(

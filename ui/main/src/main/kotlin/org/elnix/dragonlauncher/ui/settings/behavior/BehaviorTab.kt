@@ -23,6 +23,7 @@ import io.github.elnix90.shared.ui.dragon.expandable.ExpandableSection
 import io.github.elnix90.shared.ui.dragon.expandable.rememberExpandableSection
 import io.github.elnix90.shared.ui.dragon.generic.ActionSelectorRow
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.LockMethod.Device
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.LockMethod.None
@@ -85,25 +86,49 @@ fun BehaviorTab(
 			}
 		) {
 			DragonSettingsGroup(R.string.action_settings) {
-				SettingActionSelector(BehaviorSettingsStore.backAction)
-				SettingActionSelector(BehaviorSettingsStore.doubleClickAction)
-				SettingActionSelector(BehaviorSettingsStore.homeAction)
+				SettingAction(
+					title = R.string.back_action,
+					description = R.string.back_action_desc,
+					icon = R.drawable.back
+				) {
+					SettingActionSelector(BehaviorSettingsStore.backAction)
+				}
+				SettingAction(
+					title = R.string.double_click_action,
+					description = R.string.double_click_action_desc,
+					icon = R.drawable.animation
+				) {
+					SettingActionSelector(BehaviorSettingsStore.doubleClickAction)
+				}
+				SettingAction(
+					title = R.string.home_action,
+					description = R.string.home_action_desc,
+					icon = R.drawable.home
+				) {
+					SettingActionSelector(BehaviorSettingsStore.homeAction)
+				}
 			}
 
 			BetaVersionWarning(BetaVersionType.Feature)
 			DragonSettingsGroup(R.string.nests_settings) {
-				ActionSelectorRow(
-					options = GlobalDraggingMode.DraggingModeList,
-					selected = globalDraggingMode,
-					label = stringResource(R.string.global_dragging_mode),
-					icon = R.drawable.nest_icon,
-					optionLabel = { stringResource(it.title) },
-					optionDesc = { stringResource(it.description) },
-					switchEnabled = false,
-					resetEnabled = globalDraggingMode != GlobalDraggingMode.Normal,
-					toggled = null,
-					onReset = { viewModel.setDraggingMode(null) }
-				) { viewModel.setDraggingMode(it) }
+				SettingAction(
+					title = R.string.global_dragging_mode,
+					description = R.string.global_dragging_mode_desc,
+					icon = R.drawable.nest_icon
+				) {
+					ActionSelectorRow(
+						options = GlobalDraggingMode.DraggingModeList,
+						selected = globalDraggingMode,
+						label = stringResource(R.string.global_dragging_mode),
+						icon = R.drawable.nest_icon,
+						optionLabel = { stringResource(it.title) },
+						optionDesc = { stringResource(it.description) },
+						switchEnabled = false,
+						resetEnabled = globalDraggingMode != GlobalDraggingMode.Normal,
+						toggled = null,
+						onReset = { viewModel.setDraggingMode(null) }
+					) { viewModel.setDraggingMode(it) }
+				}
 
 				SettingsItem(
 					title = R.string.configure_dragging_mode,

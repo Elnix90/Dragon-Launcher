@@ -81,6 +81,7 @@ import io.github.elnix90.shared.ui.dragon.dialogs.CustomAlertDialog
 import io.github.elnix90.shared.ui.dragon.generic.MultiSelectConnectedButtonRow
 import io.github.elnix90.shared.ui.dragon.text.DialogTitle
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.Constants
@@ -997,21 +998,26 @@ fun PointsSettingsScreen(
 				) {
 					customItem(
 						buttonGroupContent = {
-							DragonButton(
-								onClick = {
-									pointsService.deselectAll()
-									navigator.navigate(NavigationRoute.NestEdit)
-									showMoreSheet = false
-								},
-								modifier =
-									Modifier
-										.weight(1f)
-										.animateWidth(interactionSources[0]),
-								interactionSource = interactionSources[0]
+							SettingAction(
+								title = R.string.edit_nest,
+								icon = R.drawable.edit_nest
 							) {
-								Icon(painter = painterResource(R.drawable.edit_nest), null)
-								Spacer(5.dp)
-								Text(stringResource(R.string.edit_nest_arg, nestId))
+								DragonButton(
+									onClick = {
+										pointsService.deselectAll()
+										navigator.navigate(NavigationRoute.NestEdit)
+										showMoreSheet = false
+									},
+									modifier =
+										Modifier
+											.weight(1f)
+											.animateWidth(interactionSources[0]),
+									interactionSource = interactionSources[0]
+								) {
+									Icon(painter = painterResource(R.drawable.edit_nest), null)
+									Spacer(5.dp)
+									Text(stringResource(R.string.edit_nest_arg, nestId))
+								}
 							}
 						},
 						menuContent = {}
@@ -1019,17 +1025,22 @@ fun PointsSettingsScreen(
 
 					customItem(
 						buttonGroupContent = {
-							DragonButton(
-								onClick = { showEditDefaultPoint = true },
-								modifier =
-									Modifier
-										.weight(1f)
-										.animateWidth(interactionSources[1]),
-								interactionSource = interactionSources[1]
+							SettingAction(
+								title = R.string.edit_default_point,
+								icon = R.drawable.edit_rounded
 							) {
-								Icon(painter = painterResource(R.drawable.edit_rounded), null)
-								Spacer(5.dp)
-								Text(stringResource(R.string.edit_default_point))
+								DragonButton(
+									onClick = { showEditDefaultPoint = true },
+									modifier =
+										Modifier
+											.weight(1f)
+											.animateWidth(interactionSources[1]),
+									interactionSource = interactionSources[1]
+								) {
+									Icon(painter = painterResource(R.drawable.edit_rounded), null)
+									Spacer(5.dp)
+									Text(stringResource(R.string.edit_default_point))
+								}
 							}
 						},
 						menuContent = { }
@@ -1070,41 +1081,61 @@ fun PointsSettingsScreen(
 				}
 
 				DragonSettingsGroup(R.string.miscellaneous) {
-					DragonButton(
-						onClick = {
-							pointsService.selectAll(nestId)
-							showMoreSheet = false
-						}
+					SettingAction(
+						title = R.string.select_all,
+						icon = R.drawable.select_all
 					) {
-						Icon(painter = painterResource(R.drawable.select_all), null)
-						Spacer(5.dp)
-						Text(stringResource(R.string.select_all))
+						DragonButton(
+							onClick = {
+								pointsService.selectAll(nestId)
+								showMoreSheet = false
+							}
+						) {
+							Icon(painter = painterResource(R.drawable.select_all), null)
+							Spacer(5.dp)
+							Text(stringResource(R.string.select_all))
+						}
 					}
-					DragonButton(onClick = { showGambleDialog = true }) {
-						Icon(painter = painterResource(R.drawable.casino), null)
-						Spacer(5.dp)
-						Text(stringResource(R.string.gamble_apps))
+					SettingAction(
+						title = R.string.gamble_apps,
+						icon = R.drawable.casino
+					) {
+						DragonButton(onClick = { showGambleDialog = true }) {
+							Icon(painter = painterResource(R.drawable.casino), null)
+							Spacer(5.dp)
+							Text(stringResource(R.string.gamble_apps))
+						}
 					}
 				}
 
 				DragonSettingsGroup(R.string.dangerous_actions) {
-					DragonButton(
-						onClick = {
-							hasInitialized = false
-							showMoreSheet = false
+					SettingAction(
+						title = R.string.has_initialized_desc,
+						icon = R.drawable.start
+					) {
+						DragonButton(
+							onClick = {
+								hasInitialized = false
+								showMoreSheet = false
+							}
+						) {
+							Icon(painter = painterResource(R.drawable.start), null)
+							Spacer(5.dp)
+							Text(stringResource(R.string.has_initialized_desc))
 						}
-					) {
-						Icon(painter = painterResource(R.drawable.start), null)
-						Spacer(5.dp)
-						Text(stringResource(R.string.has_initialized_desc))
 					}
-					DragonButton(
-						onClick = { showResetPointsAndNestsDialog = true },
-						isCancel = true
+					SettingAction(
+						title = R.string.point_reset_options,
+						icon = R.drawable.delete_forever
 					) {
-						Icon(painter = painterResource(R.drawable.delete_forever), null)
-						Spacer(5.dp)
-						Text(stringResource(R.string.point_reset_options))
+						DragonButton(
+							onClick = { showResetPointsAndNestsDialog = true },
+							isCancel = true
+						) {
+							Icon(painter = painterResource(R.drawable.delete_forever), null)
+							Spacer(5.dp)
+							Text(stringResource(R.string.point_reset_options))
+						}
 					}
 				}
 			}

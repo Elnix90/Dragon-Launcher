@@ -259,14 +259,20 @@ fun ColorSelectorTab() {
 			Setting(ColorModesSettingsStore.useCustomColorChannels)
 
 			AnimatedVisibility(defaultTheme == Dark || defaultTheme == Amoled) {
-				SwitchRow(
-					state = defaultTheme == Amoled,
+				SettingAction(
 					title = R.string.amoled_theme,
 					description = R.string.use_pure_black_background,
 					icon = R.drawable.opacity
 				) {
-					scope.launch {
-						ColorModesSettingsStore.defaultTheme.set(ctx, if (it) Amoled else Dark)
+					SwitchRow(
+						state = defaultTheme == Amoled,
+						title = R.string.amoled_theme,
+						description = R.string.use_pure_black_background,
+						icon = R.drawable.opacity
+					) {
+						scope.launch {
+							ColorModesSettingsStore.defaultTheme.set(ctx, if (it) Amoled else Dark)
+						}
 					}
 				}
 			}
@@ -276,8 +282,14 @@ fun ColorSelectorTab() {
 			}
 
 			AnimatedVisibility(colorTestMode) {
-				DragonButton(onClick = { showExitTestValidation = true }) {
-					Text(stringResource(R.string.exit_test_mode))
+				SettingAction(
+					title = R.string.exit_test_mode,
+					description = R.string.exit_test_mode_message,
+					icon = R.drawable.close
+				) {
+					DragonButton(onClick = { showExitTestValidation = true }) {
+						Text(stringResource(R.string.exit_test_mode))
+					}
 				}
 			}
 

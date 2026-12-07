@@ -479,21 +479,26 @@ fun SettingsScreen(
 						}
 					}
 
-					DragonButton(
-						onClick = {
-							uriHandler.openUri(WEBLATE_LINK)
-						}
+					SettingAction(
+						title = R.string.contribute_in_translations,
+						icon = R.drawable.weblate_icon
 					) {
-						Image(
-							painter = painterResource(R.drawable.weblate_icon),
-							contentDescription = stringResource(R.string.contribute_in_translations),
-							modifier = Modifier.size(32.dp)
-						)
-						Spacer(5.dp)
-						Text(
-							text = stringResource(R.string.contribute_in_translations),
-							style = MaterialTheme.typography.labelMediumEmphasized
-						)
+						DragonButton(
+							onClick = {
+								uriHandler.openUri(WEBLATE_LINK)
+							}
+						) {
+							Image(
+								painter = painterResource(R.drawable.weblate_icon),
+								contentDescription = stringResource(R.string.contribute_in_translations),
+								modifier = Modifier.size(32.dp)
+							)
+							Spacer(5.dp)
+							Text(
+								text = stringResource(R.string.contribute_in_translations),
+								style = MaterialTheme.typography.labelMediumEmphasized
+							)
+						}
 					}
 				}
 

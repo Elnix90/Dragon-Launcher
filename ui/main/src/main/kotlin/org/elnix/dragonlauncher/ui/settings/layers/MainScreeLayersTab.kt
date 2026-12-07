@@ -33,6 +33,7 @@ import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SliderWithLabel
 import io.github.elnix90.shared.ui.dragon.components.SwitchRow
+import io.github.elnix90.ui.SettingAction
 import org.elnix.dragonlauncher.base.model.serializables.MainScreenLayer
 import org.elnix.dragonlauncher.base.model.serializables.MainScreenLayer.Companion.copyWithEnabled
 import org.elnix.dragonlauncher.base.model.serializables.MainScreenLayer.Companion.label
@@ -206,27 +207,32 @@ fun MainScreeLayersTab(
 									AnimatedVisibility(item.enabled) {
 										@Suppress("SimplifyBooleanWithConstants")
 										DragonSettingsGroup {
-											SwitchRow(
-												state = item.lineBeforeNests,
+											SettingAction(
 												title = R.string.line_before_nests,
-												resetEnabled = item.lineBeforeNests != MainScreenLayer.DragOverlay.defaultLineBeforeNests,
-												onReset = {
+												icon = R.drawable.format_size
+											) {
+												SwitchRow(
+													state = item.lineBeforeNests,
+													title = R.string.line_before_nests,
+													resetEnabled = item.lineBeforeNests != MainScreenLayer.DragOverlay.defaultLineBeforeNests,
+													onReset = {
+														swipeService.mainScreenLayerOrder.value =
+															order.map {
+																if (it is MainScreenLayer.DragOverlay) {
+																	it.copy(
+																		lineBeforeNests = MainScreenLayer.DragOverlay.defaultLineBeforeNests
+																	)
+																} else {
+																	it
+																}
+															}
+													}
+												) { newValue ->
 													swipeService.mainScreenLayerOrder.value =
 														order.map {
-															if (it is MainScreenLayer.DragOverlay) {
-																it.copy(
-																	lineBeforeNests = MainScreenLayer.DragOverlay.defaultLineBeforeNests
-																)
-															} else {
-																it
-															}
+															if (it is MainScreenLayer.DragOverlay) it.copy(lineBeforeNests = newValue) else it
 														}
 												}
-											) { newValue ->
-												swipeService.mainScreenLayerOrder.value =
-													order.map {
-														if (it is MainScreenLayer.DragOverlay) it.copy(lineBeforeNests = newValue) else it
-													}
 											}
 										}
 									}

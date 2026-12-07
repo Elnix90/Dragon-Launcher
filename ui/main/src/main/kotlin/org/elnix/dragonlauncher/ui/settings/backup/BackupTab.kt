@@ -167,10 +167,16 @@ fun BackupTab(backupViewModel: BackupViewModel = activityViewModel()) {
 				description = backupPath ?: stringResource(R.string.backup_location_unset),
 				modifier = Modifier.dragonSettingGroup()
 			)
-			DragonButton(
-				onClick = { autoBackupLauncher.launch("dragonlauncher-auto-backup.json") }
+			SettingAction(
+				title = R.string.backup_location,
+				description = R.string.backup_location_desc,
+				icon = R.drawable.folder_open
 			) {
-				Text(stringResource(R.string.backup_location_desc))
+				DragonButton(
+					onClick = { autoBackupLauncher.launch("dragonlauncher-auto-backup.json") }
+				) {
+					Text(stringResource(R.string.backup_location_desc))
+				}
 			}
 
 			SettingsItem(

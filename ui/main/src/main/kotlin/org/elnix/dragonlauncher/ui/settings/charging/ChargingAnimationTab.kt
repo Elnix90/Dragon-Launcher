@@ -21,6 +21,7 @@ import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
@@ -75,12 +76,18 @@ fun ChargingAnimationTab() {
 			}
 		) {
 			DragonSettingsGroup {
-				SwitchRow(
+				SettingAction(
 					title = R.string.charging_animation,
 					description = R.string.charging_animation_desc,
-					icon = R.drawable.battery_charging,
-					state = showChargingAnimation
-				) { showChargingAnimation = it }
+					icon = R.drawable.battery_charging
+				) {
+					SwitchRow(
+						title = R.string.charging_animation,
+						description = R.string.charging_animation_desc,
+						icon = R.drawable.battery_charging,
+						state = showChargingAnimation
+					) { showChargingAnimation = it }
+				}
 
 				Setting(ChargingAnimationSettingsStore.color, enabled = showChargingAnimation)
 				Setting(ChargingAnimationSettingsStore.amountMultiplier, enabled = showChargingAnimation)

@@ -31,6 +31,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.SettingAction
 import org.elnix.dragonlauncher.base.model.models.Application
 import org.elnix.dragonlauncher.base.model.models.ReminderMode
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
@@ -127,20 +128,25 @@ fun WellbeingTab(
 			) {
 				customItem(
 					buttonGroupContent = {
-						DragonButton(
-							onClick = { viewModel.showAppPicker.value = true },
-							interactionSource = interactionSources[0],
-							modifier =
-								Modifier
-									.weight(1f)
-									.animateWidth(interactionSources[0])
+						SettingAction(
+							title = R.string.add_app,
+							icon = R.drawable.add
 						) {
-							Icon(
-								painter = painterResource(R.drawable.add),
-								contentDescription = null
-							)
-							Spacer(5.dp)
-							Text(stringResource(R.string.add_app))
+							DragonButton(
+								onClick = { viewModel.showAppPicker.value = true },
+								interactionSource = interactionSources[0],
+								modifier =
+									Modifier
+										.weight(1f)
+										.animateWidth(interactionSources[0])
+							) {
+								Icon(
+									painter = painterResource(R.drawable.add),
+									contentDescription = null
+								)
+								Spacer(5.dp)
+								Text(stringResource(R.string.add_app))
+							}
 						}
 					},
 					menuContent = {}
@@ -148,25 +154,30 @@ fun WellbeingTab(
 
 				customItem(
 					buttonGroupContent = {
-						DragonButton(
-							onClick = {
-								viewModel.onAddSocialMedia(
-									allApps.map { it.packageName }.toSet(),
-									pausedApps
-								)
-							},
-							interactionSource = interactionSources[1],
-							modifier =
-								Modifier
-									.weight(1f)
-									.animateWidth(interactionSources[1])
+						SettingAction(
+							title = R.string.add_social_media,
+							icon = R.drawable.apps
 						) {
-							Icon(
-								painter = painterResource(R.drawable.apps),
-								contentDescription = null
-							)
-							Spacer(5.dp)
-							Text(stringResource(R.string.add_social_media))
+							DragonButton(
+								onClick = {
+									viewModel.onAddSocialMedia(
+										allApps.map { it.packageName }.toSet(),
+										pausedApps
+									)
+								},
+								interactionSource = interactionSources[1],
+								modifier =
+									Modifier
+										.weight(1f)
+										.animateWidth(interactionSources[1])
+							) {
+								Icon(
+									painter = painterResource(R.drawable.apps),
+									contentDescription = null
+								)
+								Spacer(5.dp)
+								Text(stringResource(R.string.add_social_media))
+							}
 						}
 					},
 					menuContent = {}

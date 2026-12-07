@@ -51,6 +51,7 @@ import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.FONT_PROVIDER
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
@@ -156,31 +157,36 @@ fun FontTab() {
 								verticalAlignment = Alignment.CenterVertically,
 								horizontalArrangement = Arrangement.spacedBy(12.dp)
 							) {
-								DragonButton(
-									onClick = {
-										filePickerLauncher.launch(
-											arrayOf(
-												"font/ttf",
-												"font/otf",
-												"application/x-font-ttf",
-												"application/x-font-otf",
-												"application/octet-stream"
-											)
-										)
-									},
-									modifier = Modifier.weight(3f)
+								SettingAction(
+									title = R.string.font_import,
+									icon = R.drawable.add
 								) {
-									Icon(
-										painter = painterResource(R.drawable.add),
-										contentDescription = null,
-										modifier = Modifier.size(16.dp)
-									)
-									Spacer(6.dp)
-									Text(
-										stringResource(R.string.font_import),
-										fontSize = 12.sp,
-										maxLines = 1
-									)
+									DragonButton(
+										onClick = {
+											filePickerLauncher.launch(
+												arrayOf(
+													"font/ttf",
+													"font/otf",
+													"application/x-font-ttf",
+													"application/x-font-otf",
+													"application/octet-stream"
+												)
+											)
+										},
+										modifier = Modifier.weight(3f)
+									) {
+										Icon(
+											painter = painterResource(R.drawable.add),
+											contentDescription = null,
+											modifier = Modifier.size(16.dp)
+										)
+										Spacer(6.dp)
+										Text(
+											stringResource(R.string.font_import),
+											fontSize = 12.sp,
+											maxLines = 1
+										)
+									}
 								}
 
 								DragonIconButton(

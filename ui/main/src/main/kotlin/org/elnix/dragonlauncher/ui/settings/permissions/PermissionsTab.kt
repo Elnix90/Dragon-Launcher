@@ -23,6 +23,7 @@ import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.shared.ui.dragon.components.ValidateCancelButtons
+import io.github.elnix90.ui.SettingAction
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.permissions.PermissionGroup
@@ -45,19 +46,25 @@ fun PermissionsTab(
 			viewModel.states.forEach { (group, state) ->
 				val granted by state.collectAsState()
 
-				SwitchRow(
-					state = granted,
+				SettingAction(
 					title = group.title,
 					description = group.description,
 					icon = group.icon
 				) {
-					when (group) {
-						PermissionGroup.Accessibility -> {
-							showAccessibilityDialog = true
-						}
+					SwitchRow(
+						state = granted,
+						title = group.title,
+						description = group.description,
+						icon = group.icon
+					) {
+						when (group) {
+							PermissionGroup.Accessibility -> {
+								showAccessibilityDialog = true
+							}
 
-						else -> {
-							viewModel.requestPermission(group)
+							else -> {
+								viewModel.requestPermission(group)
+							}
 						}
 					}
 				}

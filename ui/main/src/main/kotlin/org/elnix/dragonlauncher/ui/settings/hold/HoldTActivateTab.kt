@@ -40,6 +40,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SliderWithLabel
 import io.github.elnix90.shared.ui.dragon.generic.MultiSelectConnectedButtonRow
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -466,26 +467,31 @@ private fun EditBlock(
 		Setting(HoldToActivateArcSettingsStore.longCLickSettingsDuration)
 		Setting(HoldToActivateArcSettingsStore.holdDelayBeforeStartingLongClickSettings)
 		Setting(HoldToActivateArcSettingsStore.rotationsPerSecond)
-		DragonButton(
-			onClick = {
-				scope.launch {
-					/**
-					 * The number of rotations to achieve the same speed in both sides of the shape when playing (works best with circle)
-					 */
-					val magicNumber = 1000f / longCLickSettingsDuration
-					HoldToActivateArcSettingsStore.rotationsPerSecond.set(ctx, magicNumber)
-				}
-			}
+		SettingAction(
+			title = R.string.automatic_magic_number,
+			icon = R.drawable.flash_auto
 		) {
-			Icon(
-				painter = painterResource(R.drawable.flash_auto),
-				contentDescription = null
-			)
-			Spacer(5.dp)
-			Text(
-				text = stringResource(R.string.automatic_magic_number),
-				style = MaterialTheme.typography.labelMediumEmphasized
-			)
+			DragonButton(
+				onClick = {
+					scope.launch {
+						/**
+						 * The number of rotations to achieve the same speed in both sides of the shape when playing (works best with circle)
+						 */
+						val magicNumber = 1000f / longCLickSettingsDuration
+						HoldToActivateArcSettingsStore.rotationsPerSecond.set(ctx, magicNumber)
+					}
+				}
+			) {
+				Icon(
+					painter = painterResource(R.drawable.flash_auto),
+					contentDescription = null
+				)
+				Spacer(5.dp)
+				Text(
+					text = stringResource(R.string.automatic_magic_number),
+					style = MaterialTheme.typography.labelMediumEmphasized
+				)
+			}
 		}
 
 		SettingsItem(
