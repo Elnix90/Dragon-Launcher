@@ -63,6 +63,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -127,6 +128,8 @@ import org.elnix.dragonlauncher.base.Constants.URLs.MAILTO_LINK
 import org.elnix.dragonlauncher.base.Constants.URLs.REDDIT_LINK
 import org.elnix.dragonlauncher.base.Constants.URLs.TELEGRAM_LINK
 import org.elnix.dragonlauncher.base.Constants.URLs.WEBLATE_LINK
+import org.elnix.dragonlauncher.base.loadContributorsStats
+import org.elnix.dragonlauncher.base.model.models.ContributorStats
 import org.elnix.dragonlauncher.base.model.models.SocialLink
 import org.elnix.dragonlauncher.base.model.models.buyMeACoffee
 import org.elnix.dragonlauncher.base.model.models.codeberg
@@ -196,6 +199,10 @@ fun SettingsScreen(
 
 	var showLanguageSheet by viewModel.showLanguageSheet
 	var showBottomSearch by viewModel.showBottomSearch
+
+	val contributorStats by produceState(emptyMap<String, ContributorStats>()) {
+		value = loadContributorsStats(ctx)
+	}
 
 	SettingsScaffold(
 		title = stringResource(R.string.settings),
@@ -403,6 +410,7 @@ fun SettingsScreen(
 						shape = MaterialShapes.Circle,
 						imageRes = R.mipmap.elnix90,
 						description = stringResource(R.string.app_developer),
+						stats = contributorStats["Elnix90"],
 						github(ELNIX90_GITHUB_PROFILE_LINK),
 						buyMeACoffee(ELNIX90_BUY_ME_A_COFFEE)
 					)
@@ -414,16 +422,17 @@ fun SettingsScreen(
 						shape = MaterialShapes.Gem,
 						imageRes = R.mipmap.yoanndev90,
 						description = stringResource(R.string.yoann_desc),
+						stats = contributorStats["YoannDev90"],
 						github("https://github.com/YoannDev90"),
 						buyMeACoffee("https://buymeacoffee.com/yoanndev90")
 					)
 
-					// TODO write script to fetch total lines added / removed and display them per user
 					ContributorItem(
 						name = "Lucky",
 						shape = MaterialShapes.Cookie7Sided,
 						imageRes = R.mipmap.lucky_the_cookie,
 						description = stringResource(R.string.lucky_desc),
+						stats = contributorStats["Lucky"],
 						github("https://lthb.fr")
 					)
 
@@ -432,6 +441,7 @@ fun SettingsScreen(
 						shape = MaterialShapes.Pill,
 						imageRes = R.mipmap.federico,
 						description = stringResource(R.string.federico_desc),
+						stats = contributorStats["Federico"],
 						github("https://github.com/federicobuttafuori")
 					)
 				}
