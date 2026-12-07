@@ -276,7 +276,7 @@
     <string name="width_actions_settings">ドロワーアクション設定</string>
     <string name="font_selector">フォントセレクター</string>
     <string name="font_manage_help">フォントを管理します。TTF/OTFファイルをインポートすることができます。</string>
-    <string name="font_import">インポート</string>
+    <string name="font_import">フォントを読み込む</string>
     <string name="font_installed_fonts">インストールされたフォント</string>
     <string name="font_confirm_delete">確認 (%1$d)</string>
     <string name="search_widgets">ウィジェットを検索…</string>

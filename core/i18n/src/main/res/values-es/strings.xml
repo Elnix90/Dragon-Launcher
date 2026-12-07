@@ -552,7 +552,7 @@
     <string name="appearance">Apariencia</string>
     <string name="backup">Respaldo</string>
     <string name="font_manage_help">Configurar fuentes. Puedes importar tus propias fuentes usando archivos TTF/OTF o conseguirlos desde Google Fonts.</string>
-    <string name="font_import">Importar</string>
+    <string name="font_import">Importar fuente</string>
     <string name="font_installed_fonts">Fuentes instaladas</string>
     <string name="font_confirm_delete">¿Confirmar? (%1$d)</string>
     <string name="search_widgets">Buscando widgets…</string>

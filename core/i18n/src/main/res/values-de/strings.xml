@@ -548,7 +548,7 @@
     <string name="not_supported_in_this_android_version">Nicht unterstützt in dieser Android-Version</string>
     <string name="please_enable_accessibility_services_to_use_that_feature">Bitte aktivieren Sie den Barrierefreiheitsdienst, um diese Funktion zu nutzen</string>
     <string name="font_manage_help">Verwalte Schriftarten hier. Du kannst deine eigenen TTF/OTF-Dateien importieren oder vom Google Fonts Katalog herunterladen.</string>
-    <string name="font_import">Importieren</string>
+    <string name="font_import">Schriftart importieren</string>
     <string name="font_installed_fonts">Installierte Schriftarten</string>
     <string name="font_confirm_delete">Bestätigen (%1$d)</string>
     <string name="select_all">Alles auswählen</string>

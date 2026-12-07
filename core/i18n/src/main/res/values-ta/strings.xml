@@ -76,7 +76,7 @@
     <string name="close_app_drawer">அலமாரியை மூடு</string>
     <string name="font_selector">எழுத்துரு தேர்வி</string>
     <string name="font_manage_help">எழுத்துருக்களை இங்கே நிர்வகிக்கவும். உங்கள் சொந்த TTF/OTF கோப்புகளை நீங்கள் இறக்குமதி செய்யலாம் அல்லது Google எழுத்துருக்கள் பட்டியலில் இருந்து பதிவிறக்கம் செய்யலாம்.</string>
-    <string name="font_import">இறக்குமதி</string>
+    <string name="font_import">வடிவெழுத்தை இறக்குமதி செய்</string>
     <string name="font_installed_fonts">நிறுவப்பட்ட எழுத்துருக்கள்</string>
     <string name="font_confirm_delete">உறுதிப்படுத்தவும் (%1$d)</string>
     <string name="toggle_kb">விசைப்பலகையை நிலைமாற்று</string>

@@ -580,7 +580,7 @@
     <string name="copied_to_clipboard">Copié dans le presse-papier !</string>
     <string name="usage_access">Accès aux statistiques d\'utilisation</string>
     <string name="font_manage_help">Gérez vos polices ici. Vous pouvez importer vos propres fichiers TTF/OTF ou en télécharger depuis le catalogue Google Fonts.</string>
-    <string name="font_import">Importer</string>
+    <string name="font_import">Importer une police</string>
     <string name="font_installed_fonts">Polices installées</string>
     <string name="font_confirm_delete">Confirmer (%1$d)</string>
     <string name="search_widgets">Rechercher des widgets…</string>

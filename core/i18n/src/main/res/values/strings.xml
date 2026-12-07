@@ -82,7 +82,7 @@
     <string name="close_app_drawer">Close Drawer</string>
     <string name="font_selector">Font Selector</string>
     <string name="font_manage_help">Manage fonts here. You can import your own TTF/OTF files or download from the Google Fonts catalog.</string>
-    <string name="font_import">Import</string>
+    <string name="font_import">Import font</string>
     <string name="font_installed_fonts">Installed Fonts</string>
     <string name="font_confirm_delete">Confirm (%1$d)</string>
     <string name="toggle_kb">Toggle Keyboard</string>

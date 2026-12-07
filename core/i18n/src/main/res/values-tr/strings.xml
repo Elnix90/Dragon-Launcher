@@ -107,7 +107,7 @@
     <string name="close_app_drawer">Çekmeceyi Kapat</string>
     <string name="font_selector">Font Seçici</string>
     <string name="font_manage_help">Fontları buradan yönet. Kendi sahip olduğun TTF/OTF dosyalarından içe aktarabilir veya Google Fonts Kataloğundan indirebilirsin.</string>
-    <string name="font_import">İçe Aktar</string>
+    <string name="font_import">Yazı Tipini İçe Aktar</string>
     <string name="font_installed_fonts">Yüklenmiş Fontlar</string>
     <string name="font_confirm_delete">Onayla(%1$d)</string>
     <string name="toggle_kb">Klavyeyi Aç/Kapat</string>

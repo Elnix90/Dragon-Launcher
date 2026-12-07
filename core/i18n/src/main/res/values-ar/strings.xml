@@ -76,7 +76,7 @@
     <string name="close_app_drawer">إغلاق الدرج</string>
     <string name="font_selector">محدد الخطوط</string>
     <string name="font_manage_help">إدارة الخطوط هنا. يمكنك استيراد ملفات TTF/OTF الخاصة بك أو التنزيل من كتالوج خطوط جوجل.</string>
-    <string name="font_import">استيراد</string>
+    <string name="font_import">استيراد الخط</string>
     <string name="font_installed_fonts">الخطوط المثبتة</string>
     <string name="font_confirm_delete">تأكيد (%1$d)</string>
 	<string name="gradient">تدرج</string>

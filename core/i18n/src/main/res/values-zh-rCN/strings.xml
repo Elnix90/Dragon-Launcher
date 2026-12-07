@@ -76,7 +76,7 @@
     <string name="close_app_drawer">关闭抽屉</string>
     <string name="font_selector">字体选择器</string>
     <string name="font_manage_help">在此管理字体。您可以导入自己的 TTF/OTF 文件，或从 Google Fonts 目录中下载。</string>
-    <string name="font_import">导入</string>
+    <string name="font_import">导入字体</string>
     <string name="font_installed_fonts">已安装字体</string>
     <string name="font_confirm_delete">确认删除 (%1$d)</string>
     <string name="toggle_kb">切换键盘显示</string>

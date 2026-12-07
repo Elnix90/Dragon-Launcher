@@ -77,7 +77,7 @@
     <string name="close_app_drawer">Закрыть меню</string>
     <string name="font_selector">Выбор шрифта</string>
     <string name="font_manage_help">Управление шрифтами. Можно импортировать свои файлы TTF/OTF или скачать шрифты из каталога Google Fonts.</string>
-    <string name="font_import">Импорт</string>
+    <string name="font_import">Импорт шрифта</string>
     <string name="font_installed_fonts">Установленные шрифты</string>
     <string name="font_confirm_delete">Подтвердить (%1$d)</string>
     <string name="toggle_kb">Отобразить клавиатуру</string>
