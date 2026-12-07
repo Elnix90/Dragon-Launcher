@@ -493,6 +493,8 @@
     <string name="select_workspace_hint">Choose which workspace opens by default. You can always switch by swiping left or right in the drawer.</string>
     <!--  ─────────────  Pinned Shortcuts  ─────────────  -->
 	<string name="pinned_shortcut_failed">Failed to add shortcut</string>
+	<string name="pinned_shortcut_added">Added in the center of the nest</string>
+	<string name="pinned_shortcut_already_exists">Shortcut already exists</string>
     <string name="pinned_shortcuts">Shortcuts</string>
     <string name="no_pinned_shortcuts">No shortcuts available</string>
     <string name="launch_activity">Launch Activity</string>
