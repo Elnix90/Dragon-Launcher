@@ -3,13 +3,21 @@ package org.elnix.dragonlauncher.activities
 import android.content.pm.LauncherApps
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.lifecycleScope
+import dagger.hilt.android.AndroidEntryPoint
 import io.github.elnix90.logging.logD
 import io.github.elnix90.logging.logW
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.PINNED_SHORTCUTS
+import org.elnix.dragonlauncher.base.model.serializables.Action
+import org.elnix.dragonlauncher.base.model.serializables.Action.LaunchShortcut.Companion.toAction
+import org.elnix.dragonlauncher.base.model.serializables.Point
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.showToast
+import org.elnix.dragonlauncher.points.PointsService
+import javax.inject.Inject
 
 /**
  * Activity that receives pinned shortcut requests from other apps.
@@ -22,7 +30,11 @@ import org.elnix.dragonlauncher.ktx.showToast
  * The Android system sends an intent with action
  * [LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT] to this activity.
  */
+@AndroidEntryPoint
 class PinnedShortcutActivity : ComponentActivity() {
+	@Inject
+	lateinit var pointsService: PointsService
+
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
 
@@ -67,55 +79,36 @@ class PinnedShortcutActivity : ComponentActivity() {
 
 		// Add the shortcut as a new swipe point on circle 0, nest 0
 		lifecycleScope.launch {
-//            TODO make it send intent to add a point
-//            try {
-//                val existingPoints = SwipeSettingsStore.getPoints(this@PinnedShortcutActivity)
-//
-//                // Check if this shortcut is already added
-//                val alreadyExists = existingPoints.any { point ->
-//                    val action = point.action
-//                    action is Action.LaunchShortcut &&
-//                            action.packageName == packageName &&
-//                            action.shortcutId == shortcutId
-//                }
-//
-//                if (alreadyExists) {
-//                    showToast(
-//                        getString(
-//                            R.string.pinned_shortcut_already_exists,
-//                            shortLabel
-//                        )
-//                    )
-//                    finish()
-//                    return@launch
-//                }
-//
-//                // Create a new point at a random angle on circle 0
-//                val angle = (0..359).random().toDouble()
-//
-//                val newPoint = Point(
-//                    id = UUID.randomUUID().toString(),
-//                    angleDeg = angle,
-//                    action = Action.LaunchShortcut(packageName, shortcutId),
-//                    circleNumber = 0,
-//                    nestId = 0
-//                )
-//
-//                // Save the updated points list
-//                val updatedPoints = existingPoints + newPoint
-//                SwipeSettingsStore.savePoints(this@PinnedShortcutActivity, updatedPoints)
-//
-//                logD(PINNED_SHORTCUTS) { "Shortcut added as point: $shortLabel at $angle°" }
-//                showToast(
-//                    getString(
-//                        R.string.pinned_shortcut_added,
-//                        shortLabel
-//                    )
-//                )
-//            } catch (e: Exception) {
-//                logE(PINNED_SHORTCUTS, e) { "Failed to save pinned shortcut" }
-//                showToast(getString(R.string.pinned_shortcut_failed))
-//            }
+			// PointsServiceImpl kicks off load() on a background dispatcher in init, so wait until it
+			// finished before mutating, otherwise the loaded points would overwrite this new point
+			pointsService.allDecodeSuccessful.flow.first { it != null }
+
+			val action = shortcutInfo.toAction()
+			val alreadyExists =
+				pointsService.points.value.values.any { existing ->
+					val existingAction = existing.action
+					existingAction is Action.LaunchShortcut &&
+						existingAction.packageName == packageName
+				}
+
+			if (alreadyExists) {
+				logW(PINNED_SHORTCUTS) { "Shortcut $packageName / $shortcutId ($shortLabel) is already a point" }
+				showToast(getString(R.string.pinned_shortcut_already_exists))
+			} else {
+				pointsService.addPoint(false) { id ->
+					Point(
+						id = id,
+						offset = Offset.Zero,
+						action = action,
+						nestId = 0,
+						shapeId = null
+					)
+				}
+				pointsService.persist()
+
+				logD(PINNED_SHORTCUTS) { "Shortcut $packageName / $shortcutId ($shortLabel) added as a point" }
+				showToast(getString(R.string.pinned_shortcut_added))
+			}
 
 			finish()
 		}
