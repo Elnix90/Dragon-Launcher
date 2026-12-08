@@ -10,6 +10,7 @@ import jakarta.inject.Singleton
 import org.elnix.dragonlauncher.applaunch.AppLaunchService
 import org.elnix.dragonlauncher.applications.AppRepository
 import org.elnix.dragonlauncher.lifecycle.LifecycleService
+import org.elnix.dragonlauncher.permissions.PermissionsManager
 import org.elnix.dragonlauncher.points.NestsNavigationService
 import org.elnix.dragonlauncher.points.PointsService
 import org.elnix.dragonlauncher.shizuku.ShizukuService
@@ -24,6 +25,7 @@ internal object SwipeModule {
 	fun provideSwipeService(
 		@ApplicationContext ctx: Context,
 		widgetsService: WidgetsService,
+		permissionsManager: PermissionsManager,
 		nestsNavigationService: NestsNavigationService,
 		pointsService: PointsService,
 		appLaunchService: AppLaunchService,
@@ -33,6 +35,7 @@ internal object SwipeModule {
 		usageStatsService: UsageStatsService
 	): SwipeService = SwipeServiceImpl(
 		ctx = ctx,
+		permissionsManager = permissionsManager,
 		nestsNavigationService = nestsNavigationService,
 		widgetsService = widgetsService,
 		pointsService = pointsService,

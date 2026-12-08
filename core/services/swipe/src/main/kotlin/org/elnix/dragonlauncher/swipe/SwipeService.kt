@@ -64,6 +64,8 @@ import org.elnix.dragonlauncher.ktx.hasUriReadPermission
 import org.elnix.dragonlauncher.ktx.isNotBlankJson
 import org.elnix.dragonlauncher.ktx.showToast
 import org.elnix.dragonlauncher.lifecycle.LifecycleService
+import org.elnix.dragonlauncher.permissions.PermissionGroup
+import org.elnix.dragonlauncher.permissions.PermissionsManager
 import org.elnix.dragonlauncher.points.NestsNavigationService
 import org.elnix.dragonlauncher.points.PointsService
 import org.elnix.dragonlauncher.services.SystemControl
@@ -185,6 +187,7 @@ interface SwipeService {
 
 internal class SwipeServiceImpl(
 	private val ctx: Context,
+	private val permissionsManager: PermissionsManager,
 	private val nestsNavigationService: NestsNavigationService,
 	private val widgetsService: WidgetsService,
 	private val pointsService: PointsService,
@@ -465,6 +468,17 @@ internal class SwipeServiceImpl(
 		usageStatsService.recordLiveNestEntry(depth)
 	}
 
+	private val hasAccessibilityPermission = permissionsManager.hasPermission(PermissionGroup.Accessibility)
+
+	private fun askEnableAccessibility(allowed: () -> Unit) {
+		if (!hasAccessibilityPermission.value) {
+			ctx.showToast(ctx.getString(R.string.please_enable_accessibility_services_to_use_that_feature))
+			launchAction(Action.OpenDragonLauncherSettings(NavigationRoute.Permissions))
+		} else {
+			allowed()
+		}
+	}
+
 	private fun launchAction(
 		action: Action,
 		fromDrag: Boolean
@@ -504,12 +518,9 @@ internal class SwipeServiceImpl(
 			}
 
 			Action.NotificationShade -> {
-				if (!SystemControl.isServiceEnabled(ctx)) {
-					ctx.showToast(ctx.getString(R.string.please_enable_accessibility_services_to_use_that_feature))
-					SystemControl.openServiceSettings(ctx)
-					return
+				askEnableAccessibility {
+					SystemControl.expandNotifications()
 				}
-				SystemControl.expandNotifications()
 			}
 
 			Action.ControlPanel -> {
@@ -537,15 +548,12 @@ internal class SwipeServiceImpl(
 			}
 
 			Action.Lock -> {
-				if (!SystemControl.isServiceEnabled(ctx)) {
-					ctx.showToast("Please enable accessibility settings to use that feature")
-					SystemControl.openServiceSettings(ctx)
-					return
-				}
-				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-					SystemControl.lockScreen(ctx)
-				} else {
-					ctx.showToast(ctx.getString(R.string.not_supported_in_this_android_version))
+				askEnableAccessibility {
+					if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+						SystemControl.lockScreen(ctx)
+					} else {
+						ctx.showToast(ctx.getString(R.string.not_supported_in_this_android_version))
+					}
 				}
 			}
 
@@ -584,12 +592,9 @@ internal class SwipeServiceImpl(
 			}
 
 			Action.OpenRecentApps -> {
-				if (!SystemControl.isServiceEnabled(ctx)) {
-					ctx.showToast("Please enable accessibility settings to use that feature")
-					SystemControl.openServiceSettings(ctx)
-					return
+				askEnableAccessibility {
+					SystemControl.openRecentApps(ctx)
 				}
-				SystemControl.openRecentApps(ctx)
 			}
 
 			is Action.RunAdbCommand -> {
