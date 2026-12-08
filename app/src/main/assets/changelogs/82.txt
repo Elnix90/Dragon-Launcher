@@ -1,0 +1,8 @@
+4.7.3 (Têtard)
+2026-12-08
+[NEW]
+* More settings indexable by search
+[FIXED]
+* Complete accessibility disclosure to any paths trying to use it
+* pinned shortcuts are now working again
+* Hide debug settings from search
