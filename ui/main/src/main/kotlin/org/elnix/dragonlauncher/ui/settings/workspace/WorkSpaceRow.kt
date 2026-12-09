@@ -26,16 +26,15 @@ import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.WorkspaceAction
 import org.elnix.dragonlauncher.base.model.serializables.Workspace
 import org.elnix.dragonlauncher.i18n.R
-import sh.calvin.reorderable.ReorderableCollectionItemScope
+import sh.calvin.reorderable.ReorderableListItemScope
 
 @Composable
-fun ReorderableCollectionItemScope.WorkspaceRow(
+fun ReorderableListItemScope.WorkspaceRow(
 	workspace: Workspace,
 	isDragging: Boolean = false,
 	onClick: () -> Unit,
 	onCheck: (Boolean) -> Unit,
-	onAction: (WorkspaceAction) -> Unit,
-	onDragEnd: () -> Unit
+	onAction: (WorkspaceAction) -> Unit
 ) {
 	val scale by animateFloatAsState(if (isDragging) 1.03f else 1f)
 	val elevation by animateDpAsState(if (isDragging) 16.dp else 0.dp)
@@ -46,7 +45,7 @@ fun ReorderableCollectionItemScope.WorkspaceRow(
 		modifier =
 			Modifier
 				.scale(scale)
-				.longPressDraggableHandle(onDragStopped = onDragEnd)
+				.longPressDraggableHandle()
 				.clickable(onClick = onClick)
 	) {
 		Row(
@@ -89,7 +88,7 @@ fun ReorderableCollectionItemScope.WorkspaceRow(
 				painter = painterResource(R.drawable.drag_handle),
 				contentDescription = stringResource(R.string.drag_handle),
 				tint = if (isDragging) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-				modifier = Modifier.draggableHandle(onDragStopped = onDragEnd)
+				modifier = Modifier.draggableHandle()
 			)
 		}
 	}
