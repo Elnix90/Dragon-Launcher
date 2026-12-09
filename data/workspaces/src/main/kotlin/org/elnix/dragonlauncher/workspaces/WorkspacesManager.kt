@@ -92,6 +92,7 @@ class WorkspacesManager(
 	}
 
 	fun createWorkspace(name: String, type: WorkspaceType) {
+		if (name.isBlank()) return
 		update { old ->
 			old +
 				Workspace(
@@ -105,6 +106,7 @@ class WorkspacesManager(
 	}
 
 	fun editWorkspace(oldId: String, newId: String, type: WorkspaceType) {
+		if (newId.isBlank()) return
 		updateWs(oldId) { old ->
 			old.copy(id = newId, type = type)
 		}
