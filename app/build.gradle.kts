@@ -22,8 +22,8 @@ extensions.configure<ApplicationExtension> {
 
 	defaultConfig {
 		applicationId = "org.elnix.dragonlauncher"
-		versionName = "4.7.3"
-		versionCode = 82
+		versionName = "4.7.4"
+		versionCode = 83
 	}
 
 	val hasSigningConfig =
