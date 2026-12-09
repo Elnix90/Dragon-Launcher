@@ -155,7 +155,6 @@
     <string name="icon_packs">Наборы значков</string>
     <string name="icon_pack_help">Выбор набора значков для приложений. Сначала установите наборы из Вашего магазина приложений.</string>
     <string name="use_original_app_icon">Использовать исходные значки</string>
-    <string name="accessibility_service_description">Позволяет DragonLauncher открывать шторку уведомлений, панель быстрых настроек, недавние приложения и определять текущую активность (для пользователей Xiaomi, которые не могут сделать Dragon лаунчером по умолчанию без потери навигации жестами)</string>
     <string name="ok">OK</string>
     <string name="system_default">Как в системе</string>
     <string name="status_bar">Строка состояния</string>
@@ -527,10 +526,7 @@
     <string name="show_debug_infos_workspace">Отладка на странице рабочих областей</string>
     <string name="show_debug_infos_workspace_desc">Показывать отладочную информацию в рабочей области</string>
     <string name="has_initialized">Инициализация выполнена</string>
-    <string name="use_accessibility_instead_of_context">Использовать спец. возможности вместо контекста</string>
-    <string name="use_accessibility_instead_of_context_desc">Раскрывать панель действий через службу специальных возможностей, а не через контекст</string>
     <string name="auto_raise_dragon_on_system_launcher">Автозапуск Dragon поверх системного лаунчера</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">Автоматически открывать Dragon, когда вы попадаете в системный лаунчер (нужны специальные возможности)</string>
     <string name="are_you_sure">Вы уверены?</string>
     <string name="store_reset">Хранилища сброшены</string>
     <string name="debug_infos">Отладочная информация</string>
@@ -592,7 +588,6 @@
     <string name="configure_draw_order">Порядок отрисовки</string>
     <string name="debug_mode_already_enabled">Режим отладки уже включён</string>
     <string name="not_supported_in_this_android_version">Не поддерживается в этой версии Android</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">Включите службу специальных возможностей, чтобы использовать эту функцию</string>
     <string name="backup_location">Место для копий</string>
     <string name="backup_location_desc">Нажмите, чтобы выбрать</string>
     <string name="backup_triggered">Резервная копия создана вручную</string>
@@ -609,8 +604,6 @@
     <string name="permission_notifications_access_desc">Позволяет Dragon Launcher читать уведомления, чтобы показывать их в строке состояния рядом с приложениями.</string>
     <string name="permission_app_shortcuts_title">Ярлыки приложений</string>
     <string name="permission_app_shortcuts_desc">Позволяет Dragon Launcher читать ярлыки, которые публикуют приложения, чтобы они появлялись в меню и в результатах поиска.</string>
-    <string name="permission_accessibility_title">Служба специальных возможностей</string>
-    <string name="permission_accessibility_desc">Позволяет Dragon Launcher открывать шторку уведомлений, панель быстрых настроек и недавние приложения. В основном нужно на устройствах, где сторонний лаунчер теряет навигацию жестами.</string>
     <string name="permission_manage_profiles_title">Лаунчер по умолчанию</string>
     <string name="permission_manage_profiles_desc">Позволяет Dragon Launcher управлять рабочим и частным профилями: приостанавливать, блокировать и переключаться между ними.</string>
     <string name="permission_usage_stat_title">Доступ к статистике</string>
@@ -913,7 +906,6 @@
     <string name="reset_drawer">Сбросить все настройки меню приложений?</string>
     <string name="reset_workspaces">Сбросить все рабочие области?</string>
     <string name="log_level">Уровень журнала</string>
-    <string name="accessibility">Специальные возможности</string>
     <string name="system">Система</string>
     <string name="position">Положение</string>
     <string name="name_and_action">Название и действие</string>
@@ -1135,4 +1127,12 @@
     <string name="n_settings_found">%1$d настройки найдены</string>
     <string name="backup_location_unset">Местоположение восстановления не выставлено</string>
     <string name="weblate">Weblate</string>
+    <string name="accessibility">Специальные возможности</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher использует службу специальных возможностей Android, чтобы открывать шторку уведомлений, панель быстрых настроек и список недавних приложений. Если включен автоматический вывод Dragon на передний план при появлении системного лаунчера, служба использует события изменения окна, чтобы обнаружить системный лаунчер и вывести Dragon Launcher на передний план. Эти события могут содержать имя пакета и текст активного приложения. Dragon Launcher обрабатывает их на устройстве и не отправляет на сервер. Нажмите «Принять», чтобы продолжить. Службу можно отключить в настройках в любое время.</string>
+    <string name="permission_accessibility_title">Служба специальных возможностей</string>
+    <string name="permission_accessibility_desc">Позволяет Dragon Launcher открывать шторку уведомлений, панель быстрых настроек и список недавних приложений.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Включите службу специальных возможностей, чтобы использовать эту функцию</string>
+    <string name="use_accessibility_instead_of_context">Использовать спец. возможности вместо контекста</string>
+    <string name="use_accessibility_instead_of_context_desc">Раскрывать панель действий через службу специальных возможностей, а не через контекст</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Автоматически открывать Dragon, когда вы попадаете в системный лаунчер (нужны специальные возможности)</string>
 </resources>

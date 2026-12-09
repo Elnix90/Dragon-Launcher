@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">يسمح لـ مشغل التنين بفتح ستارة الإشعارات، ولوحة الإعدادات السريعة، وفتح التطبيقات الحديثة، والتحقق من النشاط الحالي (لمستخدمي شاومي الذين لا يمكنهم تعيين التنين كمشغل افتراضي دون فقدان التنقل بالإيماءات)</string>
     <string name="help">مساعدة</string>
     <string name="reset_default_settings">إعادة ضبط الإعدادات الافتراضية</string>
     <string name="reset_settings_in_this_tab">إعادة ضبط الإعدادات الافتراضية في هذا التبويب</string>
@@ -579,10 +578,7 @@
     <string name="show_debug_infos_workspace">إظهار معلومات التصحيح في صفحة مساحة العمل</string>
     <string name="show_debug_infos_workspace_desc">عرض معلومات تصحيح الأخطاء في مساحة العمل</string>
     <string name="has_initialized">تمت التهيئة</string>
-    <string name="use_accessibility_instead_of_context">استخدام إمكانية الوصول بدلاً من السياق</string>
-    <string name="use_accessibility_instead_of_context_desc">توسيع لوحة الإجراءات باستخدام إمكانية الوصول بدلاً من السياق</string>
     <string name="auto_raise_dragon_on_system_launcher">تشغيل التنين تلقائياً عند مشغل النظام</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">رفع التنين تلقائياً عندما تكون في مشغل النظام (يتطلب إمكانية الوصول)</string>
     <string name="are_you_sure">هل أنت متأكد؟</string>
     <string name="store_reset">إعادة ضبط المخازن</string>
     <string name="debug_infos">معلومات التصحيح</string>
@@ -638,7 +634,6 @@
     <string name="configure_draw_order">تكوين ترتيب الرسم</string>
     <string name="debug_mode_already_enabled">وضع تصحيح الأخطاء مفعل بالفعل</string>
     <string name="not_supported_in_this_android_version">غير مدعوم في هذا الإصدار من أندرويد</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">يرجى تفعيل خدمة إمكانية الوصول لاستخدام هذه الميزة</string>
     <string name="backup_location">موقع النسخ الاحتياطي</string>
     <string name="backup_location_desc">انقر لتحديد الوجهة</string>
     <string name="backup_triggered">تم تشغيل النسخ الاحتياطي يدوياً</string>
@@ -722,4 +717,12 @@
     <string name="pick_a">اختر</string>
     <string name="command">أمراً</string>
     <string name="show_toast">إظهار رسالة منبثقة (Toast)</string>
+    <string name="accessibility">إمكانية الوصول</string>
+    <string name="accessibility_service_disclosure">يستخدم Dragon Launcher خدمة إمكانية الوصول في Android لفتح لوحة الإشعارات والإعدادات السريعة والتطبيقات الأخيرة. عند تفعيل ميزة إظهار Dragon تلقائياً في المقدمة عند ظهور مشغّل النظام، تستخدم الخدمة أحداث تغيير النوافذ لاكتشاف ظهور مشغّل النظام وإظهار Dragon Launcher في المقدمة. قد تتضمن هذه الأحداث اسم حزمة التطبيق النشط ونصه. يعالج Dragon Launcher هذه الأحداث على جهازك ولا يرسلها إلى خادم. اضغط على «موافقة» للمتابعة. يمكنك إيقاف الخدمة في الإعدادات في أي وقت.</string>
+    <string name="permission_accessibility_title">خدمة إمكانية الوصول</string>
+    <string name="permission_accessibility_desc">تتيح لـ Dragon Launcher فتح لوحة الإشعارات والإعدادات السريعة والتطبيقات الأخيرة.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">يرجى تفعيل خدمة إمكانية الوصول لاستخدام هذه الميزة</string>
+    <string name="use_accessibility_instead_of_context">استخدام إمكانية الوصول بدلاً من السياق</string>
+    <string name="use_accessibility_instead_of_context_desc">توسيع لوحة الإجراءات باستخدام إمكانية الوصول بدلاً من السياق</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">رفع التنين تلقائياً عندما تكون في مشغل النظام (يتطلب إمكانية الوصول)</string>
 </resources>

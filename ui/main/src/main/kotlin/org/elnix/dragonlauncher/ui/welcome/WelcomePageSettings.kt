@@ -2,8 +2,10 @@ package org.elnix.dragonlauncher.ui.welcome
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -14,43 +16,53 @@ import io.github.elnix90.runtime.asStateNull
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.ui.Setting
+import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
-import org.elnix.dragonlauncher.base.utils.rememberIsDefaultLauncher
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.permissions.PermissionGroup
-import org.elnix.dragonlauncher.permissions.permissionsManager
 import org.elnix.dragonlauncher.settings.stores.map.BackupSettingsStore
-import org.elnix.dragonlauncher.settings.stores.map.ColorModesSettingsStore
 import org.elnix.dragonlauncher.ui.remembers.rememberAutoBackupLauncher
-import org.elnix.dragonlauncher.ui.settings.colors.AppThemePicker
+import org.elnix.dragonlauncher.ui.settings.permissions.AccessibilityDisclosureDialog
 
 @SettingScreen(NavigationRoute.Welcome::class)
 @Composable
-fun WelcomePageSettings() {
+fun WelcomePageSettings(viewModel: WelcomeViewModel) {
 	val ctx = LocalContext.current
+	var showAccessibilityDialog by viewModel.showAccessibilityDialog
 
 	WelcomePagerHeader {
 		DragonSettingsGroup(
-			title = R.string.set_default_launcher,
-			icon = R.drawable.rocket_launch
+			title = R.string.permissions,
+			icon = R.drawable.encrypted
 		) {
-			val isDefaultLauncher by rememberIsDefaultLauncher()
+			viewModel.states.forEach { (group, state) ->
+				val granted by state.collectAsState()
 
-			DragonButton(
-				enabled = !isDefaultLauncher,
-				onClick = {
-					ctx.permissionsManager.requestPermission(PermissionGroup.DefaultLauncher)
-				}
-			) {
-				Text(
-					text = if (isDefaultLauncher) {
-						stringResource(R.string.already_default_launcher)
-					} else {
-						stringResource(R.string.open_default_launcher_settings)
+				SettingAction(
+					title = group.title,
+					description = group.description,
+					icon = group.icon
+				) {
+					SwitchRow(
+						state = granted,
+						title = group.title,
+						description = group.description,
+						icon = group.icon
+					) {
+						when (group) {
+							PermissionGroup.Accessibility -> {
+								showAccessibilityDialog = true
+							}
+
+							else -> {
+								viewModel.requestPermission(group)
+							}
+						}
 					}
-				)
+				}
 			}
 		}
 
@@ -93,10 +105,11 @@ fun WelcomePageSettings() {
 				)
 			}
 		}
+	}
 
-		Spacer(60.dp)
-
-		val defaultTheme by ColorModesSettingsStore.defaultTheme.asStateNull()
-		AppThemePicker(R.string.theme, defaultTheme)
+	if (showAccessibilityDialog) {
+		AccessibilityDisclosureDialog({
+			viewModel.requestPermission(PermissionGroup.Accessibility)
+		}) { showAccessibilityDialog = false }
 	}
 }

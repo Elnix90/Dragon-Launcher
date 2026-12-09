@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">DragonLauncherは通知欄を開き、クイック設定パネルを開き、最近のアプリを開き、現在のアクティビティをチェックできます(Xiaomiユーザーがジェスチャーナビゲーションを失わずにDragonをデフォルトランチャーに設定できない場合)</string>
     <string name="help">ヘルプ</string>
     <string name="reset_default_settings">デフォルト設定をリセットする</string>
     <string name="reset_settings_in_this_tab">このタブでデフォルト設定をリセットしてください</string>
@@ -514,10 +513,7 @@
     <string name="show_debug_infos_workspace">ワークスペースページにデバッグ情報を表示</string>
     <string name="show_debug_infos_workspace_desc">ワークスペース内にデバッグ情報を表示する</string>
     <string name="has_initialized">初期化済み</string>
-    <string name="use_accessibility_instead_of_context">コンテキストの代わりにアクセシビリティを利用する</string>
-    <string name="use_accessibility_instead_of_context_desc">コンテキストの代わりにアクセシビリティを使用してアクションパネルを展開する</string>
     <string name="auto_raise_dragon_on_system_launcher">システムランチャーでDragonを自動起動</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">システムランチャー起動時にDragonを自動で起動する (アクセシビリティ権限が必要)</string>
     <string name="are_you_sure">本当によろしいですか？</string>
     <string name="store_reset">ストアのリセット</string>
     <string name="debug_infos">デバッグ情報</string>
@@ -579,7 +575,6 @@
     <string name="configure_draw_order">描画する順番の変更</string>
     <string name="debug_mode_already_enabled">デバッグモードは既に有効です</string>
     <string name="not_supported_in_this_android_version">このAndroidバージョンはサポートされていません</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">その機能を利用するためにアクセシビリティサービスを有効化してください</string>
     <string name="backup_location">バックアップ先</string>
     <string name="backup_location_desc">タップしてバックアップ先を選択</string>
     <string name="backup_triggered">手動でバックアップされました</string>
@@ -883,7 +878,6 @@
     <string name="reset_drawer">本当に全てのドロワー設定をリセットしますか？</string>
     <string name="reset_workspaces">本当に全てのワークスペースをリセットしますか？</string>
     <string name="log_level">ログレベル</string>
-    <string name="accessibility">アクセシビリティ</string>
     <string name="system">システム</string>
     <string name="position">ポジション</string>
     <string name="name_and_action">名前とアクション</string>
@@ -1015,8 +1009,6 @@
     <string name="permission_notifications_desc">Dragon Launcherに通知の送信を許可することで、一部機能からの通知を受け取れるようになります</string>
     <string name="permission_app_shortcuts_title">アプリショートカット</string>
     <string name="permission_app_shortcuts_desc">Dragon Launcherにショートカットの取得を許可することで、ドロワーや検索時に表示されるようになります。</string>
-    <string name="permission_accessibility_title">アクセシビリティサービス</string>
-    <string name="permission_accessibility_desc">許可することで、Dragon Launcherで通知シェード、設定パネル、最近使用したアプリを開くことができるようになります。主にサードパーティランチャーでジェスチャーナビゲーションが使用できないデバイスで必要となります。</string>
     <string name="permission_manage_profiles_title">デフォルトランチャー</string>
     <string name="permission_manage_profiles_desc">Dragon Launcherを使えば、仕事用プロファイルとプライベート用プロファイルを管理できるので、一時停止、ロック、切り替えが可能です。</string>
     <string name="permission_usage_stat_title">使用状況へのアクセス</string>
@@ -1141,4 +1133,12 @@
     <string name="start_your">開始する</string>
     <string name="journey">旅を</string>
     <string name="silent">サイレント</string>
+    <string name="accessibility">アクセシビリティ</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher は Android のユーザー補助サービスを使用して、通知シェード、クイック設定、最近使ったアプリを開きます。システムランチャーが表示されたときに Dragon を自動的に前面へ戻す機能が有効な場合、サービスはウィンドウ変更イベントを使ってシステムランチャーを検知し、Dragon Launcher を前面に表示します。イベントには、アクティブなアプリのパッケージ名やテキストが含まれることがあります。Dragon Launcher はこれらを端末上で処理し、サーバーには送信しません。続行するには「承諾」をタップしてください。サービスは設定からいつでも無効にできます。</string>
+    <string name="permission_accessibility_title">アクセシビリティサービス</string>
+    <string name="permission_accessibility_desc">Dragon Launcher が通知シェード、クイック設定、最近使ったアプリを開けるようにします。</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">その機能を利用するためにアクセシビリティサービスを有効化してください</string>
+    <string name="use_accessibility_instead_of_context">コンテキストの代わりにアクセシビリティを利用する</string>
+    <string name="use_accessibility_instead_of_context_desc">コンテキストの代わりにアクセシビリティを使用してアクションパネルを展開する</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">システムランチャー起動時にDragonを自動で起動する (アクセシビリティ権限が必要)</string>
 </resources>

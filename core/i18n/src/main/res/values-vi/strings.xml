@@ -1,3 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="accessibility">Trợ năng</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher sử dụng dịch vụ Trợ năng của Android để mở ngăn thông báo, bảng Cài đặt nhanh và ứng dụng gần đây. Khi bật tính năng tự động đưa Dragon lên trước lúc trình khởi chạy hệ thống xuất hiện, dịch vụ dùng sự kiện thay đổi cửa sổ để phát hiện trình khởi chạy hệ thống và đưa Dragon Launcher lên trước. Các sự kiện này có thể chứa tên gói và văn bản của ứng dụng đang hoạt động. Dragon Launcher xử lý chúng trên thiết bị và không gửi đến máy chủ. Nhấn “Chấp nhận” để tiếp tục. Bạn có thể tắt dịch vụ bất cứ lúc nào trong Cài đặt.</string>
+    <string name="permission_accessibility_title">Dịch vụ Trợ năng</string>
+    <string name="permission_accessibility_desc">Cho phép Dragon Launcher mở ngăn thông báo, bảng Cài đặt nhanh và ứng dụng gần đây.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Vui lòng bật dịch vụ Trợ năng để sử dụng tính năng này.</string>
+    <string name="use_accessibility_instead_of_context">Dùng Trợ năng thay cho ngữ cảnh</string>
+    <string name="use_accessibility_instead_of_context_desc">Mở rộng bảng thao tác bằng Trợ năng thay cho ngữ cảnh</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Tự động đưa Dragon lên trước khi trình khởi chạy hệ thống hiển thị (cần bật Trợ năng)</string>
 </resources>

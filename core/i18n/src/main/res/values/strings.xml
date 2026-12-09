@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Dragon Launcher</string>
-    <string name="accessibility_service_description">Allows DragonLauncher to open the notification shade, quick settings panel, open recent apps and check for current activity (for xiaomi users that cannot set Dragon as default launcher without losing gesture navigation</string>
     <string name="help">Help</string>
     <string name="reset_default_settings">Reset default settings</string>
     <string name="reset_settings_in_this_tab">Reset default settings in this tab</string>
@@ -558,10 +557,7 @@
 	<string name="show_debug_infos_workspace">Show debug infos in workspace page</string>
 	<string name="show_debug_infos_workspace_desc">Display debug information in workspace</string>
 	<string name="has_initialized">Has initialized</string>
-	<string name="use_accessibility_instead_of_context">Use accessibility instead of context</string>
-	<string name="use_accessibility_instead_of_context_desc">Expand action panel using accessibility instead of context</string>
 	<string name="auto_raise_dragon_on_system_launcher">Auto launch Dragon on system launcher</string>
-	<string name="auto_raise_dragon_on_system_launcher_desc">Automatically raise Dragon when on the system launcher (requires accessibility)</string>
 	<string name="are_you_sure">Are you sure?</string>
 	<string name="store_reset">Stores reset</string>
 	<string name="debug_infos">Debug Infos</string>
@@ -623,7 +619,6 @@
 	<string name="configure_draw_order">Configure Draw Order</string>
 	<string name="debug_mode_already_enabled">Debug Mode is already enabled</string>
 	<string name="not_supported_in_this_android_version">Not supported in this Android version</string>
-	<string name="please_enable_accessibility_services_to_use_that_feature">Please enable accessibility service to use that feature</string>
 	<string name="backup_location">Backup Location</string>
 	<string name="backup_location_desc">Tap to select destination</string>
 	<string name="backup_triggered">Backup triggered manually</string>
@@ -642,8 +637,6 @@
 	<string name="permission_notifications_access_desc">Allows Dragon Launcher to read your notifications, so they can be displayed in the status bar alongside your apps.</string>
 	<string name="permission_app_shortcuts_title">App Shortcuts</string>
 	<string name="permission_app_shortcuts_desc">Allows Dragon Launcher to read the shortcuts published by your apps, so they appear in the app drawer and in search results.</string>
-	<string name="permission_accessibility_title">Accessibility Service</string>
-	<string name="permission_accessibility_desc">Allows Dragon Launcher to open the notification shade, the quick settings panel and your recent apps. Mainly needed on devices that do not let a third party launcher keep gesture navigation.</string>
 	<string name="permission_manage_profiles_title">Default Launcher</string>
 	<string name="permission_manage_profiles_desc">Lets Dragon Launcher manage your work and private profiles, so you can pause, lock and switch between them.</string>
 	<string name="permission_usage_stat_title">Usage Access</string>
@@ -962,7 +955,6 @@
     <string name="reset_drawer">Are you sure you want to reset all drawer settings?</string>
     <string name="reset_workspaces">Are you sure you want to reset all the workspaces?</string>
     <string name="log_level">Log level</string>
-    <string name="accessibility">Accessibility</string>
     <string name="system">System</string>
     <string name="position">Position</string>
     <string name="name_and_action">Name and action</string>
@@ -1218,4 +1210,12 @@
     <string name="accept">Accept</string>
 	<string name="import_settings_desc">Import from file</string>
 	<string name="export_settings_desc">Export to file</string>
+    <string name="accessibility">Accessibility</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher uses the Android Accessibility service to open the notification shade, Quick Settings, and Recent apps. When the “Auto-raise Dragon on system launcher” option is enabled, the service uses window-change events to detect when the system launcher appears and bring Dragon Launcher to the foreground. These events may include the active application’s package name and text. Dragon Launcher processes these events on your device and does not send them to a server. Tap “Accept” to continue. You can disable the service at any time in Settings.</string>
+    <string name="permission_accessibility_title">Accessibility Service</string>
+    <string name="permission_accessibility_desc">Allows Dragon Launcher to open the notification shade, the quick settings panel and your recent apps</string>
+	<string name="please_enable_accessibility_services_to_use_that_feature">Please enable accessibility service to use that feature</string>
+	<string name="use_accessibility_instead_of_context">Use accessibility instead of context</string>
+	<string name="use_accessibility_instead_of_context_desc">Expand action panel using accessibility instead of context</string>
+	<string name="auto_raise_dragon_on_system_launcher_desc">Automatically raise Dragon when on the system launcher (requires accessibility)</string>
 </resources>

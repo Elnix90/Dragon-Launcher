@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">DragonLauncher अधिसूचना छाया, त्वरित सेटिंग्स पैनल, हाल के क्षुधा खोलने और वर्तमान गतिविधि के लिए जाँच करने के लिए अनुमति देता है (xiaomi उपयोगकर्ताओं के लिए जो इशारा नेविगेशन खोने के बिना डिफ़ॉल्ट लांचर के रूप में ड्रैगन सेट नहीं कर सकते हैं</string>
     <string name="help">मदद</string>
     <string name="reset_default_settings">डिफ़ॉल्ट सेटिंग्स रीसेट करें</string>
     <string name="reset_settings_in_this_tab">इस टैब में डिफ़ॉल्ट सेटिंग्स रीसेट करें</string>
@@ -486,10 +485,7 @@
     <string name="show_debug_infos_workspace">कार्यस्थान पृष्ठ में डिबग जानकारी दिखाएँ</string>
     <string name="show_debug_infos_workspace_desc">कार्यक्षेत्र में डिबग जानकारी प्रदर्शित करें</string>
     <string name="has_initialized">प्रारंभ किया गया है</string>
-    <string name="use_accessibility_instead_of_context">संदर्भ के बजाय पहुंच-योग्यता का उपयोग करें</string>
-    <string name="use_accessibility_instead_of_context_desc">संदर्भ के बजाय एक्सेसिबिलिटी का उपयोग करके एक्शन पैनल का विस्तार करें</string>
     <string name="auto_raise_dragon_on_system_launcher">सिस्टम लॉन्चर पर ऑटो लॉन्च ड्रैगन</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">सिस्टम लॉन्चर पर ड्रैगन को स्वचालित रूप से बढ़ाएं (पहुंच-योग्यता की आवश्यकता है)</string>
     <string name="are_you_sure">क्या आपको यकीन है\?</string>
     <string name="store_reset">स्टोर रीसेट</string>
     <string name="debug_infos">डीबग जानकारी</string>
@@ -545,5 +541,12 @@
     <string name="configure_draw_order">ड्रा ऑर्डर कॉन्फ़िगर करें</string>
     <string name="debug_mode_already_enabled">डीबग मोड पहले से ही सक्षम है</string>
     <string name="not_supported_in_this_android_version">इस Android संस्करण में समर्थित नहीं है</string>
+    <string name="accessibility">सुलभता</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher सूचना पैनल, त्वरित सेटिंग और हाल के ऐप खोलने के लिए Android की सुलभता सेवा का उपयोग करता है। सिस्टम लॉन्चर दिखाई देने पर Dragon को अपने-आप सामने लाने की सुविधा चालू होने पर, सेवा विंडो बदलाव की घटनाओं से सिस्टम लॉन्चर का पता लगाती है और Dragon Launcher को सामने लाती है। इन घटनाओं में सक्रिय ऐप का पैकेज नाम और टेक्स्ट शामिल हो सकते हैं। Dragon Launcher इन्हें आपके डिवाइस पर संसाधित करता है और किसी सर्वर को नहीं भेजता। आगे बढ़ने के लिए “स्वीकार करें” पर टैप करें। आप सेटिंग में कभी भी सेवा बंद कर सकते हैं।</string>
+    <string name="permission_accessibility_title">सुलभता सेवा</string>
+    <string name="permission_accessibility_desc">Dragon Launcher को सूचना पैनल, त्वरित सेटिंग और हाल के ऐप खोलने देता है।</string>
     <string name="please_enable_accessibility_services_to_use_that_feature">कृपया उस सुविधा का उपयोग करने के लिए पहुँच क्षमता सेवा सक्षम करें</string>
+    <string name="use_accessibility_instead_of_context">संदर्भ के बजाय पहुंच-योग्यता का उपयोग करें</string>
+    <string name="use_accessibility_instead_of_context_desc">संदर्भ के बजाय एक्सेसिबिलिटी का उपयोग करके एक्शन पैनल का विस्तार करें</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">सिस्टम लॉन्चर पर ड्रैगन को स्वचालित रूप से बढ़ाएं (पहुंच-योग्यता की आवश्यकता है)</string>
 </resources>

@@ -38,7 +38,6 @@
     <string name="toggle_wifi">wifi aç/kapa</string>
     <string name="adb_command">Adb komutu</string>
     <string name="shizuku_bt_root">Root erişimi gerektirir</string>
-    <string name="accessibility">Erişilebilirlik</string>
     <string name="system">Sistem</string>
     <string name="position">Konum</string>
     <string name="name_and_action">Adı ve eylemi</string>
@@ -56,7 +55,6 @@
     <string name="confirm_pattern">Şablonu Onayla</string>
     <string name="pattern_size">Şablon Boyutu</string>
     <string name="pattern_sensitivity">Şablon Hassasiyeti</string>
-    <string name="accessibility_service_description">DragonLauncher\'ın bildirim paneli, hızlı ayarlar paneli, son uygulamaları açması ve şu anki aktiviteyi kontrol etmesine izin verir. (Xiaomi kullanıcıları hareketle gezinme ayarından vazgeçmeden DragonLauncher\'ı varsayılan başlatıcı olarak ayarlayamazlar.)</string>
     <string name="app_display_desc">Cihaz çapında uygulama görünüşüne ilişkin ayarları değiştir, başlatıcı manasında, renkle ilişkili olarak değil</string>
     <string name="debug">Hata Ayıklama</string>
     <string name="backup_restore_text">Uygulamanın aksiyonlarını ve ayarlarını yedekle veya geri getir, otomatik yedeklemeler her uygulama açılışında / durdurulmasında / çıkılmasında otomatik olarak tetikleniyor yada aşağıdaki \"Tetikle\" butonuna basarak</string>
@@ -567,5 +565,12 @@
     <string name="show_debug_infos_workspace">Hata ayıklama bilgilerini çalışma alanı sayfasında göster</string>
     <string name="show_debug_infos_workspace_desc">Hata ayıklama bilgilerini çalışma alanında göster</string>
     <string name="has_initialized">Başlatıldı mı</string>
+    <string name="accessibility">Erişilebilirlik</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher, bildirim perdesini, Hızlı Ayarlar panelini ve Son uygulamaları açmak için Android erişilebilirlik hizmetini kullanır. Sistem başlatıcısı göründüğünde Dragon uygulamasını otomatik olarak öne getirme özelliği açıksa hizmet, sistem başlatıcısını algılamak ve Dragon Launcher uygulamasını öne getirmek için pencere değişikliği etkinliklerini kullanır. Bu etkinlikler etkin uygulamanın paket adını ve metnini içerebilir. Dragon Launcher bunları cihazınızda işler ve bir sunucuya göndermez. Devam etmek için “Kabul et” seçeneğine dokunun. Hizmeti Ayarlar’dan istediğiniz zaman kapatabilirsiniz.</string>
+    <string name="permission_accessibility_title">Erişilebilirlik hizmeti</string>
+    <string name="permission_accessibility_desc">Dragon Launcher uygulamasının bildirim perdesini, Hızlı Ayarlar panelini ve Son uygulamaları açmasını sağlar.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Bu özelliği kullanmak için erişilebilirlik hizmetini etkinleştirin.</string>
     <string name="use_accessibility_instead_of_context">İçerik yerine erişebilirliği kullan</string>
+    <string name="use_accessibility_instead_of_context_desc">Bağlam yerine erişilebilirliği kullanarak işlem panelini genişletin</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Sistem başlatıcısı göründüğünde Dragon uygulamasını otomatik olarak öne getirin (erişilebilirlik hizmeti gerekir)</string>
 </resources>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">Permite a DragonLauncher abrir el sombreado de notificaciones, el panel de ajustes rápidos, abrir aplicaciones recientes y comprobar la actividad actual (para usuarios de Xiaomi que no pueden poner Dragon como launcher por defecto sin perder la navegación por gestos)</string>
     <string name="help">Ayuda</string>
     <string name="reset_default_settings">Restablecer ajustes predeterminados</string>
     <string name="reset_settings_in_this_tab">Restablece ajustes predeterminados en esta lengüeta</string>
@@ -489,10 +488,7 @@
     <string name="show_debug_infos_workspace">Mostrar información de depuración en la página del espacio de trabajo</string>
     <string name="show_debug_infos_workspace_desc">Mostrar información de depuración en el espacio de trabajo</string>
     <string name="has_initialized">Se ha inicializado</string>
-    <string name="use_accessibility_instead_of_context">Utiliza accesibilidad en lugar de contexto</string>
-    <string name="use_accessibility_instead_of_context_desc">Expande el panel de acciones usando accesibilidad en lugar de contexto</string>
     <string name="auto_raise_dragon_on_system_launcher">Lanzamiento automático de Dragon en el lanzador del sistema</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">Activar automáticamente Dragon cuando estás en el lanzador del sistema (requiere accesibilidad)</string>
     <string name="are_you_sure">¿Estás seguro\?</string>
     <string name="store_reset">Reinicio de las tiendas</string>
     <string name="debug_infos">Información de depuración</string>
@@ -548,7 +544,6 @@
     <string name="configure_draw_order">Configurar el orden de dibujo</string>
     <string name="debug_mode_already_enabled">El modo Depuración ya está activado</string>
     <string name="not_supported_in_this_android_version">No soportado en esta versión de Android</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">Por favor, habilita el servicio de accesibilidad para usar esa función</string>
     <string name="appearance">Apariencia</string>
     <string name="backup">Respaldo</string>
     <string name="font_manage_help">Configurar fuentes. Puedes importar tus propias fuentes usando archivos TTF/OTF o conseguirlos desde Google Fonts.</string>
@@ -729,4 +724,12 @@
     <string name="multiply_or_subtract_opacity_in_live_nests_desc">Cuando está desactivado, multiplica la opacidad para ofrecer una IU limpia, y cuando está activado, la resta para alcanzar más rápidamente la opacidad cero y ocultar los elementos anidados inferiores para evitar el desorden en la interfaz de usuario</string>
     <string name="hold_and_run_enable">Habilitar Mantener y Ejecutar</string>
     <string name="hold_and_run_custom_action">Mantener Personal y Ejecutar acción</string>
+    <string name="accessibility">Accesibilidad</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher usa el servicio de accesibilidad de Android para abrir el panel de notificaciones, los ajustes rápidos y las aplicaciones recientes. Si está activada la opción para traer Dragon automáticamente al primer plano cuando aparece el launcher del sistema, el servicio usa eventos de cambio de ventana para detectarlo y mostrar Dragon Launcher en primer plano. Estos eventos pueden incluir el nombre del paquete y el texto de la aplicación activa. Dragon Launcher los procesa en el dispositivo y no los envía a ningún servidor. Pulsa «Aceptar» para continuar. Puedes desactivar el servicio en cualquier momento desde Ajustes.</string>
+    <string name="permission_accessibility_title">Servicio de accesibilidad</string>
+    <string name="permission_accessibility_desc">Permite a Dragon Launcher abrir el panel de notificaciones, los ajustes rápidos y las aplicaciones recientes.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Por favor, habilita el servicio de accesibilidad para usar esa función</string>
+    <string name="use_accessibility_instead_of_context">Utiliza accesibilidad en lugar de contexto</string>
+    <string name="use_accessibility_instead_of_context_desc">Expande el panel de acciones usando accesibilidad en lugar de contexto</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Activar automáticamente Dragon cuando estás en el lanzador del sistema (requiere accesibilidad)</string>
 </resources>

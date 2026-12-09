@@ -13,7 +13,10 @@ import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.permissions.PermissionGroup
+import org.elnix.dragonlauncher.permissions.PermissionsManager
 import org.elnix.dragonlauncher.settings.stores.map.PrivateSettingsStore
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
@@ -25,7 +28,8 @@ const val PAGES_NUMBER = 3
 class WelcomeViewModel
 	@Inject
 	constructor(
-		application: Application
+		application: Application,
+		private val permissionsManager: PermissionsManager
 	) : AndroidViewModel(application) {
 		val pagerState = PagerState { PAGES_NUMBER }
 
@@ -46,4 +50,25 @@ class WelcomeViewModel
 				pagerState.scrollToPage(0)
 			}
 		}
+
+		/**
+		 * Granted state of every group, so the tab can render the whole list from
+		 * the single source of truth.
+		 */
+		val states: Map<PermissionGroup, StateFlow<Boolean>> =
+			PermissionGroup.welcomePermissions.associateWith { group ->
+				permissionsManager.hasPermission(group)
+			}
+
+		/**
+		 * Opens the system screen where the group is granted.
+		 *
+		 * The manager tracks the foreground activity itself, so a view model does
+		 * not need one to make a request.
+		 */
+		fun requestPermission(permissionGroup: PermissionGroup) {
+			permissionsManager.requestPermission(permissionGroup)
+		}
+
+		var showAccessibilityDialog = mutableStateOf(false)
 	}

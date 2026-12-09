@@ -51,5 +51,13 @@ enum class PermissionGroup(
 		R.string.permission_display_over_other_apps_title,
 		R.string.permission_display_over_other_apps_desc,
 		R.drawable.visibility
-	)
+	);
+
+	companion object {
+		val welcomePermissions = listOf(
+			DefaultLauncher,
+			Accessibility,
+			UsageStat
+		)
+	}
 }

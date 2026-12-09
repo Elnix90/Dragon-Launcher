@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="fullscreen_app">­</string>
-    <string name="accessibility_service_description">允许 DragonLauncher 打开通知栏、快速设置面板、查看最近应用以及检查当前活动（适用于无法在不丢失手势导航的情况下将 Dragon 设置为默认启动器的普通小米用户）</string>
     <string name="help">帮助</string>
     <string name="reset_default_settings">恢复默认设置</string>
     <string name="reset_settings_in_this_tab">重置此标签页的设置</string>
@@ -497,10 +496,7 @@
     <string name="show_debug_infos_workspace">在工作区版面打印调试信息</string>
     <string name="show_debug_infos_workspace_desc">在主工作区页面中呈现底层的调试技术信息</string>
     <string name="has_initialized">初始化状态已完成</string>
-    <string name="use_accessibility_instead_of_context">通过无障碍服务呼出控制</string>
-    <string name="use_accessibility_instead_of_context_desc">使用系统无障碍服务（Accessibility）命令来展开各种动作面板，而非依赖标准的应用上下文调用</string>
     <string name="auto_raise_dragon_on_system_launcher">处在原生桌面时强制拉起 Dragon</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">当检测到系统退回到原厂自带的系统启动器时，自动强制将 Dragon 重新拉回前台显示（需要开启无障碍服务）</string>
     <string name="are_you_sure">您确定要继续吗？</string>
     <string name="store_reset">存储状态已全部重置</string>
     <string name="debug_infos">调试基础信息</string>
@@ -556,7 +552,6 @@
     <string name="configure_draw_order">配置元素图层渲染覆盖顺序</string>
     <string name="debug_mode_already_enabled">调试模式早已处于激活状态，无需重复点击</string>
     <string name="not_supported_in_this_android_version">您当前的 Android 系统底层版本不支持此特色功能</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">请先前往系统设置开启本软件的“无障碍服务”后再尝试启动该功能</string>
     <string name="backup_location">备份保存存储目录</string>
     <string name="backup_location_desc">点击以选取您想将备份保存在本地的指定路径</string>
     <string name="backup_triggered">手动触发备份操作已成功发起</string>
@@ -723,4 +718,12 @@
     <string name="warning_subtitle">你的手机，即将在物理和法律意义上停止真正隶属于你。</string>
     <string name="warning_days_until_lockdown">距离最后的数字霸权封锁强制锁闭还剩</string>
     <string name="warning_worldwide">此番霸权封锁将覆盖全球范围内的每一款民间独立应用程序和每一部现代化智能终端硬件，绝无任何法外豁免或主动退出（Opt-out）的选项路径。</string>
+    <string name="accessibility">无障碍功能</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher 使用 Android 无障碍服务打开通知栏、快捷设置面板和最近使用的应用。开启系统启动器出现时自动将 Dragon 移至前台后，服务会通过窗口状态变化事件检测系统启动器，并将 Dragon Launcher 移至前台。这些事件可能包含当前应用的包名和文本。Dragon Launcher 会在设备本地处理这些信息，不会将其发送到服务器。点按“接受”继续。你可以随时在设置中关闭此服务。</string>
+    <string name="permission_accessibility_title">无障碍服务</string>
+    <string name="permission_accessibility_desc">允许 Dragon Launcher 打开通知栏、快捷设置面板和最近使用的应用。</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">请先前往系统设置开启本软件的“无障碍服务”后再尝试启动该功能</string>
+    <string name="use_accessibility_instead_of_context">通过无障碍服务呼出控制</string>
+    <string name="use_accessibility_instead_of_context_desc">使用系统无障碍服务（Accessibility）命令来展开各种动作面板，而非依赖标准的应用上下文调用</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">当检测到系统退回到原厂自带的系统启动器时，自动强制将 Dragon 重新拉回前台显示（需要开启无障碍服务）</string>
 </resources>

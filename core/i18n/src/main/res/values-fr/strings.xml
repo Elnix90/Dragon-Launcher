@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">Permet à DragonLauncher d\'ouvrir le volet de notifications et le panneau des réglages rapides.</string>
     <string name="help">Aide</string>
     <string name="reset_default_settings">Réinitialiser les paramètres par défaut</string>
     <string name="reset_settings_in_this_tab">Réinitialiser les paramètres par défaut dans cet onglet</string>
@@ -512,10 +511,7 @@
     <string name="show_debug_infos_workspace">Afficher les infos de débogage sur la page de l’espace de travail</string>
     <string name="show_debug_infos_workspace_desc">Afficher les informations de débogage dans l’espace de travail</string>
     <string name="has_initialized">A été initialisé</string>
-    <string name="use_accessibility_instead_of_context">Utilisez l’accessibilité plutôt que le contexte</string>
-    <string name="use_accessibility_instead_of_context_desc">Élargir le panneau d’actions en utilisant l’accessibilité plutôt que le contexte</string>
     <string name="auto_raise_dragon_on_system_launcher">Dragon de lancement automatique sur le lanceur système</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">Lancer automatiquement Dragon lorsqu’il est sur le lanceur système (nécessite une accessibilité)</string>
     <string name="are_you_sure">Tu es sûr \?</string>
     <string name="store_reset">Réinitialisation des magasins</string>
     <string name="debug_infos">Infos de débogage</string>
@@ -575,7 +571,6 @@
     <string name="configure_draw_order">Configurer l’ordre de dessin</string>
     <string name="debug_mode_already_enabled">Le mode Débogage est déjà activé</string>
     <string name="not_supported_in_this_android_version">Non pris en charge dans cette version Android</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">Veuillez activer le service d’accessibilité pour utiliser cette fonctionnalité</string>
     <string name="federico_desc">Nids actifs &amp; traductions</string>
     <string name="copied_to_clipboard">Copié dans le presse-papier !</string>
     <string name="usage_access">Accès aux statistiques d\'utilisation</string>
@@ -885,7 +880,6 @@
     <string name="disabled_system_categories">Catégories système désactivées</string>
     <string name="yoann_desc">Performances, widgets</string>
     <string name="lucky_desc">Bien être numérique &amp; reminders</string>
-    <string name="accessibility">Accessibilité</string>
     <string name="add_apps">Ajouter des apps</string>
     <string name="add_shape">Ajouter une forme</string>
     <string name="version">Version</string>
@@ -895,8 +889,6 @@
     <string name="permission_notifications_access_desc">Autorisez Dragon Launcher à lire vos notifications pour qu’elles puissent être affichés dans la barre de statuts à côté de vos applications.</string>
     <string name="permission_app_shortcuts_title">Raccourcis d’applications</string>
     <string name="permission_app_shortcuts_desc">Autorisez Dragon Launcher lire les raccourcis publiés par vos applications pour qu’ils puissent apparaître dans le tiroir d’app et dans les résultats de recherche.</string>
-    <string name="permission_accessibility_title">Services d’accessibilité</string>
-    <string name="permission_accessibility_desc">Autorisez Dragon Launcher à ouvrir le volet des notifications, le menu des paramètres rapides et les applications récentes. Nécessaire principalement aux appareils qui n’autorisent pas les lanceurs tiers à garder la navigation par gestes.</string>
     <string name="permission_manage_profiles_title">Lanceur par défaut</string>
     <string name="permission_manage_profiles_desc">Autorisez Dragon Launcher à gérer vos profils pros et persos pour que vous puissiez les mettre en pause, les verrouiller et passer de l’un à l’autre.</string>
     <string name="permission_usage_stat_desc">Autorisez Dragon Launcher à accéder à vos statistiques d’utilisation. Nécessaire aux temps d’écran, aux minuteurs d’applications et au bien-être numérique.</string>
@@ -907,4 +899,12 @@
     <string name="reminder_mode_description">Activés, vous recevrez un rappel toutes les X minutes qu’ils sont toujours sur l’app.</string>
     <string name="permission_notifications_title">Notifications</string>
     <string name="permission_notifications_desc">Autoriser Dragon à vous envoyer des notifs</string>
+    <string name="accessibility">Accessibilité</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher utilise le service d’accessibilité d’Android pour ouvrir le volet des notifications, les paramètres rapides et les applications récentes. Lorsque l’option permettant de ramener automatiquement Dragon au premier plan à l’apparition du lanceur système est activée, le service utilise des événements de changement de fenêtre pour détecter le lanceur système et afficher Dragon Launcher au premier plan. Ces événements peuvent inclure le nom du paquet et le texte de l’application active. Dragon Launcher les traite sur votre appareil et ne les envoie à aucun serveur. Appuyez sur « Accepter » pour continuer. Vous pouvez désactiver le service à tout moment dans les paramètres.</string>
+    <string name="permission_accessibility_title">Services d’accessibilité</string>
+    <string name="permission_accessibility_desc">Autorisez Dragon Launcher à ouvrir le volet des notifications, le menu des paramètres rapides et les applications récentes.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Veuillez activer le service d’accessibilité pour utiliser cette fonctionnalité</string>
+    <string name="use_accessibility_instead_of_context">Utilisez l’accessibilité plutôt que le contexte</string>
+    <string name="use_accessibility_instead_of_context_desc">Élargir le panneau d’actions en utilisant l’accessibilité plutôt que le contexte</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Lancer automatiquement Dragon lorsqu’il est sur le lanceur système (nécessite une accessibilité)</string>
 </resources>

@@ -21,4 +21,12 @@
     <string name="launch_app_color">Colore Avvia Applicazione</string>
     <string name="control_panel_color">Colore Pannello Di Controllo</string>
     <string name="precision_mode_active">Modalità di Precisione</string>
+    <string name="accessibility">Accessibilità</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher usa il servizio di accessibilità di Android per aprire il pannello delle notifiche, le impostazioni rapide e le app recenti. Se è attiva l’opzione per riportare automaticamente Dragon in primo piano quando appare il launcher di sistema, il servizio usa eventi di cambio finestra per rilevarlo e portare Dragon Launcher in primo piano. Questi eventi possono includere il nome del pacchetto e il testo dell’app attiva. Dragon Launcher li elabora sul dispositivo e non li invia a un server. Tocca «Accetta» per continuare. Puoi disattivare il servizio in qualsiasi momento dalle Impostazioni.</string>
+    <string name="permission_accessibility_title">Servizio di accessibilità</string>
+    <string name="permission_accessibility_desc">Consente a Dragon Launcher di aprire il pannello delle notifiche, le impostazioni rapide e le app recenti.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Attiva il servizio di accessibilità per usare questa funzione.</string>
+    <string name="use_accessibility_instead_of_context">Usa l’accessibilità invece del contesto</string>
+    <string name="use_accessibility_instead_of_context_desc">Espandi il pannello delle azioni usando l’accessibilità invece del contesto</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Porta automaticamente Dragon in primo piano quando è visibile il launcher di sistema (richiede l’accessibilità)</string>
 </resources>

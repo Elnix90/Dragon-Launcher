@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">מאפשר ל-DragonLauncher לפתוח את לוח ההתראות, את לוח ההגדרות המהירות, לפתוח אפליקציות אחרונות ולבדוק פעילות נוכחית (עבור משתמשי שיאומי שאינם יכולים להגדיר את Dragon כמשגר ברירת המחדל מבלי לאבד את הניווט באמצעות מחוות).</string>
     <string name="help">עזרה</string>
     <string name="reset_default_settings">אפס להגדרות ברירת מחדל</string>
     <string name="reset_settings_in_this_tab">איפוס הגדרות ברירת מחדל בכרטיסייה זו</string>
@@ -20,4 +19,12 @@
     <string name="system_default">מערכת</string>
     <string name="export_cancelled">ייצוא בוטל</string>
     <string name="backup">גיבוי</string>
+    <string name="accessibility">נגישות</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher משתמש בשירות הנגישות של Android כדי לפתוח את לוח ההתראות, ההגדרות המהירות והאפליקציות האחרונות. כאשר האפשרות להביא את Dragon אוטומטית לחזית עם הופעת מפעיל המערכת מופעלת, השירות משתמש באירועי שינוי חלון כדי לזהות את מפעיל המערכת ולהציג את Dragon Launcher בחזית. אירועים אלה עשויים לכלול את שם החבילה והטקסט של האפליקציה הפעילה. Dragon Launcher מעבד אותם במכשיר שלך ואינו שולח אותם לשרת. יש להקיש על „אישור” כדי להמשיך. אפשר להשבית את השירות בכל עת בהגדרות.</string>
+    <string name="permission_accessibility_title">שירות נגישות</string>
+    <string name="permission_accessibility_desc">מאפשר ל־Dragon Launcher לפתוח את לוח ההתראות, ההגדרות המהירות והאפליקציות האחרונות.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">יש להפעיל את שירות הנגישות כדי להשתמש בתכונה הזו.</string>
+    <string name="use_accessibility_instead_of_context">שימוש בנגישות במקום בהקשר</string>
+    <string name="use_accessibility_instead_of_context_desc">הרחבת לוח הפעולות באמצעות נגישות במקום בהקשר</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">הבאה אוטומטית של Dragon לחזית כשהמשגר של המערכת מוצג (נדרשת נגישות)</string>
 </resources>

@@ -81,7 +81,7 @@ fun PermissionsTab(
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun AccessibilityDisclosureDialog(
+fun AccessibilityDisclosureDialog(
 	onAccept: () -> Unit,
 	onDismiss: () -> Unit
 ) {
@@ -112,7 +112,7 @@ private fun AccessibilityDisclosureDialog(
 			}
 		},
 		text = {
-			Text(stringResource(R.string.accessibility_service_description))
+			Text(stringResource(R.string.accessibility_service_disclosure))
 		},
 		confirmButton = {
 			ValidateCancelButtons(

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">Permite que o DragonLauncher abra a sombra de notificações, o painel de configurações rápidas, abra aplicativos recentes e verifique a atividade atual (para usuários da xiaomi que não podem definir o Dragon como launcher padrão sem perder a navegação por gestos</string>
     <string name="help">Ajuda</string>
     <string name="reset_default_settings">Redefinir configurações padrão</string>
     <string name="reset_settings_in_this_tab">Redefinir as configurações padrão nesta aba</string>
@@ -272,4 +271,12 @@
     <string name="app_info_is_work_profile">isWork = %1$s</string>
     <string name="app_info_is_private_profile">isPrivate = %1$s</string>
     <string name="app_info_is_launchable">isLaunchable = %1$s</string>
+    <string name="accessibility">Acessibilidade</string>
+    <string name="accessibility_service_disclosure">O Dragon Launcher usa o serviço de acessibilidade do Android para abrir a aba de notificações, as Configurações rápidas e os apps recentes. Quando a opção para trazer o Dragon automaticamente para primeiro plano ao aparecer o iniciador do sistema está ativada, o serviço usa eventos de alteração de janela para detectá-lo e trazer o Dragon Launcher para primeiro plano. Esses eventos podem incluir o nome do pacote e o texto do app ativo. O Dragon Launcher processa essas informações no dispositivo e não as envia a um servidor. Toque em “Aceitar” para continuar. Você pode desativar o serviço a qualquer momento nas Configurações.</string>
+    <string name="permission_accessibility_title">Serviço de acessibilidade</string>
+    <string name="permission_accessibility_desc">Permite que o Dragon Launcher abra a aba de notificações, as Configurações rápidas e os apps recentes.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Ative o serviço de acessibilidade para usar esse recurso.</string>
+    <string name="use_accessibility_instead_of_context">Usar acessibilidade em vez de contexto</string>
+    <string name="use_accessibility_instead_of_context_desc">Expandir o painel de ações usando acessibilidade em vez de contexto</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Trazer Dragon automaticamente para primeiro plano quando o iniciador do sistema estiver visível (requer acessibilidade)</string>
 </resources>

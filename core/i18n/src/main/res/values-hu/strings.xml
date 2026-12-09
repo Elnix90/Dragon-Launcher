@@ -18,4 +18,12 @@
     <string name="permissions">Jogosultságok</string>
     <string name="system_default">Rendszer alapértelmezés</string>
     <string name="version">Verzió</string>
+    <string name="accessibility">Akadálymentesség</string>
+    <string name="accessibility_service_disclosure">A Dragon Launcher az Android kisegítő szolgáltatását használja az értesítési sáv, a gyorsbeállítások és a legutóbbi alkalmazások megnyitásához. Ha engedélyezve van a Dragon automatikus előtérbe hozása a rendszerindító megjelenésekor, a szolgáltatás ablakváltozási eseményekkel észleli a rendszerindítót, és előtérbe hozza a Dragon Launchert. Ezek az események tartalmazhatják az aktív alkalmazás csomagnevét és szövegét. A Dragon Launcher az eszközön dolgozza fel ezeket, és nem küldi szerverre. A folytatáshoz koppints az „Elfogadás” gombra. A szolgáltatást bármikor kikapcsolhatod a Beállításokban.</string>
+    <string name="permission_accessibility_title">Kisegítő lehetőségek szolgáltatása</string>
+    <string name="permission_accessibility_desc">Lehetővé teszi a Dragon Launcher számára az értesítési sáv, a gyorsbeállítások és a legutóbbi alkalmazások megnyitását.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">A funkció használatához engedélyezd a kisegítő lehetőségek szolgáltatását.</string>
+    <string name="use_accessibility_instead_of_context">Akadálymentesség használata a kontextus helyett</string>
+    <string name="use_accessibility_instead_of_context_desc">A műveleti panel kibontása akadálymentességgel a kontextus helyett</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Dragon automatikus előtérbe hozása a rendszerindítón (kisegítő szolgáltatás szükséges)</string>
 </resources>

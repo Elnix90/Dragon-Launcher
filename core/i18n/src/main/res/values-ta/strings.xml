@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">அறிவிப்பு நிழல், விரைவு அமைப்புகள் பேனலைத் திறக்க, அண்மைக் கால பயன்பாடுகளைத் திறக்க மற்றும் தற்போதைய செயல்பாட்டைச் சரிபார்க்க DragonLauncher ஐ அனுமதிக்கிறது (சைகை வழிசெலுத்தலை இழக்காமல் டிராகனை இயல்புநிலை துவக்கியாக அமைக்க முடியாத xiaomi பயனர்களுக்கு</string>
     <string name="help">உதவி</string>
     <string name="reset_default_settings">இயல்புநிலை அமைப்புகளை மீட்டமைக்கவும்</string>
     <string name="reset_settings_in_this_tab">இந்த தாவலில் இயல்புநிலை அமைப்புகளை மீட்டமைக்கவும்</string>
@@ -497,10 +496,7 @@
     <string name="show_debug_infos_workspace">பணியிடப் பக்கத்தில் பிழைத்திருத்தத் தகவலைக் காட்டு</string>
     <string name="show_debug_infos_workspace_desc">பணியிடத்தில் பிழைத்திருத்தத் தகவலைக் காண்பி</string>
     <string name="has_initialized">துவக்கி வைத்துள்ளார்</string>
-    <string name="use_accessibility_instead_of_context">சூழலுக்குப் பதிலாக அணுகலைப் பயன்படுத்தவும்</string>
-    <string name="use_accessibility_instead_of_context_desc">சூழலுக்குப் பதிலாக அணுகல்தன்மையைப் பயன்படுத்தி செயல் பேனலை விரிவாக்கவும்</string>
     <string name="auto_raise_dragon_on_system_launcher">சிச்டம் லாஞ்சரில் டிராகனை தானாக துவக்கவும்</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">கணினி துவக்கியில் இருக்கும்போது தானாகவே டிராகனை உயர்த்தவும் (அணுகல் தேவை)</string>
     <string name="are_you_sure">நீங்கள் உறுதியாக இருக்கிறீர்களா?</string>
     <string name="store_reset">கடைகள் மீட்டமைக்கப்பட்டது</string>
     <string name="debug_infos">பிழைத்திருத்த செய்தி</string>
@@ -556,7 +552,6 @@
     <string name="configure_draw_order">டிரா ஆர்டரை உள்ளமைக்கவும்</string>
     <string name="debug_mode_already_enabled">பிழைத்திருத்த பயன்முறை ஏற்கனவே இயக்கப்பட்டுள்ளது</string>
     <string name="not_supported_in_this_android_version">இந்த ஆண்ட்ராய்டு பதிப்பில் ஆதரிக்கப்படவில்லை</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">அந்த அம்சத்தைப் பயன்படுத்த அணுகல்தன்மை சேவையை இயக்கவும்</string>
     <string name="backup_location">காப்புப் பிரதி இடம்</string>
     <string name="backup_location_desc">சேருமிடத்தைத் தேர்ந்தெடுக்க தட்டவும்</string>
     <string name="backup_triggered">காப்புப்பிரதி கைமுறையாகத் தூண்டப்பட்டது</string>
@@ -724,4 +719,12 @@
     <string name="warning_days_until_lockdown">லாக்டவுன் வரை நாட்கள்</string>
     <string name="warning_description">செப்டம்பர் 2026 முதல், உருவாக்குபவர்கள் கூகுளில் பதிவு செய்யாத, ஒப்பந்தத்தில் கையெழுத்திடாத, பணம் செலுத்தி, அரசாங்க ஐடியை ஒப்படைக்காத ஒவ்வொரு ஆண்ட்ராய்டு செயலியையும் அமைதியான அப்டேட் தடுக்கும்.</string>
     <string name="warning_worldwide">ஒவ்வொரு பயன்பாடும், ஒவ்வொரு சாதனமும், உலகம் முழுவதும், எந்த விலகலும் இல்லாமல்.</string>
+    <string name="accessibility">அணுகல்தன்மை</string>
+    <string name="accessibility_service_disclosure">அறிவிப்பு பலகம், விரைவு அமைப்புகள் மற்றும் அண்மைய பயன்பாடுகளைத் திறக்க Dragon Launcher, Android அணுகல்தன்மைச் சேவையைப் பயன்படுத்துகிறது. கணினி துவக்கி தோன்றும்போது Dragon-ஐ தானாக முன்பக்கத்திற்குக் கொண்டுவரும் வசதி இயக்கப்பட்டிருந்தால், கணினி துவக்கி தோன்றுவதை அறிந்து Dragon Launcher-ஐ முன்பக்கத்திற்குக் கொண்டுவர சாளர மாற்ற நிகழ்வுகளைச் சேவைப் பயன்படுத்தும். இந்த நிகழ்வுகளில் செயலில் உள்ள பயன்பாட்டின் தொகுப்பு பெயரும் உரையும் இருக்கலாம். Dragon Launcher இவற்றை உங்கள் சாதனத்திலேயே செயலாக்கும்; சேவையகத்திற்கு அனுப்பாது. தொடர “ஏற்கவும்” என்பதைத் தட்டவும். அமைப்புகளில் எப்போது வேண்டுமானாலும் சேவையை முடக்கலாம்.</string>
+    <string name="permission_accessibility_title">அணுகல்தன்மைச் சேவை</string>
+    <string name="permission_accessibility_desc">Dragon Launcher அறிவிப்பு பலகம், விரைவு அமைப்புகள் மற்றும் அண்மைய பயன்பாடுகளைத் திறக்க அனுமதிக்கிறது.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">அந்த அம்சத்தைப் பயன்படுத்த அணுகல்தன்மை சேவையை இயக்கவும்</string>
+    <string name="use_accessibility_instead_of_context">சூழலுக்குப் பதிலாக அணுகலைப் பயன்படுத்தவும்</string>
+    <string name="use_accessibility_instead_of_context_desc">சூழலுக்குப் பதிலாக அணுகல்தன்மையைப் பயன்படுத்தி செயல் பேனலை விரிவாக்கவும்</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">கணினி துவக்கியில் இருக்கும்போது தானாகவே டிராகனை உயர்த்தவும் (அணுகல் தேவை)</string>
 </resources>

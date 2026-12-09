@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">Ermöglicht es DragonLauncher, den Benachrichtigungsschirm zu öffnen, das Schnelleinstellungsfeld zu öffnen, aktuelle Apps zu öffnen und aktuelle Aktivitäten zu überprüfen (für Xiaomi-Nutzer, die Dragon nicht als Standard-Launcher einstellen können, ohne die Gestennavigation zu verlieren)</string>
     <string name="help">Hilfe</string>
     <string name="reset_default_settings">Standardeinstellungen zurückgesetzt</string>
     <string name="reset_settings_in_this_tab">Setze die Standardeinstellungen in diesem Tab zurück</string>
@@ -487,10 +486,7 @@
     <string name="show_debug_infos_workspace">Debug-Informationen auf der Arbeitsbereichsseite anzeigen</string>
     <string name="show_debug_infos_workspace_desc">Debug-Informationen im Arbeitsbereich anzeigen</string>
     <string name="has_initialized">Wurde initialisiert</string>
-    <string name="use_accessibility_instead_of_context">Nutze Barrierefreiheit statt Kontext</string>
-    <string name="use_accessibility_instead_of_context_desc">Erweitere das Aktionspanel mit Barrierefreiheit statt mit Kontext</string>
     <string name="auto_raise_dragon_on_system_launcher">Auto-Launch von Dragon über den Systemlauncher</string>
-    <string name="auto_raise_dragon_on_system_launcher_desc">Dragon automatisch aktivieren, wenn er im System-Launcher ist (erfordert Zugänglichkeit)</string>
     <string name="are_you_sure">Bist du sicher\?</string>
     <string name="store_reset">Lager zurückgesetzt</string>
     <string name="debug_infos">Debug Infos</string>
@@ -546,7 +542,6 @@
     <string name="configure_draw_order">Ziehreihenfolge konfigurieren</string>
     <string name="debug_mode_already_enabled">Der Debug-Modus ist bereits aktiviert</string>
     <string name="not_supported_in_this_android_version">Nicht unterstützt in dieser Android-Version</string>
-    <string name="please_enable_accessibility_services_to_use_that_feature">Bitte aktivieren Sie den Barrierefreiheitsdienst, um diese Funktion zu nutzen</string>
     <string name="font_manage_help">Verwalte Schriftarten hier. Du kannst deine eigenen TTF/OTF-Dateien importieren oder vom Google Fonts Katalog herunterladen.</string>
     <string name="font_import">Schriftart importieren</string>
     <string name="font_installed_fonts">Installierte Schriftarten</string>
@@ -570,4 +565,12 @@
     <string name="hold_to_activate">Halten zum Aktivieren</string>
     <string name="crash">Die App ist abgestürzt!</string>
     <string name="appearance">Erscheinungsbild</string>
+    <string name="accessibility">Barrierefreiheit</string>
+    <string name="accessibility_service_disclosure">Dragon Launcher verwendet den Android-Bedienungshilfedienst, um die Benachrichtigungsleiste, die Schnelleinstellungen und die zuletzt verwendeten Apps zu öffnen. Wenn das automatische Hervorholen von Dragon beim System-Launcher aktiviert ist, nutzt der Dienst Fensteränderungsereignisse, um den angezeigten System-Launcher zu erkennen und Dragon Launcher in den Vordergrund zu bringen. Diese Ereignisse können den Paketnamen und Text der aktiven App enthalten. Dragon Launcher verarbeitet sie auf deinem Gerät und sendet sie nicht an einen Server. Tippe auf „Akzeptieren“, um fortzufahren. Du kannst den Dienst jederzeit in den Einstellungen deaktivieren.</string>
+    <string name="permission_accessibility_title">Bedienungshilfedienst</string>
+    <string name="permission_accessibility_desc">Ermöglicht Dragon Launcher, die Benachrichtigungsleiste, die Schnelleinstellungen und die zuletzt verwendeten Apps zu öffnen.</string>
+    <string name="please_enable_accessibility_services_to_use_that_feature">Bitte aktivieren Sie den Barrierefreiheitsdienst, um diese Funktion zu nutzen</string>
+    <string name="use_accessibility_instead_of_context">Nutze Barrierefreiheit statt Kontext</string>
+    <string name="use_accessibility_instead_of_context_desc">Erweitere das Aktionspanel mit Barrierefreiheit statt mit Kontext</string>
+    <string name="auto_raise_dragon_on_system_launcher_desc">Dragon automatisch aktivieren, wenn er im System-Launcher ist (erfordert Zugänglichkeit)</string>
 </resources>

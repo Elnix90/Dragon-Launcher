@@ -59,7 +59,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import `in`.hridayan.shapeindicators.ShapeIndicatorColumn
 import `in`.hridayan.shapeindicators.ShapeIndicatorDefaults
 import io.github.elnix90.shared.ui.animation.bouncySpec
@@ -284,7 +283,7 @@ fun WelcomeScreen(viewModel: WelcomeViewModel) {
 									alpha = contentAlpha
 								}
 						) {
-							WelcomePageSettings()
+							WelcomePageSettings(viewModel)
 						}
 					}
 				}
@@ -296,7 +295,7 @@ fun WelcomeScreen(viewModel: WelcomeViewModel) {
 				exit = slideOutHorizontalBouncy,
 				modifier = Modifier
 					.align(Alignment.CenterEnd)
-					.padding(end = 12.dp)
+					.padding(end = 5.dp)
 			) {
 				ShapeIndicatorColumn(
 					pagerState = pagerState,
