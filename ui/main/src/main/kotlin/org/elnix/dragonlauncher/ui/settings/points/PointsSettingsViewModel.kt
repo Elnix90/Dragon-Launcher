@@ -23,7 +23,10 @@ import org.elnix.dragonlauncher.base.model.serializables.Action
 import org.elnix.dragonlauncher.base.model.serializables.IntersectionShape
 import org.elnix.dragonlauncher.base.model.serializables.Point
 import org.elnix.dragonlauncher.base.navigation.ManipulationSystem
+import org.elnix.dragonlauncher.ktx.angleDeg
 import org.elnix.dragonlauncher.ktx.distanceTo
+import org.elnix.dragonlauncher.ktx.rotateBy
+import org.elnix.dragonlauncher.ktx.snapToGrid
 import org.elnix.dragonlauncher.points.NestsNavigationService
 import org.elnix.dragonlauncher.points.PointsService
 import org.elnix.dragonlauncher.settings.stores.map.UiSettingsStore
@@ -74,6 +77,51 @@ class PointsSettingsViewModel
 		private val snapPointsToShapes = UiSettingsStore.snapPointsToShapes.stateFlow(application, viewModelScope)
 		private val allowFreePoints = UiSettingsStore.allowFreePoints.stateFlow(application, viewModelScope)
 		private val multiSelectPoints = UiSettingsStore.multiSelectPoints.stateFlow(application, viewModelScope)
+
+		/** Current value of the [UiSettingsStore.snapPointsAngle] setting. */
+		val snapPointsAngle = UiSettingsStore.snapPointsAngle.stateFlow(application, viewModelScope)
+		private val snapPointAngleThreshold = UiSettingsStore.snapPointAngleThreshold.stateFlow(application, viewModelScope)
+		private val snapPointAngleLinesStartAngle = UiSettingsStore.snapPointAngleLinesStartAngle.stateFlow(application, viewModelScope)
+
+		/**
+		 * Snaps an angle (in degrees) onto the angle-snapping lines defined by
+		 * [UiSettingsStore.snapPointsAngle], [UiSettingsStore.snapPointAngleLinesStartAngle] and
+		 * [UiSettingsStore.snapPointAngleThreshold].
+		 *
+		 * Returns `null` when the settings are off, meaning the angle should be kept as-is.
+		 */
+		fun snapAngle(angleDeg: Float): Float? {
+			if (!snapPointsAngle.value) return null
+			val threshold = snapPointAngleThreshold.value
+
+			val startAngle = snapPointAngleLinesStartAngle.value
+			// Shift the angle into the start-angle-aligned line lattice, snap onto the nearest line,
+			// then shift back. The modulo keeps the lattice aligned even when startAngle > threshold.
+			val gridOffset = ((startAngle % threshold) + threshold) % threshold
+			val snapped = (angleDeg - gridOffset).snapToGrid(threshold.toFloat()) + gridOffset
+			return snapped
+		}
+
+		/**
+		 * Snaps a point offset to the angle-snapping lines, when the point belongs to a shape.
+		 *
+		 * The angle is computed relative to the shape center, snapped onto the nearest angle-snapping
+		 * line and used to rotate the offset, so the point lands exactly on a drawn angle line.
+		 *
+		 * @param offset the final (normalized) point offset, in screen coordinates
+		 * @param shapeCenter the center of the shape the point is attached to, or `null` when it does not belong to any
+		 * @return the snapped offset, or `null` when angle snapping is off / misconfigured
+		 */
+		fun snapAngleToShape(offset: Offset, shapeCenter: Offset?): Offset? {
+			shapeCenter ?: return null
+			val pointRelativeOffset = offset - shapeCenter
+			val angleDeg = pointRelativeOffset.angleDeg()
+			val snappedAngle = snapAngle(angleDeg) ?: return null
+
+			/** By how much the offset has to rotate to match the asked angle. */
+			val angleDiff = snappedAngle - angleDeg
+			return pointRelativeOffset.rotateBy(angleDiff) + shapeCenter
+		}
 
 		private val nestId: Int
 			get() = nestsNavigationService.currentNestId.value

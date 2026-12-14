@@ -42,9 +42,7 @@ import org.elnix.dragonlauncher.ktx.PI_F
 import org.elnix.dragonlauncher.ktx.TWO_PI_F
 import org.elnix.dragonlauncher.ktx.angleDeg
 import org.elnix.dragonlauncher.ktx.angleRad360
-import org.elnix.dragonlauncher.ktx.distanceTo
 import org.elnix.dragonlauncher.ktx.getNextId
-import org.elnix.dragonlauncher.ktx.groupByTo
 import org.elnix.dragonlauncher.ktx.radians
 import org.elnix.dragonlauncher.settings.stores.array.NestsSettingsStore
 import org.elnix.dragonlauncher.settings.stores.array.PointsSettingsStore
@@ -215,7 +213,8 @@ interface PointsService {
 	fun getSelectedPoints(lockedPoint: Point?): List<Int>
 
 	/**
-	 * Compute the closest point relative to the [normalizedPos] given their [Point.offset] and the eventual [shape][Point.shapeId] they are tied to
+	 * Compute the closest point relative to the [normalizedPos] given their computed live position
+	 * ([Point.offset] combined with the eventual [shape][Point.shapeId] they are tied to).
 	 *
 	 * Special cases:
 	 *  - [points] is empty -> `null`
@@ -244,9 +243,6 @@ interface PointsService {
 internal class PointsServiceImpl(
 	private val ctx: Context
 ) : PointsService {
-	private typealias GridCase = Pair<Int, Int>
-	private typealias MutablePoints = MutableSet<Point>
-
 	private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 	private val density = ctx.resources.displayMetrics.density
 
@@ -706,13 +702,8 @@ internal class PointsServiceImpl(
 		}
 	}
 
-	private var grid: MutableMap<GridCase, MutablePoints> = mutableMapOf()
 	private var nestGrid: Map<Int, List<Point>> = emptyMap()
 	private var furthestPointGrid: MutableMap<Int, Point?> = mutableMapOf()
-
-	private var lastTarget: Offset = Offset.Zero
-	private var searchRadius: Int = 1
-	private val gridSize = 150f
 
 	/**
 	 * I originally wanted to update the caches dynamically when any points is updated,
@@ -722,14 +713,9 @@ internal class PointsServiceImpl(
 	private fun resetGrids() {
 		val points: MutableCollection<Point> = _points.value.values
 
-		for (point in points) {
+		points.forEach { point ->
 			point.pos = computePointOffset(point)
 		}
-
-		grid =
-			points.groupByTo(mutableMapOf()) { point ->
-				cellKey(point.getPos())
-			}
 
 		val pointsByNest = points.groupBy { it.nestId }
 		nestGrid = pointsByNest
@@ -739,9 +725,6 @@ internal class PointsServiceImpl(
 				.mapValues { (_, nestPoints) ->
 					nestPoints.maxByOrNull { it.getPos().getDistanceSquared() }
 				}.toMutableMap()
-
-		lastTarget = Offset.Zero
-		searchRadius = 1
 	}
 
 	override fun computeClosestExcept(
@@ -750,16 +733,18 @@ internal class PointsServiceImpl(
 		nestId: Int
 	): Point? {
 		val pointsInNest = getPointsForNest(nestId)
-		val pointsInNestFiltered =
-			if (pointsInNest.size <= 256 || ignoredPointId == null) {
-				pointsInNest
-			} else {
-				pointsInNest.filterNot { it.id in ignoredPointId }
+		return when {
+			// No point at all in this nest.
+			pointsInNest.isEmpty() -> {
+				null
 			}
 
-		return when {
-			pointsInNest.size <= 256 -> {
-				// shortcut: scan small nests directly to avoid allocating grid candidates.
+			// Single point: the only candidate.
+			pointsInNest.size == 1 -> {
+				pointsInNest.single()
+			}
+
+			else -> {
 				var closest: Point? = null
 				var closestDistance = Float.POSITIVE_INFINITY
 				for (point in pointsInNest) {
@@ -775,52 +760,6 @@ internal class PointsServiceImpl(
 					}
 				}
 				closest
-			}
-
-			pointsInNestFiltered.isEmpty() -> {
-				null
-			}
-
-			pointsInNestFiltered.size == 1 -> {
-				pointsInNestFiltered.first()
-			}
-
-			else -> {
-				@Suppress("LiftReturnOrAssignment")
-				if (lastTarget distanceTo normalizedPos > gridSize) {
-					searchRadius = 1
-				} else {
-					searchRadius = minOf(3, searchRadius + 1)
-				}
-
-				val targetCell: GridCase = cellKey(normalizedPos)
-				val candidates: MutablePoints = mutableSetOf()
-
-				var expandRadius = searchRadius
-				while (true) {
-					for (dx in -expandRadius..expandRadius) {
-						for (dy in -expandRadius..expandRadius) {
-							grid[Pair(targetCell.first + dx, targetCell.second + dy)]
-								?.let { points ->
-									for (point in points) {
-										if (point.nestId == nestId && (ignoredPointId == null || point.id !in ignoredPointId)) {
-											candidates.add(point)
-										}
-									}
-								}
-						}
-					}
-					if (candidates.isNotEmpty()) break
-					expandRadius++
-				}
-
-				lastTarget = normalizedPos
-
-				candidates.minBy { p ->
-					val dx: Float = normalizedPos.x - p.getPos().x
-					val dy: Float = normalizedPos.y - p.getPos().y
-					dx * dx + dy * dy
-				}
 			}
 		}
 	}
@@ -1090,9 +1029,6 @@ internal class PointsServiceImpl(
 				circleBoundary(halfSize, angleRad)
 			}
 		}
-
-	private fun cellKey(offset: Offset): GridCase =
-		Pair((offset.x / gridSize).toInt(), (offset.y / gridSize).toInt())
 }
 
 data class DecodeError(
