@@ -100,7 +100,6 @@ import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.base.theme.LocalExtraColors
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.alphaMultiplier
-import org.elnix.dragonlauncher.ktx.angleDeg
 import org.elnix.dragonlauncher.ktx.distanceTo
 import org.elnix.dragonlauncher.ktx.px
 import org.elnix.dragonlauncher.ktx.rotateBy
@@ -180,6 +179,20 @@ fun PointsSettingsScreen(
 	val snapPoints by viewModel.snapPoints.collectAsState()
 
 	fun Offset.snap(): Offset = if (snapPoints && allowFreePoints) this.snapToGrid(cellSizePx) else this
+
+	/**
+	 * Applies the full snapping settings to a point offset that is about to be committed/added:
+	 * - the angle-snapping lines (when the point belongs to a shape and the setting is on)
+	 * - the grid (when free points + grid snapping are on)
+	 *
+	 * Order matters: angle lines are computed relative to the shape center, then the grid snap aligns
+	 * the final position onto the cell grid.
+	 */
+	fun Offset.snapWithSettings(shape: org.elnix.dragonlauncher.base.model.serializables.IntersectionShape?): Offset {
+		val angleSnapped = viewModel.snapAngleToShape(this, shape?.getOffset(defaultIntersectionShape, false))
+			?: this
+		return angleSnapped.snap()
+	}
 
 	val createLiveNestByDefaultWhenCreatingOpenCircleNestPoint by createLiveNestByDefaultWhenCreatingOpenCircleNestPoint.asState()
 
@@ -819,27 +832,10 @@ fun PointsSettingsScreen(
 													.normalizedOffset
 
 											val shape = shapes.firstOrNull { it.id == tempPos.shapeId.value }
-											val effectiveFinalPos: Offset =
-												if (snapPointsAngle && shape != null) {
-													val pointRelativeOffset = finalPos - shape.getOffset(defaultIntersectionShape, false)
-													val angleDeg = pointRelativeOffset.angleDeg()
-													val gridOffset = snapPointAngleLinesStartAngle.mod(snapPointAngleThreshold)
-													val snappedAngle =
-														(angleDeg - gridOffset).snapToGrid(snapPointAngleThreshold.toFloat()) + gridOffset
-
-													/**
-													 * By how much the final offset has to rotate to match the asked angle
-													 */
-													val angleDiff = snappedAngle - angleDeg
-
-													pointRelativeOffset.rotateBy(angleDiff)
-												} else {
-													finalPos
-												}
 
 											pointsService.editPoint(id) { old ->
 												old.copy(
-													offset = effectiveFinalPos.snap(),
+													offset = finalPos.snapWithSettings(shape),
 													shapeId = tempPos.shapeId.value
 												)
 											}
@@ -880,12 +876,14 @@ fun PointsSettingsScreen(
 											liveNestTargetNestId = newLiveNest
 										)
 									val shapeId = viewModel.computePointMoved(newPoint, tr.normalizedOffset, shapes, !allowFreePoints)
+									val shape = shapes.firstOrNull { it.id == shapeId }
 
 									val newPointId =
 										pointsService.addPoint(false) { id ->
 											newPoint.copy(
 												id = id,
-												shapeId = shapeId
+												shapeId = shapeId,
+												offset = tr.normalizedOffset.snapWithSettings(shape)
 											)
 										}
 
