@@ -24,7 +24,11 @@ data class ExtraColors(
 	val toggleBluetooth: Color,
 	val toggleData: Color,
 	val runAdbCommand: Color,
-	val launchActivity: Color
+	val launchActivity: Color,
+	val neonBorderTopBar: Color,
+	val neonBorderBottomBar: Color,
+	val neonBorderLeftBar: Color,
+	val neonBorderRightBar: Color
 )
 
 val DefaultExtraColors: ExtraColors =
@@ -48,7 +52,11 @@ val DefaultExtraColors: ExtraColors =
 		toggleData = Color(0xFF806E00),
 		toggleBluetooth = Color(0xFF2196F3),
 		runAdbCommand = Color(0xFF1BEE14),
-		launchActivity = Color(0xFFFF9944)
+		launchActivity = Color(0xFFFF9944),
+		neonBorderTopBar = Color(0xFF00FFCC),
+		neonBorderBottomBar = Color(0xFF00FFCC),
+		neonBorderLeftBar = Color(0xFF00FFCC),
+		neonBorderRightBar = Color(0xFF00FFCC)
 	)
 
 val LocalExtraColors: ProvidableCompositionLocal<ExtraColors> = staticCompositionLocalOf { DefaultExtraColors }

@@ -10,6 +10,8 @@ import androidx.compose.ui.res.stringResource
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import org.elnix.dragonlauncher.base.model.DragonJson
+import org.elnix.dragonlauncher.base.model.enumsui.select.NeonBorderEdges
+import org.elnix.dragonlauncher.base.model.enumsui.select.NeonBorderStyle
 import org.elnix.dragonlauncher.i18n.R
 
 @Immutable
@@ -58,6 +60,30 @@ sealed class MainScreenLayer {
 		override val enabled: Boolean = true
 	) : MainScreenLayer()
 
+	/**
+	 * Neon glow segments drawn along the edges of the home screen.
+	 * The center of the screen stays fully transparent and never blocks touches.
+	 *
+	 * @property edges which edges the neon segments appear on
+	 * @property style the border style: solid, segmented, or corners only
+	 * @property cornerRadius the rounded corner radius, for rounded matching corners
+	 */
+	@Immutable
+	@Serializable
+	@SerialName("NeonBorder")
+	data class NeonBorder(
+		override val enabled: Boolean = true,
+		val edges: NeonBorderEdges = NeonBorderEdges.Default,
+		val style: NeonBorderStyle = NeonBorderStyle.Default,
+		@IntRange(from = 0, to = 200)
+		val cornerRadius: Int = defaultCornerRadius
+	) : MainScreenLayer() {
+		companion object {
+			@IntRange(from = 0, to = 200)
+			const val defaultCornerRadius: Int = 0
+		}
+	}
+
 	@Immutable
 	@Serializable
 	@SerialName("CustomDim")
@@ -84,7 +110,8 @@ sealed class MainScreenLayer {
 				Widgets(),
 				CustomDim(),
 				DragOverlay(),
-				HoldToActivate()
+				HoldToActivate(),
+				NeonBorder()
 			)
 
 		val MainScreenLayer.label: String
@@ -98,6 +125,7 @@ sealed class MainScreenLayer {
 						is DragOverlay -> R.string.drag_overlay
 						is HoldToActivate -> R.string.hold_to_activate
 						is CustomDim -> R.string.custom_dim
+						is NeonBorder -> R.string.neon_border
 					}
 				)
 
@@ -109,6 +137,7 @@ sealed class MainScreenLayer {
 				is StatusBar -> copy(enabled = enabled)
 				is Widgets -> copy(enabled = enabled)
 				is CustomDim -> copy(enabled = enabled)
+				is NeonBorder -> copy(enabled = enabled)
 			}
 
 		object MainScreenLayerJson : DragonJson<List<MainScreenLayer>>()

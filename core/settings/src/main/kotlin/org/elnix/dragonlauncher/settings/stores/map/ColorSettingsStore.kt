@@ -560,6 +560,38 @@ object ColorSettingsStore : MapSettingsStore() {
 			default = DefaultExtraColors.launchActivity
 		)
 
+	@SettingKey
+	val neonBorderTopBarColor =
+		color(
+			title = R.string.neon_border_top_bar_color,
+			icon = R.drawable.format_paint,
+			default = DefaultExtraColors.neonBorderTopBar
+		)
+
+	@SettingKey
+	val neonBorderBottomBarColor =
+		color(
+			title = R.string.neon_border_bottom_bar_color,
+			icon = R.drawable.format_paint,
+			default = DefaultExtraColors.neonBorderBottomBar
+		)
+
+	@SettingKey
+	val neonBorderLeftBarColor =
+		color(
+			title = R.string.neon_border_left_bar_color,
+			icon = R.drawable.format_paint,
+			default = DefaultExtraColors.neonBorderLeftBar
+		)
+
+	@SettingKey
+	val neonBorderRightBarColor =
+		color(
+			title = R.string.neon_border_right_bar_color,
+			icon = R.drawable.format_paint,
+			default = DefaultExtraColors.neonBorderRightBar
+		)
+
 	suspend fun setAllRandomColors(ctx: Context) {
 		setAllColors(ctx) { randomColor() }
 	}

@@ -45,6 +45,7 @@ import org.elnix.dragonlauncher.ui.components.burger.BurgerListAction
 import org.elnix.dragonlauncher.ui.components.burger.MoreOptions
 import org.elnix.dragonlauncher.ui.helpers.ChargingAnimation
 import org.elnix.dragonlauncher.ui.helpers.HoldToActivateArc
+import org.elnix.dragonlauncher.ui.helpers.NeonBorder
 import org.elnix.dragonlauncher.ui.helpers.wallpaper.CustomDim
 import org.elnix.dragonlauncher.ui.helpers.wallpaper.WallpaperDim
 import org.elnix.dragonlauncher.ui.statusbar.StatusBar
@@ -229,6 +230,10 @@ fun MainScreen(
 							)
 						}
 					}
+				}
+
+				is MainScreenLayer.NeonBorder -> {
+					NeonBorder(cornerRadius = layer.cornerRadius)
 				}
 			}
 		}

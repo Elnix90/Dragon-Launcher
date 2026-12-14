@@ -28,6 +28,7 @@ fun AppearanceTab() {
 			RouteItem(NavigationRoute.AngleLineEdit)
 			RouteItem(NavigationRoute.HoldToActivateArc)
 			RouteItem(NavigationRoute.MainScreenLayers)
+			RouteItem(NavigationRoute.NeonBorderEdit)
 		}
 
 		DragonSettingsGroup(R.string.other) {
