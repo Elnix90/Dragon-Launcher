@@ -287,7 +287,6 @@
     <string name="grant_usage_permission">Erlaubnis erteilen</string>
     <!--  ─────────────  Wellbeing: Reminder Mode  ─────────────  -->
     <string name="reminder_mode_title">Nutzungserinnerung</string>
-
     <string name="reminder_interval">Erinnerungsintervall</string>
     <string name="overlay_permission_required">Overlay-Berechtigung</string>
     <string name="overlay_permission_description">Um Erinnerungen über anderen Apps anzuzeigen, benötigt Dragon Launcher die Berechtigung „Über anderen Apps anzeigen“.</string>
@@ -400,8 +399,6 @@
     <string name="on_tertiary_fixed_color">Im Tertiärbereich fest</string>
     <string name="on_tertiary_fixed_variant_color">Zur tertiären festen Variante</string>
     <string name="custom_colors">Benutzerdefinierte Farben</string>
-
-
     <string name="use_categories">Verwenden Sie Kategorien</string>
     <string name="use_categories_desc">Gruppieren Sie Apps in der Schublade nach ihren definierten Kategorien</string>
     <string name="show_app_icons_in_drawer">App-Symbole in der Schublade anzeigen</string>
@@ -573,4 +570,6 @@
     <string name="use_accessibility_instead_of_context">Nutze Barrierefreiheit statt Kontext</string>
     <string name="use_accessibility_instead_of_context_desc">Erweitere das Aktionspanel mit Barrierefreiheit statt mit Kontext</string>
     <string name="auto_raise_dragon_on_system_launcher_desc">Dragon automatisch aktivieren, wenn er im System-Launcher ist (erfordert Zugänglichkeit)</string>
+    <string name="version">Version</string>
+    <string name="backup">Backup</string>
 </resources>
