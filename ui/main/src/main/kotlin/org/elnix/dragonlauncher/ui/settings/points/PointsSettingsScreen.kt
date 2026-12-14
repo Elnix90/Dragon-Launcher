@@ -499,7 +499,11 @@ fun PointsSettingsScreen(
 					}
 				}
 
-				Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = 0.4f }) {
+				Canvas(
+					Modifier
+						.fillMaxSize()
+						.graphicsLayer { alpha = 0.4f }
+				) {
 					selectedPointsIds.forEach { id ->
 						val point = pointsService.findPointById(id) ?: return@forEach
 						if (point.nestId != nestId) return@forEach
@@ -662,7 +666,7 @@ fun PointsSettingsScreen(
 			Box(
 				Modifier
 					.fillMaxSize()
-					.pointerInput(Unit) {
+					.pointerInput(shapes) {
 						detectTransformGesturesWithStartAndEnd(
 							panZoomLock = true,
 							onGesture = { fingerNumber, centroid, pan, gestureZoom, gestureRotate ->
@@ -718,7 +722,6 @@ fun PointsSettingsScreen(
 										// 1. the selected points are updated in real time to provide visual feedback.
 										//    If snapShapes is enabled, the closest shape should light up to indicate
 										//    that when the user releases its finger, the point snaps to the shape
-
 										selectedPointsIds.forEach { id ->
 											val (_, previousOffset) = selectedPointTempOffset[id] ?: return@forEach
 											val point = pointsService.findPointById(id) ?: return@forEach
@@ -727,7 +730,7 @@ fun PointsSettingsScreen(
 											val newShapeId = viewModel.computePointMoved(point, tr.normalizedOffset, shapes, !allowFreePoints)
 
 											selectedPointTempOffset[id]?.apply {
-												shapeId.value = newShapeId
+												this@apply.shapeId.value = newShapeId
 												val oldOffset = this@apply.offset.value
 												scope.launch {
 													this@apply.offset.snapTo(oldOffset + pan)
