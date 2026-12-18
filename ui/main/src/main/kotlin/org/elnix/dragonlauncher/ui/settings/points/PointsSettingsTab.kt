@@ -10,7 +10,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -139,7 +137,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(ExperimentalMaterial3Api::class)
 @SettingScreen(NavigationRoute.PointsSettings::class)
 @Composable
-fun PointsSettingsScreen(
+fun PointsSettingsTab(
 	viewModel: PointsSettingsViewModel,
 	iconsViewModel: IconsViewModel = activityViewModel(),
 	pointsViewModel: PointsViewModel = activityViewModel(),
@@ -368,6 +366,22 @@ fun PointsSettingsScreen(
 					minSize = 70.dp,
 					containerColor = MaterialTheme.colorScheme.secondary
 				)
+
+				SettingAction(
+					title = R.string.edit_nest,
+					icon = R.drawable.edit_nest
+				) {
+					AnimatedFab(
+						onClick = {
+							pointsService.deselectAll()
+							navigator.navigate(NavigationRoute.NestEdit)
+							showMoreSheet = false
+						},
+						icon = R.drawable.edit_nest,
+						minSize = 70.dp,
+						containerColor = MaterialTheme.colorScheme.tertiary
+					)
+				}
 
 				Column(
 					verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -945,7 +959,11 @@ fun PointsSettingsScreen(
 					}
 				}
 
-				Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = 0.4f }) {
+				Canvas(
+					Modifier
+						.fillMaxSize()
+						.graphicsLayer { alpha = 0.4f }
+				) {
 					selectedPointsIds.forEach { id ->
 						val point = pointsService.findPointById(id) ?: return@forEach
 						if (point.nestId != nestId) return@forEach
@@ -991,61 +1009,19 @@ fun PointsSettingsScreen(
 						.verticalScroll(rememberScrollState()),
 				verticalArrangement = Arrangement.spacedBy(5.dp)
 			) {
-				val interactionSources = remember { List(2) { MutableInteractionSource() } }
-
-				ButtonGroup(
-					overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-					modifier = Modifier.fillMaxWidth()
+				SettingAction(
+					title = R.string.edit_default_point,
+					icon = R.drawable.edit_rounded
 				) {
-					customItem(
-						buttonGroupContent = {
-							SettingAction(
-								title = R.string.edit_nest,
-								icon = R.drawable.edit_nest
-							) {
-								DragonButton(
-									onClick = {
-										pointsService.deselectAll()
-										navigator.navigate(NavigationRoute.NestEdit)
-										showMoreSheet = false
-									},
-									modifier =
-										Modifier
-											.weight(1f)
-											.animateWidth(interactionSources[0]),
-									interactionSource = interactionSources[0]
-								) {
-									Icon(painter = painterResource(R.drawable.edit_nest), null)
-									Spacer(5.dp)
-									Text(stringResource(R.string.edit_nest_arg, nestId))
-								}
-							}
-						},
-						menuContent = {}
-					)
-
-					customItem(
-						buttonGroupContent = {
-							SettingAction(
-								title = R.string.edit_default_point,
-								icon = R.drawable.edit_rounded
-							) {
-								DragonButton(
-									onClick = { showEditDefaultPoint = true },
-									modifier =
-										Modifier
-											.weight(1f)
-											.animateWidth(interactionSources[1]),
-									interactionSource = interactionSources[1]
-								) {
-									Icon(painter = painterResource(R.drawable.edit_rounded), null)
-									Spacer(5.dp)
-									Text(stringResource(R.string.edit_default_point))
-								}
-							}
-						},
-						menuContent = { }
-					)
+					DragonSettingsGroup {
+						DragonButton(
+							onClick = { showEditDefaultPoint = true }
+						) {
+							Icon(painter = painterResource(R.drawable.edit_rounded), null)
+							Spacer(5.dp)
+							Text(stringResource(R.string.edit_default_point))
+						}
+					}
 				}
 
 				DragonSettingsGroup(R.string.snapping) {

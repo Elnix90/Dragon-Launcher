@@ -50,6 +50,7 @@ import org.elnix.dragonlauncher.base.model.serializables.Point
 import org.elnix.dragonlauncher.base.model.serializables.Point.Companion.emptyPoint
 import org.elnix.dragonlauncher.base.model.serializables.Point.Companion.isNotDefault
 import org.elnix.dragonlauncher.base.model.serializables.isSpecified
+import org.elnix.dragonlauncher.base.theme.ExtraColors
 import org.elnix.dragonlauncher.base.theme.LocalExtraColors
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.round
@@ -66,6 +67,25 @@ import org.elnix.dragonlauncher.ui.dialogs.ShapePickerDialog
 import org.elnix.dragonlauncher.ui.dragon.colors.ColorPickerRow
 import org.elnix.dragonlauncher.ui.helpers.ShapeRow
 
+private class PointEditorState(
+	point: Point
+) {
+	val editPoint = mutableStateOf(point)
+	val expandedFeaturePanel = mutableStateOf<PointFeaturePanel?>(null)
+	val selectedView = mutableStateOf(SelectedUnselectedViewMode.Unselected)
+	val showEditIconDialog = mutableStateOf(false)
+	val showEditActionDialog = mutableStateOf(false)
+	val showShapePickerDialog = mutableStateOf(false)
+	val showShapeSelectedPickerDialog = mutableStateOf(false)
+	val showSelectedShapePickerDialog = mutableStateOf(false)
+	val showHapticFeedbackEditor = mutableStateOf(false)
+	val showLiveNestNestPicker = mutableStateOf(false)
+	val showHoldAndRunActionDialog = mutableStateOf(false)
+	val showPointDetails = mutableStateOf(false)
+	val editingCycleStageActionIndex = mutableStateOf<Int?>(null)
+	val editingCycleStageHapticIndex = mutableStateOf<Int?>(null)
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PointEditor(
@@ -77,23 +97,20 @@ fun PointEditor(
 ) {
 	val extraColors = LocalExtraColors.current
 
-	var editPoint by remember { mutableStateOf(point) }
-	var showEditIconDialog by remember { mutableStateOf(false) }
-	var showEditActionDialog by remember { mutableStateOf(false) }
-	var showShapePickerDialog by remember { mutableStateOf(false) }
-	var showShapeSelectedPickerDialog by remember { mutableStateOf(false) }
-	var showSelectedShapePickerDialog by remember { mutableStateOf(false) }
-	var showHapticFeedbackEditor by remember { mutableStateOf(false) }
-
-	var expandedFeaturePanel: PointFeaturePanel? by remember { mutableStateOf(null) }
-	var showLiveNestNestPicker by remember { mutableStateOf(false) }
-	var showHoldAndRunActionDialog by remember { mutableStateOf(false) }
-	var showPointDetails by remember { mutableStateOf(false) }
-
-	var editingCycleStageActionIndex by remember { mutableStateOf<Int?>(null) }
-	var editingCycleStageHapticIndex by remember { mutableStateOf<Int?>(null) }
-
-	var selectedView by remember { mutableStateOf(SelectedUnselectedViewMode.Unselected) }
+	val state = remember(point, defaultPoint, isDefaultEditing) { PointEditorState(point) }
+	var editPoint by state.editPoint
+	var selectedView by state.selectedView
+	var showEditIconDialog by state.showEditIconDialog
+	var showEditActionDialog by state.showEditActionDialog
+	var showShapePickerDialog by state.showShapePickerDialog
+	var showShapeSelectedPickerDialog by state.showShapeSelectedPickerDialog
+	var showSelectedShapePickerDialog by state.showSelectedShapePickerDialog
+	var showHapticFeedbackEditor by state.showHapticFeedbackEditor
+	var showLiveNestNestPicker by state.showLiveNestNestPicker
+	var showHoldAndRunActionDialog by state.showHoldAndRunActionDialog
+	var showPointDetails by state.showPointDetails
+	var editingCycleStageActionIndex by state.editingCycleStageActionIndex
+	var editingCycleStageHapticIndex by state.editingCycleStageHapticIndex
 
 	val label = editPoint.customName ?: actionLabel(editPoint.action)
 	val actionColor = editPoint.action.actionColor(extraColors, editPoint.customActionColor)
@@ -131,14 +148,14 @@ fun PointEditor(
 					editPoint = editPoint,
 					backgroundColor = MaterialTheme.colorScheme.surface,
 					isDefaultEditing = isDefaultEditing,
-					modifier = Modifier.fillMaxWidth(1f)
+					modifier = Modifier.dragonSettingGroup()
 				) {
 					selectedView = it
 				}
 			}
 		}
 
-		this.Spacer(5.dp)
+		Spacer(5.dp)
 
 		Column(
 			verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -148,535 +165,13 @@ fun PointEditor(
 					.heightIn(max = 800.dp)
 					.verticalScroll(rememberScrollState())
 		) {
-			DragonSettingsGroup(R.string.special_options) {
-				SingleSelectConnectedButtonRow(
-					entries = PointFeaturePanel.entries,
-					checked = {
-						when (it) {
-							PointFeaturePanel.LiveNest -> editPoint.liveNestTargetNestId != null
-							PointFeaturePanel.CycleActions -> editPoint.cycleActions != null
-							PointFeaturePanel.HoldAndRun -> editPoint.holdAndRunDelayMs != null
-						}
-					},
-					modifier = Modifier.dragonSettingGroup()
-				) {
-					expandedFeaturePanel =
-						it.takeIf {
-							expandedFeaturePanel != it
-						}
-				}
-
-				@Suppress("UnusedExpression")
-				when (expandedFeaturePanel) {
-					PointFeaturePanel.LiveNest -> {
-						val liveNestTargetNestId = editPoint.liveNestTargetNestId
-						val liveNestEnabled = liveNestTargetNestId != null
-						val targetNest = if (liveNestEnabled) pointsViewModel.pointsService.findNestById(liveNestTargetNestId) else null
-						val nestLabel = targetNest?.name ?: targetNest?.let { "Nest ${it.id}" } ?: ""
-
-						if (!liveNestEnabled && !isDefaultEditing) {
-							DragonButton(
-								modifier =
-									Modifier
-										.padding(10.dp)
-										.fillMaxWidth(),
-								onClick = { showLiveNestNestPicker = true }
-							) {
-								Text(stringResource(R.string.live_nest_pick_nest))
-							}
-						} else {
-							if (isDefaultEditing) {
-								TextWithDescription(
-									text = stringResource(R.string.default_point_live_nest_defaults),
-									description = stringResource(R.string.default_point_live_nest_defaults_summary),
-									modifier = Modifier.padding(10.dp)
-								)
-							} else {
-								Row(
-									verticalAlignment = Alignment.CenterVertically,
-									horizontalArrangement = Arrangement.spacedBy(5.dp),
-									modifier = Modifier.dragonSettingGroup()
-								) {
-									DragonButton(
-										modifier = Modifier.weight(1f),
-										onClick = { showLiveNestNestPicker = true }
-									) {
-										Icon(
-											painter = painterResource(R.drawable.edit_rounded),
-											contentDescription = null
-										)
-										this.Spacer(5.dp)
-										Text(
-											text = stringResource(R.string.live_nest_target_nest),
-											style = MaterialTheme.typography.bodyMedium,
-											modifier = Modifier.weight(1f)
-										)
-										Text(
-											text = nestLabel,
-											style = MaterialTheme.typography.bodyMedium
-										)
-									}
-
-									DragonIconButton(
-										icon = R.drawable.close,
-										contentDescription = R.string.disable
-									) {
-										editPoint =
-											editPoint.copy(
-												liveNestTargetNestId = null,
-												liveNestPreviewDelayMs = null,
-												liveNestScale = null,
-												liveNestGraceDistance = null,
-												liveNestSubNestOpacityPercent = null
-											)
-									}
-								}
-							}
-
-							this.SliderWithLabel(
-								label = stringResource(R.string.live_nest_hold_delay),
-								value = editPoint.getLiveNestPreviewDelayMs(defaultPoint, isDefaultEditing),
-								valueRange = 0..5000,
-								resetEnabled = editPoint.liveNestPreviewDelayMs != null,
-								onReset = {
-									editPoint = editPoint.copy(liveNestPreviewDelayMs = null)
-								}
-							) {
-								editPoint =
-									editPoint.copy(
-										liveNestPreviewDelayMs =
-											it.takeIf {
-												it !=
-													emptyPoint.getLiveNestPreviewDelayMs(
-														defaultPoint,
-														isDefaultEditing
-													)
-											}
-									)
-							}
-
-							this.SliderWithLabel(
-								label = stringResource(R.string.live_nest_scale),
-								value = editPoint.getLiveNestScale(defaultPoint, isDefaultEditing),
-								valueRange = 0.3f..1.0f,
-								resetEnabled = editPoint.liveNestScale != null,
-								onReset = {
-									editPoint = editPoint.copy(liveNestScale = null)
-								}
-							) {
-								editPoint =
-									editPoint.copy(
-										liveNestScale =
-											it.takeIf {
-												it !=
-													emptyPoint.getLiveNestScale(
-														defaultPoint,
-														isDefaultEditing
-													)
-											}
-									)
-							}
-
-							this.SliderWithLabel(
-								label = stringResource(R.string.live_nest_grace_distance),
-								value = editPoint.getLiveNestGraceDistance(defaultPoint, isDefaultEditing),
-								valueRange = (-1).dp..3000.dp,
-								resetEnabled = editPoint.liveNestGraceDistance != null,
-								onReset = {
-									editPoint = editPoint.copy(liveNestGraceDistance = null)
-								}
-							) {
-								editPoint =
-									editPoint.copy(
-										liveNestGraceDistance =
-											it.takeIf {
-												it !=
-													emptyPoint.getLiveNestGraceDistance(
-														defaultPoint,
-														isDefaultEditing
-													)
-											}
-									)
-							}
-
-							this.SwitchRow(
-								title = R.string.fast_activation,
-								description = R.string.fast_activation_desc,
-								state = editPoint.getFastActivation(defaultPoint, isDefaultEditing),
-								resetEnabled = editPoint.fastActivation != null,
-								onReset = {
-									editPoint = editPoint.copy(fastActivation = null)
-								}
-							) {
-								editPoint =
-									editPoint.copy(
-										fastActivation =
-											it.takeIf {
-												it !=
-													emptyPoint.getFastActivation(
-														defaultPoint,
-														isDefaultEditing
-													)
-											}
-									)
-							}
-
-							this.SwitchRow(
-								state = editPoint.getLiveNestSnapsToFingerPosition(defaultPoint, isDefaultEditing),
-								title = R.string.live_nest_snaps_to_finger_position,
-								description = R.string.live_nest_snaps_to_finger_position_desc,
-								resetEnabled = editPoint.liveNestSnapsToFingerPosition != null,
-								onReset = {
-									editPoint = editPoint.copy(liveNestSnapsToFingerPosition = null)
-								}
-							) { on ->
-								editPoint =
-									editPoint.copy(
-										liveNestSnapsToFingerPosition =
-											on.takeIf {
-												it !=
-													emptyPoint.getLiveNestSnapsToFingerPosition(
-														defaultPoint,
-														isDefaultEditing
-													)
-											}
-									)
-							}
-
-							this.SliderWithLabel(
-								label = stringResource(R.string.live_nest_sub_nest_opacity),
-								description = stringResource(R.string.live_nest_dim_main_nest_desc),
-								value = editPoint.getLiveNestMainNestOpacityPercent(defaultPoint, isDefaultEditing),
-								valueRange = 0..100,
-								resetEnabled = editPoint.liveNestSubNestOpacityPercent != null,
-								onReset = {
-									editPoint = editPoint.copy(liveNestSubNestOpacityPercent = null)
-								}
-							) { newValue ->
-								editPoint =
-									editPoint.copy(
-										liveNestSubNestOpacityPercent =
-											newValue.takeIf {
-												it !=
-													emptyPoint.getLiveNestMainNestOpacityPercent(
-														defaultPoint,
-														isDefaultEditing
-													)
-											}
-									)
-							}
-						}
-					}
-
-					PointFeaturePanel.CycleActions -> {
-						val cycleStages = editPoint.cycleActions ?: emptyList()
-
-						if (!isDefaultEditing) {
-							cycleStages.forEachIndexed { index, stage ->
-								val stageLabel = actionLabel(stage.action)
-								val stageActionColor = stage.action.actionColor(extraColors)
-
-								Column(
-									modifier = Modifier.dragonSettingGroup(),
-									verticalArrangement = Arrangement.spacedBy(10.dp)
-								) {
-									Row(
-										modifier = Modifier.fillMaxWidth(),
-										verticalAlignment = Alignment.CenterVertically,
-										horizontalArrangement = Arrangement.SpaceBetween
-									) {
-										Text(
-											text =
-												stringResource(
-													R.string.cycle_actions_stage,
-													index + 1
-												),
-											style = MaterialTheme.typography.titleSmall,
-											color = MaterialTheme.colorScheme.primary,
-											modifier = Modifier.weight(1f)
-										)
-										DragonIconButton(
-											icon = R.drawable.close,
-											contentDescription = R.string.disable,
-											isCancel = true
-										) {
-											val updated =
-												cycleStages
-													.toMutableList()
-													.also { it.removeAt(index) }
-											editPoint =
-												if (updated.isEmpty()) {
-													editPoint.copy(
-														cycleActions = null,
-														cycleActionsLoopDelayMs = null
-													)
-												} else {
-													editPoint.copy(cycleActions = updated)
-												}
-										}
-									}
-									DragonButton(
-										modifier = Modifier.fillMaxWidth(),
-										onClick = { editingCycleStageActionIndex = index }
-									) {
-										Text(
-											text = stageLabel,
-											color = stageActionColor,
-											fontSize = 16.sp,
-											fontWeight = FontWeight.Bold,
-											modifier = Modifier.weight(1f)
-										)
-										this.Spacer()
-										Icon(
-											painter = painterResource(R.drawable.edit_rounded),
-											contentDescription = stringResource(R.string.edit_action),
-											tint = MaterialTheme.colorScheme.primary
-										)
-									}
-
-									this@DragonSettingsGroup.SliderWithLabel(
-										label = stringResource(R.string.cycle_actions_delay),
-										value = stage.triggerTimeMs,
-										valueRange = 100..5000,
-										resetEnabled =
-											stage.triggerTimeMs != (
-												defaultPoint.cycleActionsLoopDelayMs
-													?: Point.defaultCycleActionsLoopDelayMs
-											),
-										onReset = {
-											val updated =
-												cycleStages.toMutableList().also {
-													it[index] =
-														it[index].copy(
-															triggerTimeMs =
-																defaultPoint.cycleActionsLoopDelayMs
-																	?: Point.defaultCycleActionsLoopDelayMs
-														)
-												}
-											editPoint = editPoint.copy(cycleActions = updated)
-										}
-									) { newDelay ->
-										val updated =
-											cycleStages.toMutableList().also {
-												it[index] = it[index].copy(triggerTimeMs = newDelay)
-											}
-										editPoint = editPoint.copy(cycleActions = updated)
-									}
-
-									this@DragonSettingsGroup.HapticFeedBackEditorButtonWithPlayTest(
-										customHapticFeedback = stage.hapticFeedback ?: defaultHapticFeedback(),
-										titleExt = " (Stage ${index + 1})",
-										onClick = { editingCycleStageHapticIndex = index }
-									)
-								}
-							}
-
-							DragonButton(
-								onClick = {
-									val newStage =
-										CycleActionStage(
-											triggerTimeMs = 500,
-											action = editPoint.action
-										)
-									editPoint =
-										editPoint.copy(
-											cycleActions = cycleStages + newStage
-										)
-								}
-							) {
-								Text(stringResource(R.string.cycle_actions_add_stage))
-							}
-						}
-
-						this.AnimatedVisibility(cycleStages.isNotEmpty() || isDefaultEditing) {
-							Column(
-								modifier = Modifier.fillMaxWidth(),
-								verticalArrangement = Arrangement.spacedBy(10.dp),
-								horizontalAlignment = Alignment.CenterHorizontally
-							) {
-								val cycleActionLoop = editPoint.getCycleActionsStageLoop(defaultPoint, isDefaultEditing)
-								this@DragonSettingsGroup.SwitchRow(
-									state = cycleActionLoop,
-									title = R.string.cycle_actions_loop,
-									description = R.string.cycle_actions_loop_desc
-								) { on ->
-									editPoint =
-										editPoint.copy(
-											cycleActionsLoop =
-												on.takeIf {
-													it !=
-														emptyPoint.getCycleActionsStageLoop(
-															defaultPoint,
-															isDefaultEditing
-														)
-												}
-										)
-								}
-
-								this.AnimatedVisibility(cycleActionLoop) {
-									this@DragonSettingsGroup.SliderWithLabel(
-										label = stringResource(R.string.cycle_actions_loop_delay),
-										value = editPoint.getCycleActionsStageLoopDelayMs(defaultPoint, isDefaultEditing),
-										valueRange = 50..5000,
-										resetEnabled = true,
-										onReset = {
-											editPoint = editPoint.copy(cycleActionsLoopDelayMs = null)
-										}
-									) { ms ->
-										editPoint =
-											editPoint.copy(
-												cycleActionsLoopDelayMs =
-													ms.takeIf {
-														it !=
-															emptyPoint.getCycleActionsStageLoopDelayMs(
-																defaultPoint,
-																isDefaultEditing
-															)
-													}
-											)
-									}
-								}
-							}
-						}
-					}
-
-					PointFeaturePanel.HoldAndRun -> {
-						if (isDefaultEditing) {
-							this.SliderWithLabel(
-								label = stringResource(R.string.default_hold_and_run_delay),
-								description = stringResource(R.string.default_hold_and_run_delay_summary),
-								value = editPoint.getHoldAndRunDelayMs(defaultPoint, true),
-								valueRange = 100..5000,
-								resetEnabled = editPoint.holdAndRunDelayMs != null,
-								onReset = {
-									editPoint = editPoint.copy(holdAndRunDelayMs = null)
-								}
-							) {
-								editPoint =
-									editPoint.copy(
-										holdAndRunDelayMs =
-											it.takeIf {
-												it !=
-													emptyPoint.getHoldAndRunDelayMs(
-														defaultPoint,
-														true
-													)
-											}
-									)
-							}
-						} else {
-							val harEnabled = editPoint.holdAndRunDelayMs != null
-
-							if (!harEnabled) {
-								DragonButton(
-									onClick = {
-										editPoint =
-											editPoint.copy(
-												holdAndRunDelayMs = defaultPoint.holdAndRunDelayMs ?: 1000
-											)
-									},
-									modifier =
-										Modifier
-											.padding(10.dp)
-											.fillMaxWidth()
-								) {
-									Text(stringResource(R.string.hold_and_run_enable))
-								}
-							} else {
-								this.SliderWithLabel(
-									label = stringResource(R.string.hold_and_run_delay),
-									value = editPoint.getHoldAndRunDelayMs(defaultPoint, false),
-									valueRange = 50..5000,
-									resetEnabled = editPoint.holdAndRunDelayMs != null,
-									onReset = {
-										editPoint = editPoint.copy(holdAndRunDelayMs = null)
-									}
-								) { newDelay ->
-									editPoint =
-										editPoint.copy(
-											holdAndRunDelayMs =
-												newDelay.takeIf {
-													it !=
-														emptyPoint.getHoldAndRunDelayMs(
-															defaultPoint,
-															false
-														)
-												}
-										)
-								}
-
-								this.SwitchRow(
-									state = editPoint.holdAndRunAction != null,
-									title = R.string.hold_and_run_custom_action,
-									description = R.string.hold_and_run_custom_action_desc
-								) { on ->
-									editPoint =
-										if (on) {
-											showHoldAndRunActionDialog = true
-											editPoint.copy(
-												holdAndRunAction =
-													editPoint.holdAndRunAction
-														?: editPoint.action
-											)
-										} else {
-											editPoint.copy(holdAndRunAction = null)
-										}
-								}
-
-								editPoint.holdAndRunAction?.let { harAction ->
-									val harLabel = actionLabel(harAction)
-									val harColor = harAction.actionColor(extraColors, editPoint.customActionColor)
-									Row(
-										modifier =
-											Modifier
-												.padding(10.dp)
-												.fillMaxWidth()
-												.clip(MaterialTheme.shapes.large)
-												.background(MaterialTheme.colorScheme.surfaceVariant)
-												.clickable { showHoldAndRunActionDialog = true }
-												.padding(12.dp),
-										verticalAlignment = Alignment.CenterVertically,
-										horizontalArrangement = Arrangement.spacedBy(12.dp)
-									) {
-										Text(
-											text = harLabel,
-											color = harColor,
-											fontSize = 16.sp,
-											fontWeight = FontWeight.Medium
-										)
-										Spacer()
-										Icon(
-											painter = painterResource(R.drawable.edit_rounded),
-											contentDescription = stringResource(R.string.edit_action),
-											tint = MaterialTheme.colorScheme.primary
-										)
-									}
-								}
-
-								DragonButton(
-									onClick = {
-										editPoint =
-											editPoint.copy(
-												holdAndRunDelayMs = null,
-												holdAndRunAction = null
-											)
-									},
-									isCancel = true
-								) {
-									Text(
-										text = stringResource(R.string.disable),
-										style = MaterialTheme.typography.labelLarge
-									)
-								}
-							}
-						}
-					}
-
-					null -> {
-						null
-					}
-				}
-			}
+			SpecialOptions(
+				state = state,
+				defaultPoint = defaultPoint,
+				isDefaultEditing = isDefaultEditing,
+				extraColors = extraColors,
+				pointsViewModel = pointsViewModel
+			)
 
 			if (!isDefaultEditing) {
 				DragonSettingsGroup(R.string.name_and_action) {
@@ -1191,5 +686,543 @@ fun PointEditor(
 			pointsViewModel = pointsViewModel,
 			onDismissRequest = { showPointDetails = false }
 		)
+	}
+}
+
+@Composable
+private fun SpecialOptions(
+	state: PointEditorState,
+	defaultPoint: Point,
+	isDefaultEditing: Boolean,
+	extraColors: ExtraColors,
+	pointsViewModel: PointsViewModel
+) {
+	var editPoint by state.editPoint
+	var expandedFeaturePanel by state.expandedFeaturePanel
+	var showLiveNestNestPicker by state.showLiveNestNestPicker
+	var showHoldAndRunActionDialog by state.showHoldAndRunActionDialog
+	var editingCycleStageActionIndex by state.editingCycleStageActionIndex
+	var editingCycleStageHapticIndex by state.editingCycleStageHapticIndex
+
+	DragonSettingsGroup(R.string.special_options) {
+		SingleSelectConnectedButtonRow(
+			entries = PointFeaturePanel.entries,
+			checked = {
+				when (it) {
+					PointFeaturePanel.LiveNest -> editPoint.liveNestTargetNestId != null
+					PointFeaturePanel.CycleActions -> editPoint.cycleActions != null
+					PointFeaturePanel.HoldAndRun -> editPoint.holdAndRunDelayMs != null
+				}
+			},
+			modifier = Modifier.dragonSettingGroup()
+		) {
+			expandedFeaturePanel =
+				it.takeIf {
+					expandedFeaturePanel != it
+				}
+		}
+
+		@Suppress("UnusedExpression")
+		when (expandedFeaturePanel) {
+			PointFeaturePanel.LiveNest -> {
+				val liveNestTargetNestId = editPoint.liveNestTargetNestId
+				val liveNestEnabled = liveNestTargetNestId != null
+				val targetNest = if (liveNestEnabled) pointsViewModel.pointsService.findNestById(liveNestTargetNestId) else null
+				val nestLabel = targetNest?.name ?: targetNest?.let { "Nest ${it.id}" } ?: ""
+
+				if (!liveNestEnabled && !isDefaultEditing) {
+					DragonButton(
+						onClick = { showLiveNestNestPicker = true }
+					) {
+						Text(stringResource(R.string.live_nest_pick_nest))
+					}
+				} else {
+					if (isDefaultEditing) {
+						TextWithDescription(
+							text = stringResource(R.string.default_point_live_nest_defaults),
+							description = stringResource(R.string.default_point_live_nest_defaults_summary),
+							modifier = Modifier.padding(10.dp)
+						)
+					} else {
+						Row(
+							verticalAlignment = Alignment.CenterVertically,
+							horizontalArrangement = Arrangement.spacedBy(5.dp),
+							modifier = Modifier.dragonSettingGroup()
+						) {
+							DragonButton(
+								modifier = Modifier.weight(1f),
+								onClick = { showLiveNestNestPicker = true }
+							) {
+								Icon(
+									painter = painterResource(R.drawable.edit_rounded),
+									contentDescription = null
+								)
+								Spacer(5.dp)
+								Text(
+									text = stringResource(R.string.live_nest_target_nest),
+									style = MaterialTheme.typography.bodyMedium,
+									modifier = Modifier.weight(1f)
+								)
+								Text(
+									text = nestLabel,
+									style = MaterialTheme.typography.bodyMedium
+								)
+							}
+
+							DragonIconButton(
+								icon = R.drawable.close,
+								contentDescription = R.string.disable
+							) {
+								editPoint =
+									editPoint.copy(
+										liveNestTargetNestId = null,
+										liveNestPreviewDelayMs = null,
+										liveNestScale = null,
+										liveNestGraceDistance = null,
+										liveNestSubNestOpacityPercent = null
+									)
+							}
+						}
+					}
+
+					SliderWithLabel(
+						label = stringResource(R.string.live_nest_hold_delay),
+						value = editPoint.getLiveNestPreviewDelayMs(defaultPoint, isDefaultEditing),
+						valueRange = 0..5000,
+						resetEnabled = editPoint.liveNestPreviewDelayMs != null,
+						onReset = {
+							editPoint = editPoint.copy(liveNestPreviewDelayMs = null)
+						}
+					) {
+						editPoint =
+							editPoint.copy(
+								liveNestPreviewDelayMs =
+									it.takeIf {
+										it !=
+											emptyPoint.getLiveNestPreviewDelayMs(
+												defaultPoint,
+												isDefaultEditing
+											)
+									}
+							)
+					}
+
+					SliderWithLabel(
+						label = stringResource(R.string.live_nest_scale),
+						value = editPoint.getLiveNestScale(defaultPoint, isDefaultEditing),
+						valueRange = 0.3f..1.0f,
+						resetEnabled = editPoint.liveNestScale != null,
+						onReset = {
+							editPoint = editPoint.copy(liveNestScale = null)
+						}
+					) {
+						editPoint =
+							editPoint.copy(
+								liveNestScale =
+									it.takeIf {
+										it !=
+											emptyPoint.getLiveNestScale(
+												defaultPoint,
+												isDefaultEditing
+											)
+									}
+							)
+					}
+
+					SliderWithLabel(
+						label = stringResource(R.string.live_nest_grace_distance),
+						value = editPoint.getLiveNestGraceDistance(defaultPoint, isDefaultEditing),
+						valueRange = (-1).dp..3000.dp,
+						resetEnabled = editPoint.liveNestGraceDistance != null,
+						onReset = {
+							editPoint = editPoint.copy(liveNestGraceDistance = null)
+						}
+					) {
+						editPoint =
+							editPoint.copy(
+								liveNestGraceDistance =
+									it.takeIf {
+										it !=
+											emptyPoint.getLiveNestGraceDistance(
+												defaultPoint,
+												isDefaultEditing
+											)
+									}
+							)
+					}
+
+					SwitchRow(
+						title = R.string.fast_activation,
+						description = R.string.fast_activation_desc,
+						state = editPoint.getFastActivation(defaultPoint, isDefaultEditing),
+						resetEnabled = editPoint.fastActivation != null,
+						onReset = {
+							editPoint = editPoint.copy(fastActivation = null)
+						}
+					) {
+						editPoint =
+							editPoint.copy(
+								fastActivation =
+									it.takeIf {
+										it !=
+											emptyPoint.getFastActivation(
+												defaultPoint,
+												isDefaultEditing
+											)
+									}
+							)
+					}
+
+					SwitchRow(
+						state = editPoint.getLiveNestSnapsToFingerPosition(defaultPoint, isDefaultEditing),
+						title = R.string.live_nest_snaps_to_finger_position,
+						description = R.string.live_nest_snaps_to_finger_position_desc,
+						resetEnabled = editPoint.liveNestSnapsToFingerPosition != null,
+						onReset = {
+							editPoint = editPoint.copy(liveNestSnapsToFingerPosition = null)
+						}
+					) { on ->
+						editPoint =
+							editPoint.copy(
+								liveNestSnapsToFingerPosition =
+									on.takeIf {
+										it !=
+											emptyPoint.getLiveNestSnapsToFingerPosition(
+												defaultPoint,
+												isDefaultEditing
+											)
+									}
+							)
+					}
+
+					SliderWithLabel(
+						label = stringResource(R.string.live_nest_sub_nest_opacity),
+						description = stringResource(R.string.live_nest_dim_main_nest_desc),
+						value = editPoint.getLiveNestMainNestOpacityPercent(defaultPoint, isDefaultEditing),
+						valueRange = 0..100,
+						resetEnabled = editPoint.liveNestSubNestOpacityPercent != null,
+						onReset = {
+							editPoint = editPoint.copy(liveNestSubNestOpacityPercent = null)
+						}
+					) { newValue ->
+						editPoint =
+							editPoint.copy(
+								liveNestSubNestOpacityPercent =
+									newValue.takeIf {
+										it !=
+											emptyPoint.getLiveNestMainNestOpacityPercent(
+												defaultPoint,
+												isDefaultEditing
+											)
+									}
+							)
+					}
+				}
+			}
+
+			PointFeaturePanel.CycleActions -> {
+				val cycleStages = editPoint.cycleActions ?: emptyList()
+
+				if (!isDefaultEditing) {
+					cycleStages.forEachIndexed { index, stage ->
+						val stageLabel = actionLabel(stage.action)
+						val stageActionColor = stage.action.actionColor(extraColors)
+
+						Column(
+							modifier = Modifier.dragonSettingGroup(),
+							verticalArrangement = Arrangement.spacedBy(10.dp)
+						) {
+							Row(
+								modifier = Modifier.fillMaxWidth(),
+								verticalAlignment = Alignment.CenterVertically,
+								horizontalArrangement = Arrangement.SpaceBetween
+							) {
+								Text(
+									text =
+										stringResource(
+											R.string.cycle_actions_stage,
+											index + 1
+										),
+									style = MaterialTheme.typography.titleSmall,
+									color = MaterialTheme.colorScheme.primary,
+									modifier = Modifier.weight(1f)
+								)
+								DragonIconButton(
+									icon = R.drawable.close,
+									contentDescription = R.string.disable,
+									isCancel = true
+								) {
+									val updated =
+										cycleStages
+											.toMutableList()
+											.also { it.removeAt(index) }
+									editPoint =
+										if (updated.isEmpty()) {
+											editPoint.copy(
+												cycleActions = null,
+												cycleActionsLoopDelayMs = null
+											)
+										} else {
+											editPoint.copy(cycleActions = updated)
+										}
+								}
+							}
+							DragonButton(
+								modifier = Modifier.fillMaxWidth(),
+								onClick = { editingCycleStageActionIndex = index }
+							) {
+								Text(
+									text = stageLabel,
+									color = stageActionColor,
+									fontSize = 16.sp,
+									fontWeight = FontWeight.Bold,
+									modifier = Modifier.weight(1f)
+								)
+								Spacer()
+								Icon(
+									painter = painterResource(R.drawable.edit_rounded),
+									contentDescription = stringResource(R.string.edit_action),
+									tint = MaterialTheme.colorScheme.primary
+								)
+							}
+
+							this@DragonSettingsGroup.SliderWithLabel(
+								label = stringResource(R.string.cycle_actions_delay),
+								value = stage.triggerTimeMs,
+								valueRange = 100..5000,
+								resetEnabled =
+									stage.triggerTimeMs != (
+										defaultPoint.cycleActionsLoopDelayMs
+											?: Point.defaultCycleActionsLoopDelayMs
+									),
+								onReset = {
+									val updated =
+										cycleStages.toMutableList().also {
+											it[index] =
+												it[index].copy(
+													triggerTimeMs =
+														defaultPoint.cycleActionsLoopDelayMs
+															?: Point.defaultCycleActionsLoopDelayMs
+												)
+										}
+									editPoint = editPoint.copy(cycleActions = updated)
+								}
+							) { newDelay ->
+								val updated =
+									cycleStages.toMutableList().also {
+										it[index] = it[index].copy(triggerTimeMs = newDelay)
+									}
+								editPoint = editPoint.copy(cycleActions = updated)
+							}
+
+							this@DragonSettingsGroup.HapticFeedBackEditorButtonWithPlayTest(
+								customHapticFeedback = stage.hapticFeedback ?: defaultHapticFeedback(),
+								titleExt = " (Stage ${index + 1})",
+								onClick = { editingCycleStageHapticIndex = index }
+							)
+						}
+					}
+
+					DragonButton(
+						onClick = {
+							val newStage =
+								CycleActionStage(
+									triggerTimeMs = 500,
+									action = editPoint.action
+								)
+							editPoint =
+								editPoint.copy(
+									cycleActions = cycleStages + newStage
+								)
+						}
+					) {
+						Text(stringResource(R.string.cycle_actions_add_stage))
+					}
+				}
+
+				AnimatedVisibility(cycleStages.isNotEmpty() || isDefaultEditing) {
+					Column(
+						modifier = Modifier.fillMaxWidth(),
+						verticalArrangement = Arrangement.spacedBy(10.dp),
+						horizontalAlignment = Alignment.CenterHorizontally
+					) {
+						val cycleActionLoop = editPoint.getCycleActionsStageLoop(defaultPoint, isDefaultEditing)
+						this@DragonSettingsGroup.SwitchRow(
+							state = cycleActionLoop,
+							title = R.string.cycle_actions_loop,
+							description = R.string.cycle_actions_loop_desc
+						) { on ->
+							editPoint =
+								editPoint.copy(
+									cycleActionsLoop =
+										on.takeIf {
+											it !=
+												emptyPoint.getCycleActionsStageLoop(
+													defaultPoint,
+													isDefaultEditing
+												)
+										}
+								)
+						}
+
+						AnimatedVisibility(cycleActionLoop) {
+							this@DragonSettingsGroup.SliderWithLabel(
+								label = stringResource(R.string.cycle_actions_loop_delay),
+								value = editPoint.getCycleActionsStageLoopDelayMs(defaultPoint, isDefaultEditing),
+								valueRange = 50..5000,
+								resetEnabled = true,
+								onReset = {
+									editPoint = editPoint.copy(cycleActionsLoopDelayMs = null)
+								}
+							) { ms ->
+								editPoint =
+									editPoint.copy(
+										cycleActionsLoopDelayMs =
+											ms.takeIf {
+												it !=
+													emptyPoint.getCycleActionsStageLoopDelayMs(
+														defaultPoint,
+														isDefaultEditing
+													)
+											}
+									)
+							}
+						}
+					}
+				}
+			}
+
+			PointFeaturePanel.HoldAndRun -> {
+				if (isDefaultEditing) {
+					SliderWithLabel(
+						label = stringResource(R.string.default_hold_and_run_delay),
+						description = stringResource(R.string.default_hold_and_run_delay_summary),
+						value = editPoint.getHoldAndRunDelayMs(defaultPoint, true),
+						valueRange = 100..5000,
+						resetEnabled = editPoint.holdAndRunDelayMs != null,
+						onReset = {
+							editPoint = editPoint.copy(holdAndRunDelayMs = null)
+						}
+					) {
+						editPoint =
+							editPoint.copy(
+								holdAndRunDelayMs =
+									it.takeIf {
+										it !=
+											emptyPoint.getHoldAndRunDelayMs(
+												defaultPoint,
+												true
+											)
+									}
+							)
+					}
+				} else {
+					val harEnabled = editPoint.holdAndRunDelayMs != null
+
+					if (!harEnabled) {
+						DragonButton(
+							onClick = {
+								editPoint =
+									editPoint.copy(
+										holdAndRunDelayMs = defaultPoint.holdAndRunDelayMs ?: 1000
+									)
+							}
+						) {
+							Text(stringResource(R.string.hold_and_run_enable))
+						}
+					} else {
+						SliderWithLabel(
+							label = stringResource(R.string.hold_and_run_delay),
+							value = editPoint.getHoldAndRunDelayMs(defaultPoint, false),
+							valueRange = 50..5000,
+							resetEnabled = editPoint.holdAndRunDelayMs != null,
+							onReset = {
+								editPoint = editPoint.copy(holdAndRunDelayMs = null)
+							}
+						) { newDelay ->
+							editPoint =
+								editPoint.copy(
+									holdAndRunDelayMs =
+										newDelay.takeIf {
+											it !=
+												emptyPoint.getHoldAndRunDelayMs(
+													defaultPoint,
+													false
+												)
+										}
+								)
+						}
+
+						SwitchRow(
+							state = editPoint.holdAndRunAction != null,
+							title = R.string.hold_and_run_custom_action,
+							description = R.string.hold_and_run_custom_action_desc
+						) { on ->
+							editPoint =
+								if (on) {
+									showHoldAndRunActionDialog = true
+									editPoint.copy(
+										holdAndRunAction =
+											editPoint.holdAndRunAction
+												?: editPoint.action
+									)
+								} else {
+									editPoint.copy(holdAndRunAction = null)
+								}
+						}
+
+						editPoint.holdAndRunAction?.let { harAction ->
+							val harLabel = actionLabel(harAction)
+							val harColor = harAction.actionColor(extraColors, editPoint.customActionColor)
+							Row(
+								modifier =
+									Modifier
+										.padding(10.dp)
+										.fillMaxWidth()
+										.clip(MaterialTheme.shapes.large)
+										.background(MaterialTheme.colorScheme.surfaceVariant)
+										.clickable { showHoldAndRunActionDialog = true }
+										.padding(12.dp),
+								verticalAlignment = Alignment.CenterVertically,
+								horizontalArrangement = Arrangement.spacedBy(12.dp)
+							) {
+								Text(
+									text = harLabel,
+									color = harColor,
+									fontSize = 16.sp,
+									fontWeight = FontWeight.Medium
+								)
+								Spacer()
+								Icon(
+									painter = painterResource(R.drawable.edit_rounded),
+									contentDescription = stringResource(R.string.edit_action),
+									tint = MaterialTheme.colorScheme.primary
+								)
+							}
+						}
+
+						DragonButton(
+							onClick = {
+								editPoint =
+									editPoint.copy(
+										holdAndRunDelayMs = null,
+										holdAndRunAction = null
+									)
+							},
+							isCancel = true
+						) {
+							Text(
+								text = stringResource(R.string.disable),
+								style = MaterialTheme.typography.labelLarge
+							)
+						}
+					}
+				}
+			}
+
+			null -> {
+				null
+			}
+		}
 	}
 }
