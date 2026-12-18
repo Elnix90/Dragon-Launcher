@@ -613,7 +613,7 @@
     <string name="presets">Pré-réglages</string>
     <string name="steps">Étapes</string>
     <string name="edit_nest_help">Personnaliser la taille du nid, les distances de dragage, les retours haptiques et d\'autres paramètres utiles</string>
-    <string name="reset_nest">Réinitialiser ce nid à l\'état par défaut ?</string>
+    <string name="reset_nest">Réinitialiser ce nid à l\'état par défaut</string>
     <string name="reset_nest_desc">Vous perdrez toutes les valeurs que vous avez changé!</string>
     <string name="use_custom_color_channels">Utilisez des canaux de couleur personnalisés</string>
     <string name="use_custom_color_channels_desc">Ignorer les canaux de couleur par défaut utilisés pour les objets matériels, tels que les interrupteurs, pour utiliser la mienne</string>

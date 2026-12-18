@@ -205,7 +205,7 @@ class PointsSettingsViewModel
 		val zoom = manipulationSystem.zoom
 
 		/**
-		 * Holds an Offset and provides helper functions and value to manage it in the [PointsSettingsScreen] scope.
+		 * Holds an Offset and provides helper functions and value to manage it in the [PointsSettingsTab] scope.
 		 */
 		inner class TransformedOffset(
 			/**

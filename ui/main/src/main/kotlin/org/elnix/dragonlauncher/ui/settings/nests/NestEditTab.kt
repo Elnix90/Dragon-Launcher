@@ -11,16 +11,12 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -60,13 +56,14 @@ import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
 import io.github.elnix90.shared.ui.base.components.RowWithScrollIndicator
 import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
+import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonDropDownMenu
 import io.github.elnix90.shared.ui.dragon.components.DragonModalBottomSheet
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.shared.ui.dragon.generic.MultiSelectConnectedButtonRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
-import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.EnterNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.GoParentNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.NestManagement
@@ -92,7 +89,6 @@ import org.elnix.dragonlauncher.settings.stores.map.UiSettingsStore
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.components.IntersectionShape
 import org.elnix.dragonlauncher.ui.components.IntersectionShapePreview
-import org.elnix.dragonlauncher.ui.components.burger.MoreOptions
 import org.elnix.dragonlauncher.ui.dialogs.NestManagementSheet
 import org.elnix.dragonlauncher.ui.dialogs.editors.IntersectionShapeEditor
 import org.elnix.dragonlauncher.ui.dialogs.editors.NestEditor
@@ -108,7 +104,7 @@ import org.elnix.dragonlauncher.ui.helpers.swipe.centerOfNest
 @OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @SettingScreen(NavigationRoute.NestEdit::class)
 @Composable
-fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
+fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 	val density = LocalDensity.current
 	val scope = rememberCoroutineScope()
 
@@ -179,19 +175,19 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 
 	var tempCancelZone by remember { mutableStateOf(currentNest.getCancelZone(defaultNest, false)) }
 
-	val paths: SnapshotStateMap<IntersectionShape, Path> = remember { mutableStateMapOf() }
+	val shapes: SnapshotStateMap<IntersectionShape, Path> = remember { mutableStateMapOf() }
 
 	fun addPath(shape: IntersectionShape) {
-		paths[shape] = shape.getShape(defaultShape, false).resolveShape().toPath(shape.getSize(density.density, defaultShape, false), density)
+		shapes[shape] = shape.getShape(defaultShape, false).resolveShape().toPath(shape.getSize(density.density, defaultShape, false), density)
 	}
 
 	LaunchedEffect(defaultShape.offset, defaultShape, defaultNest.intersectionShapes, currentNest.intersectionShapes) {
-		paths.clear()
+		shapes.clear()
 		currentNest.getInterSectionShapes(defaultNest, false).forEach { shape ->
 			addPath(shape)
 		}
 		// Reset the selected shape. if you only added new ones, it'll resolve to the same as before, but if you removed the current selected one, it'll deselect cause it won't find it
-		selectedShapeId = paths.keys.find { it.id == selectedShapeId }?.id
+		selectedShapeId = shapes.keys.find { it.id == selectedShapeId }?.id
 	}
 
 	var witnessShape: IntersectionShape? by remember { mutableStateOf(null) }
@@ -201,7 +197,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 		pointsService.updateNest(nestId) { old ->
 			old.copy(
 				intersectionShapes =
-					paths.keys
+					shapes.keys
 						.mapTo(mutableSetOf()) { it.snap() }
 						.takeIf { it != (defaultNest.intersectionShapes ?: Nest.defaultIntersectionShapes) }
 			)
@@ -248,147 +244,94 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 			saveCurrentNest()
 			pointsService.persist()
 		},
-		onReset = { pointsService.resetNest(nestId) },
-		helpText = stringResource(R.string.edit_nest_help),
-		resetText = stringResource(R.string.reset_nest_desc),
+		onReset = null,
+		resetText = null,
+		helpText = null,
 		resetTitle = stringResource(R.string.reset_nest),
 		horizontalPadding = 0.dp,
 		scrollableContent = false,
-		moreOptions = { dismiss ->
-			listOf(
-				MoreOptions(
-					text = { stringResource(R.string.edit_default_nest) },
-					onClick = {
-						showEditDefaultNestSheet = true
-						dismiss()
-					},
-					icon = R.drawable.edit_rounded
-				),
-				MoreOptions(
-					text = { stringResource(R.string.edit_default_shape) },
-					onClick = {
-						showEditDefaultShapeDialog = true
-						dismiss()
-					},
-					icon = R.drawable.edit_rounded
-				),
-				MoreOptions(
-					text = { stringResource(R.string.more) },
-					onClick = {
-						showMoreSheet = true
-						dismiss()
-					},
-					icon = R.drawable.add_circle
-				)
+		specialSettingsTitleContent = {
+			AnimatedFab(
+				onClick = { showMoreSheet = true },
+				icon = R.drawable.more_horiz
 			)
 		},
 		bottomContent = {
 			RowWithScrollIndicator(rememberScrollState()) {
-				Row(
-					horizontalArrangement = Arrangement.Center,
-					verticalAlignment = Alignment.CenterVertically
-				) {
+				AnimatedFab(
+					onClick = { showEditCurrentNestSheet = true },
+					icon = R.drawable.edit_rounded,
+					minSize = 70.dp,
+					containerColor = MaterialTheme.colorScheme.secondary
+				)
+
+				val interactionSource = rememberInteractionSource()
+				val isPressed by interactionSource.collectIsPressedAsState()
+
+				val fabAnimation = rememberFancyAnimations(
+					isPressed = isPressed,
+					normalShape = MaterialShapes.Cookie9Sided,
+					pressedShape = MaterialShapes.Cookie7Sided
+				)
+
+				var showDropDownMenu by remember { mutableStateOf(false) }
+
+				Box {
 					AnimatedFab(
-						onClick = { showEditCurrentNestSheet = true },
-						icon = R.drawable.edit_rounded,
-						minSize = 70.dp,
-						containerColor = MaterialTheme.colorScheme.secondary
-					)
-
-					val interactionSource = rememberInteractionSource()
-					val isPressed by interactionSource.collectIsPressedAsState()
-
-					val fabAnimation = rememberFancyAnimations(
-						isPressed = isPressed,
-						normalShape = MaterialShapes.Cookie9Sided,
-						pressedShape = MaterialShapes.Cookie7Sided
-					)
-
-					var showDropDownMenu by remember { mutableStateOf(false) }
-
-					Box {
-						AnimatedFab(
-							onClick = { showDropDownMenu = true },
-							enabled = paths.isNotEmpty(),
-							icon = {
-								AnimatedContent(isInDragAroundMode) { isInDragAroundMode ->
-									val selectedShape =
-										if (isInDragAroundMode) {
-											null
-										} else {
-											selectedShapeId?.let { shapeId ->
-												paths.keys.firstOrNull { shape -> shape.id == shapeId }
-											}
-										}
-
-									if (selectedShape == null) {
-										Icon(
-											painter = painterResource(R.drawable.drag_pan),
-											contentDescription = stringResource(R.string.move_around_mode)
-										)
+						onClick = { showDropDownMenu = true },
+						enabled = shapes.isNotEmpty(),
+						icon = {
+							AnimatedContent(isInDragAroundMode) { isInDragAroundMode ->
+								val selectedShape =
+									if (isInDragAroundMode) {
+										null
 									} else {
-										IntersectionShapePreview(
-											shape = selectedShape,
-											defaultShape = defaultShape,
-											size = 30.dp,
-											isDefaultEditing = false
-										)
+										selectedShapeId?.let { shapeId ->
+											shapes.keys.firstOrNull { shape -> shape.id == shapeId }
+										}
 									}
+
+								if (selectedShape == null) {
+									Icon(
+										painter = painterResource(R.drawable.drag_pan),
+										contentDescription = stringResource(R.string.move_around_mode),
+										tint = MaterialTheme.colorScheme.onTertiary
+									)
+								} else {
+									IntersectionShapePreview(
+										shape = selectedShape,
+										defaultShape = defaultShape,
+										size = 30.dp,
+										isDefaultEditing = false
+									)
 								}
-							},
-							interactionSource = interactionSource,
-							fabAnimation = fabAnimation,
-							minSize = 70.dp,
-							containerColor = MaterialTheme.colorScheme.tertiary
-						)
+							}
+						},
+						interactionSource = interactionSource,
+						fabAnimation = fabAnimation,
+						minSize = 70.dp,
+						containerColor = MaterialTheme.colorScheme.tertiary
+					)
 
-						DragonDropDownMenu(
-							expanded = showDropDownMenu,
-							onDismissRequest = { showDropDownMenu = false }
+					DragonDropDownMenu(
+						expanded = showDropDownMenu,
+						onDismissRequest = { showDropDownMenu = false }
+					) {
+						DropdownMenuGroup(
+							shapes = MenuDefaults.groupShapes()
 						) {
-							DropdownMenuGroup(
-								shapes = MenuDefaults.groupShapes()
-							) {
-								val filteredShapes = paths.keys.filter { it.id != selectedShapeId }
-								filteredShapes
-									.sortedBy { it.id }
-									.forEachIndexed { idx, shape ->
-										DropdownMenuItem(
-											text = {},
-											leadingIcon = {
-												IntersectionShapePreview(
-													shape = shape,
-													defaultShape = defaultShape,
-													size = 25.dp,
-													isDefaultEditing = false
-												)
-											},
-											trailingContent = {
-												Icon(
-													painter = painterResource(R.drawable.drag_indicator),
-													contentDescription = stringResource(R.string.drag_handle)
-												)
-											},
-											onClick = {
-												selectedShapeId = shape.id
-												showDropDownMenu = false
-											},
-											shape =
-												when (idx) {
-													0 -> MenuDefaults.leadingItemShape
-													filteredShapes.size if selectedShapeId != null -> MenuDefaults.trailingItemShape
-													else -> MenuDefaults.middleItemShape
-												}
-										)
-									}
-
-								if (selectedShapeId != null) {
+							val filteredShapes = shapes.keys.filter { it.id != selectedShapeId }
+							filteredShapes
+								.sortedBy { it.id }
+								.forEachIndexed { idx, shape ->
 									DropdownMenuItem(
 										text = {},
 										leadingIcon = {
-											Icon(
-												painter = painterResource(R.drawable.close),
-												contentDescription = null
+											IntersectionShapePreview(
+												shape = shape,
+												defaultShape = defaultShape,
+												size = 25.dp,
+												isDefaultEditing = false
 											)
 										},
 										trailingContent = {
@@ -398,12 +341,39 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 											)
 										},
 										onClick = {
-											selectedShapeId = null
+											selectedShapeId = shape.id
 											showDropDownMenu = false
 										},
-										shape = MenuDefaults.trailingItemShape
+										shape =
+											when (idx) {
+												0 -> MenuDefaults.leadingItemShape
+												filteredShapes.size if selectedShapeId != null -> MenuDefaults.trailingItemShape
+												else -> MenuDefaults.middleItemShape
+											}
 									)
 								}
+
+							if (selectedShapeId != null) {
+								DropdownMenuItem(
+									text = {},
+									leadingIcon = {
+										Icon(
+											painter = painterResource(R.drawable.close),
+											contentDescription = null
+										)
+									},
+									trailingContent = {
+										Icon(
+											painter = painterResource(R.drawable.drag_indicator),
+											contentDescription = stringResource(R.string.drag_handle)
+										)
+									},
+									onClick = {
+										selectedShapeId = null
+										showDropDownMenu = false
+									},
+									shape = MenuDefaults.trailingItemShape
+								)
 							}
 						}
 					}
@@ -415,13 +385,12 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 				) {
 					UndoRedoBlock(pointsService.undoRedo)
 
-					val canGoback = nestId != 0
 					MultiSelectConnectedButtonRow(
-						entries = NestEditTools.entries.filterNot { it == EnterNest },
+						entries = listOf(NestManagement, ResetSystem),
 						enabled = {
 							when (it) {
 								NestManagement -> true
-								GoParentNest -> canGoback
+								GoParentNest -> error("Shouldn't happen")
 								EnterNest -> error("Shouldn't happen")
 								ResetSystem -> manipulationSystem.canReset()
 							}
@@ -429,7 +398,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 						checked = {
 							when (it) {
 								NestManagement -> true
-								GoParentNest -> canGoback
+								GoParentNest -> error("Shouldn't happen")
 								EnterNest -> error("Shouldn't happen")
 								ResetSystem -> manipulationSystem.canReset()
 							}
@@ -441,8 +410,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 							}
 
 							GoParentNest -> {
-								nestNavigation.goBack()
-								pointsService.deselectAll()
+								error("Shouldn't happen")
 							}
 
 							EnterNest -> {
@@ -452,29 +420,6 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 							ResetSystem -> {
 								manipulationSystem.resetAnimated(scope)
 							}
-						}
-					}
-
-					MultiSelectConnectedButtonRow(
-						entries = ShapesEditTools.entries,
-						checked = {
-							when (it) {
-								ShapesEditTools.SnapOffset -> snapShapesOffset
-
-								ShapesEditTools.SnapCenter -> snapShapesCenter
-
-								// ShapesEditTools.SnapScale -> snapShapesScale
-								ShapesEditTools.SnapAngle -> snapShapeAngle
-							}
-						}
-					) {
-						when (it) {
-							ShapesEditTools.SnapOffset -> snapShapesOffset = !snapShapesOffset
-
-							ShapesEditTools.SnapCenter -> snapShapesCenter = !snapShapesCenter
-
-							// ShapesEditTools.SnapScale -> snapShapesScale = !snapShapesScale
-							ShapesEditTools.SnapAngle -> snapShapeAngle = !snapShapeAngle
 						}
 					}
 				}
@@ -520,7 +465,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 							)
 						}
 
-						paths.forEach { (shape, path) ->
+						shapes.forEach { (shape, path) ->
 							val selected = shape.id == selectedShapeId
 							this.IntersectionShape(
 								path = path,
@@ -539,7 +484,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 						center = center,
 						nest =
 							currentNest.copy(
-								intersectionShapes = paths.keys.mapTo(mutableSetOf()) { it.snap() },
+								intersectionShapes = shapes.keys.mapTo(mutableSetOf()) { it.snap() },
 								cancelZone = tempCancelZone
 							),
 						depth = Int.MAX_VALUE,
@@ -563,7 +508,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 							onGestureStart = {
 								if (!isInDragAroundMode) {
 									netOffsetChange = Offset.Zero
-									witnessShape = paths.keys.find { it.id == selectedShapeId }?.snap()
+									witnessShape = shapes.keys.find { it.id == selectedShapeId }?.snap()
 								}
 							},
 							onGestureEnd = { totalPanChange: Offset, totalZoomChange: Float, totalRotationChange: Float ->
@@ -602,7 +547,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 								}
 							} else {
 								val shapeId = selectedShapeId ?: return@detectTransformGestures
-								val shape = paths.keys.firstOrNull { it.id == shapeId } ?: return@detectTransformGestures
+								val shape = shapes.keys.firstOrNull { it.id == shapeId } ?: return@detectTransformGestures
 
 								val oldScale = shape.getScale(defaultShape, false)
 								val newScale = oldScale * gestureZoom
@@ -647,7 +592,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 
 								netOffsetChange = newSnappedShape.getOffset(defaultShape, false) - witnessShape!!.getOffset(defaultShape, false)
 
-								paths -= shape
+								shapes -= shape
 								addPath(newShape)
 
 								points
@@ -668,25 +613,48 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 
 	if (showMoreSheet) {
 		DragonModalBottomSheet(
-			onDismissRequest = { showMoreSheet = false }
+			onDismissRequest = { showMoreSheet = false },
+			skipPartiallyExpanded = true
 		) {
 			DragonSettingsGroup(R.string.nest_info) {
-				Column(
-					modifier = Modifier.padding(10.dp)
+				DragonButton(
+					onClick = { showEditDefaultNestSheet = true }
 				) {
-					Text(
-						text = stringResource(R.string.shapes_number, currentNest.getInterSectionShapes(defaultNest, false).size),
-						modifier = Modifier.fillMaxWidth()
-					)
-					Text(
-						text = stringResource(R.string.current_nest, nestId),
-						modifier = Modifier.fillMaxWidth()
-					)
+					Text(stringResource(R.string.edit_default_nest))
 				}
-				HorizontalDivider(Modifier.padding(horizontal = 10.dp))
+				DragonButton(
+					onClick = { showEditDefaultShapeDialog = true }
+				) {
+					Text(stringResource(R.string.edit_default_shape))
+				}
 
-				Setting(UiSettingsStore.showGridWhenSnappingIsOn)
+				SwitchRow(
+					state = snapShapesOffset,
+					title = ShapesEditTools.SnapOffset.resId,
+					icon = ShapesEditTools.SnapOffset.iconEnabled
+				) { snapShapesOffset = it }
+				Setting(UiSettingsStore.showGridWhenSnappingIsOn, enabled = snapShapesOffset)
+
+				SwitchRow(
+					state = snapShapesCenter,
+					title = ShapesEditTools.SnapCenter.resId,
+					icon = ShapesEditTools.SnapCenter.iconEnabled
+				) { snapShapesCenter = it }
+				SwitchRow(
+					state = snapShapeAngle,
+					title = ShapesEditTools.SnapAngle.resId,
+					icon = ShapesEditTools.SnapAngle.iconEnabled
+				) { snapShapeAngle = it }
+
 				Setting(UiSettingsStore.nestsCellSizeDp)
+
+				DragonButton(
+					onClick = { pointsService.resetNest(nestId) },
+					isCancel = true,
+					needConfirm = true
+				) {
+					Text(stringResource(R.string.reset_nest))
+				}
 			}
 		}
 	}
@@ -702,7 +670,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 				tempCancelZone = it ?: defaultNest.cancelZone ?: Nest.defaultCancelZone
 			},
 			onUpdateShapes = { changedShapes ->
-				paths.clear()
+				shapes.clear()
 				changedShapes.forEach { (shape, offset) ->
 					addPath(shape)
 					points
@@ -771,7 +739,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 	}
 
 	DebugZone(DebugSettingsStore.nestDebugInfo) {
-		Text("Paths size: ${paths.size}")
+		Text("Paths size: ${shapes.size}")
 		Text("RecomposeTrigger: $recomposeTrigger")
 		Text(currentNest.intersectionShapes?.toString() ?: "null")
 	}

@@ -637,7 +637,6 @@
     <string name="presets">Пресеты</string>
     <string name="steps">Шаги</string>
     <string name="edit_nest_help">Настройте размер гнезда, дальность свайпа, виброотклик и другие полезные параметры</string>
-    <string name="reset_nest">Вернуть это гнездо в исходное состояние?</string>
     <string name="reset_nest_desc">Все изменённые вами значения будут потеряны!</string>
     <string name="use_custom_color_channels">Свои цветовые каналы</string>
     <string name="use_custom_color_channels_desc">Заменить стандартные цветовые каналы Material-элементов (например, переключателей) своими</string>
