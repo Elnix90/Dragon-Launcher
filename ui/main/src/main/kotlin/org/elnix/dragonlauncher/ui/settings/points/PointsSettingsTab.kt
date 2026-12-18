@@ -764,7 +764,7 @@ fun PointsSettingsTab(
 												) ?: return@detectTransformGesturesWithStartAndEnd
 
 											closestHoveredPoint =
-												if (bestPExcept.getPos() distanceTo tr.normalizedOffset <= TOUCH_THRESHOLD_PX) {
+												if (bestPExcept.getPos() distanceTo tr.normalizedOffset <= TOUCH_THRESHOLD_PX / viewModel.zoom.value) {
 													bestPExcept
 												} else {
 													null
