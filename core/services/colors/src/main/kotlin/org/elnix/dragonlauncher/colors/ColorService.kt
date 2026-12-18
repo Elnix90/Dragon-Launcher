@@ -44,6 +44,10 @@ internal class ColorServiceImpl(
 	private val runAdbCommand = ColorSettingsStore.runAdbCommand.flow(ctx)
 	private val launchActivityColor = ColorSettingsStore.launchActivityColor.flow(ctx)
 	private val holdToActivateColor = ColorSettingsStore.holdToActivateColor.flow(ctx)
+	private val neonBorderTopBarColor = ColorSettingsStore.neonBorderTopBarColor.flow(ctx)
+	private val neonBorderBottomBarColor = ColorSettingsStore.neonBorderBottomBarColor.flow(ctx)
+	private val neonBorderLeftBarColor = ColorSettingsStore.neonBorderLeftBarColor.flow(ctx)
+	private val neonBorderRightBarColor = ColorSettingsStore.neonBorderRightBarColor.flow(ctx)
 
 	override val extraColors: StateFlow<ExtraColors> =
 		combine(
@@ -66,7 +70,11 @@ internal class ColorServiceImpl(
 			toggleWifi,
 			runAdbCommand,
 			launchActivityColor,
-			holdToActivateColor
+			holdToActivateColor,
+			neonBorderTopBarColor,
+			neonBorderBottomBarColor,
+			neonBorderLeftBarColor,
+			neonBorderRightBarColor
 		) { extraColors ->
 			ExtraColors(
 				angleLine = extraColors[0],
@@ -88,7 +96,11 @@ internal class ColorServiceImpl(
 				toggleWifi = extraColors[16],
 				runAdbCommand = extraColors[17],
 				launchActivity = extraColors[18],
-				holdToActivate = extraColors[19]
+				holdToActivate = extraColors[19],
+				neonBorderTopBar = extraColors[20],
+				neonBorderBottomBar = extraColors[21],
+				neonBorderLeftBar = extraColors[22],
+				neonBorderRightBar = extraColors[23]
 			)
 		}.stateIn(
 			scope = scope,

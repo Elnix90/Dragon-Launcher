@@ -129,6 +129,7 @@ import org.elnix.dragonlauncher.ui.settings.hold.HoldToActivateTab
 import org.elnix.dragonlauncher.ui.settings.hold.HoldToActivateTabViewModel
 import org.elnix.dragonlauncher.ui.settings.icons.IconsTab
 import org.elnix.dragonlauncher.ui.settings.layers.MainScreeLayersTab
+import org.elnix.dragonlauncher.ui.settings.neonborder.NeonBorderTab
 import org.elnix.dragonlauncher.ui.settings.nests.NestEditScreen
 import org.elnix.dragonlauncher.ui.settings.permissions.PermissionsTab
 import org.elnix.dragonlauncher.ui.settings.permissions.PermissionsViewModel
@@ -491,6 +492,7 @@ fun MainAppUi(
 								HoldToActivateTab(viewModel)
 							}
 							entry<NavigationRoute.MainScreenLayers>(metadata = horizontalMetadata) { MainScreeLayersTab() }
+							entry<NavigationRoute.NeonBorderEdit>(metadata = horizontalMetadata) { NeonBorderTab() }
 							entry<NavigationRoute.Workspace>(metadata = horizontalMetadata) { WorkspacesTab() }
 
 							entry<NavigationRoute.NestEdit>(metadata = horizontalMetadata) { NestEditScreen() }

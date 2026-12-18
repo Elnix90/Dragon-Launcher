@@ -140,6 +140,13 @@ sealed class NavigationRoute : NavKey {
 	}
 
 	@Serializable
+	@SerialName("NeonBorderEdit")
+	data object NeonBorderEdit : NavigationRoute() {
+		override val resId: Int = R.string.neon_border
+		override val icon: Int = R.drawable.format_paint
+	}
+
+	@Serializable
 	@SerialName("Behavior")
 	data object Behavior : NavigationRoute() {
 		override val resId: Int = R.string.behavior
@@ -325,6 +332,7 @@ sealed class NavigationRoute : NavKey {
 				AngleLineEdit,
 				HoldToActivateArc,
 				MainScreenLayers,
+				NeonBorderEdit,
 				Behavior,
 				DrawerSettings,
 				DrawerAppearance,
