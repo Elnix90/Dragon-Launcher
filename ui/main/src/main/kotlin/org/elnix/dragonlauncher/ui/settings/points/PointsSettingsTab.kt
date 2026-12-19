@@ -488,7 +488,7 @@ fun PointsSettingsTab(
 			}
 		},
 		overlayContent = {
-			if (selectedPointsIds.isNotEmpty() && draggingMode == DraggingMode.Point) {
+			if (selectedPointsIds.isNotEmpty() && draggingMode != DraggingMode.Move) {
 				Canvas(
 					Modifier
 						.fillMaxSize()
@@ -510,33 +510,17 @@ fun PointsSettingsTab(
 								drawParams = draggedPointDrawParams
 							)
 						}
-					}
-				}
 
-				Canvas(
-					Modifier
-						.fillMaxSize()
-						.graphicsLayer { alpha = 0.4f }
-				) {
-					selectedPointsIds.forEach { id ->
-						val point = pointsService.findPointById(id) ?: return@forEach
-						if (point.nestId != nestId) return@forEach
 						val liveTargetId = point.liveNestTargetNestId ?: return@forEach
 						val openNest = point.action as? Action.OpenNest
 						if (openNest?.nestId == liveTargetId) return@forEach
 						val nestedNest = pointsService.findNestById(liveTargetId)
-						val pointCenter = canvasOriginInRoot + (selectedPointTempOffset[id]?.offset?.value ?: point.computePosition())
-						withTransform({
-							scale(viewModel.zoom.value, viewModel.zoom.value, pivot = pointCenter)
-							rotate(viewModel.angle.value, pivot = pointCenter)
-						}) {
-							this.NestOverlay(
-								nest = nestedNest,
-								depth = 1,
-								center = pointCenter,
-								drawParams = draggedPointDrawParams
-							)
-						}
+						this.NestOverlay(
+							nest = nestedNest,
+							depth = 1,
+							center = pointCenter,
+							drawParams = draggedPointDrawParams
+						)
 					}
 				}
 			}
@@ -677,6 +661,7 @@ fun PointsSettingsTab(
 				}
 			}
 
+			// Gesture detection
 			Box(
 				Modifier
 					.fillMaxSize()
@@ -934,58 +919,6 @@ fun PointsSettingsTab(
 						)
 					}
 			)
-			if (selectedPointsIds.isNotEmpty() && draggingMode != DraggingMode.Point) {
-				Canvas(
-					Modifier
-						.fillMaxSize()
-						.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-				) {
-					selectedPointsIds.forEach { id ->
-						val point = pointsService.findPointById(id) ?: return@forEach
-						if (point.nestId != nestId) return@forEach
-						val pointCenter = selectedPointTempOffset[id]?.offset?.value ?: point.computePosition()
-						withTransform({
-							scale(viewModel.zoom.value, viewModel.zoom.value, pivot = pointCenter)
-							rotate(viewModel.angle.value, pivot = pointCenter)
-						}) {
-							this.PointIcon(
-								point = point,
-								depth = 1,
-								center = pointCenter,
-								selected = true,
-								drawParams = draggedPointDrawParams
-							)
-						}
-					}
-				}
-
-				Canvas(
-					Modifier
-						.fillMaxSize()
-						.graphicsLayer { alpha = 0.4f }
-				) {
-					selectedPointsIds.forEach { id ->
-						val point = pointsService.findPointById(id) ?: return@forEach
-						if (point.nestId != nestId) return@forEach
-						val liveTargetId = point.liveNestTargetNestId ?: return@forEach
-						val openNest = point.action as? Action.OpenNest
-						if (openNest?.nestId == liveTargetId) return@forEach
-						val nestedNest = pointsService.findNestById(liveTargetId)
-						val pointCenter = selectedPointTempOffset[id]?.offset?.value ?: point.computePosition()
-						withTransform({
-							scale(viewModel.zoom.value, viewModel.zoom.value, pivot = pointCenter)
-							rotate(viewModel.angle.value, pivot = pointCenter)
-						}) {
-							this.NestOverlay(
-								nest = nestedNest,
-								depth = 1,
-								center = pointCenter,
-								drawParams = draggedPointDrawParams
-							)
-						}
-					}
-				}
-			}
 
 			val hoveredPointRadialGradientProgress by animateFloatAsState(if (ableToLaunchHoverAction) 1f else 0f)
 			if (closestHoveredTempOffset != null && ableToLaunchHoverAction && hoveredPointRadialGradientProgress > 0f) {
