@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,17 +45,17 @@ import org.elnix.dragonlauncher.ktx.alphaMultiplier
 import org.elnix.dragonlauncher.ui.actions.FinalPointIcon
 import org.elnix.dragonlauncher.ui.components.burger.BurgerListAction
 import org.elnix.dragonlauncher.ui.components.burger.MoreOptions
-import org.elnix.dragonlauncher.ui.composition.LocalPointPreviewTitleOptions
 
 @Composable
-fun SelectedPointsTopBar(
+fun MultiSelectPointToolBar(
 	modifier: Modifier,
 	points: Points,
 	selectedPointsIds: List<Int>,
 	onDeselect: (Int) -> Unit,
 	onInvert: () -> Unit,
 	onSelectAll: () -> Unit,
-	onDeselectAll: () -> Unit
+	onDeselectAll: () -> Unit,
+	onDelete: () -> Unit
 ) {
 	var showSelectedPointsDialog by remember { mutableStateOf(false) }
 	var showMoreDialog by remember { mutableStateOf(false) }
@@ -72,12 +71,7 @@ fun SelectedPointsTopBar(
 		frozenPoints = points
 	}
 
-	val whatPreviewToShow =
-		when (selectedPointsIds.size) {
-			0 -> null
-			1 -> true
-			else -> false
-		}
+	val showMultiSelectionBar = selectedPointsIds.size > 1
 
 	var oldCount by remember { mutableIntStateOf(frozenIds.size) }
 
@@ -86,95 +80,86 @@ fun SelectedPointsTopBar(
 	}
 
 	AnimatedContent(
-		targetState = whatPreviewToShow,
+		targetState = showMultiSelectionBar,
 		transitionSpec = { barsContentTransform },
 		contentAlignment = Alignment.Center,
 		modifier = modifier
 			.padding(WindowInsets.safeDrawing.asPaddingValues())
-	) { previewToShow ->
-		@Suppress("UnusedExpression")
-		when (previewToShow) {
-			null -> {
-				null
-			}
+			.padding(top = 10.dp)
+	) { isMultiSelection ->
+		if (isMultiSelection) {
+			Row(
+				modifier =
+					Modifier
+						.shapedClickable { showSelectedPointsDialog = true }
+						.background(MaterialTheme.colorScheme.surfaceContainerHigh)
+						.padding(10.dp),
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				DragonIconButton(
+					icon = R.drawable.close,
+					contentDescription = R.string.deselect_all,
+					onClick = onDeselectAll
+				)
 
-			true -> {
-				val previewPointId = frozenIds.firstOrNull() ?: return@AnimatedContent
-				CompositionLocalProvider(
-					LocalPointPreviewTitleOptions provides LocalPointPreviewTitleOptions.current.copy(
-						showIcon = true,
-						showLabel = true,
-						topPadding = 0.dp
-					)
-				) {
-					PointPreviewTitle(frozenPoints[previewPointId])
-				}
-			}
+				Spacer(5.dp)
 
-			false -> {
-				Row(
-					modifier =
-						Modifier
-							.shapedClickable { showSelectedPointsDialog = true }
-							.background(MaterialTheme.colorScheme.surfaceContainerHigh)
-							.padding(10.dp),
-					verticalAlignment = Alignment.CenterVertically
-				) {
-					DragonIconButton(
-						icon = R.drawable.close,
-						contentDescription = R.string.deselect_all,
-						onClick = onDeselectAll
-					)
-
-					Spacer(5.dp)
-
-					AnimatedContent(
-						targetState = frozenIds.size,
-						transitionSpec = {
-							if (oldCount < frozenIds.size) {
-								slideInVertically { it } togetherWith slideOutVertically { -it }
-							} else {
-								slideInVertically { -it } togetherWith slideOutVertically { it }
-							}
+				AnimatedContent(
+					targetState = frozenIds.size,
+					transitionSpec = {
+						if (oldCount < frozenIds.size) {
+							slideInVertically { it } togetherWith slideOutVertically { -it }
+						} else {
+							slideInVertically { -it } togetherWith slideOutVertically { it }
 						}
-					) {
-						Text(
-							it.toString(),
-							color = MaterialTheme.colorScheme.onSurface,
-							modifier = Modifier.padding(3.dp)
-						)
 					}
+				) {
 					Text(
-						pluralStringResource(R.plurals.n_points_selected, frozenIds.size),
+						it.toString(),
 						color = MaterialTheme.colorScheme.onSurface,
 						modifier = Modifier.padding(3.dp)
 					)
+				}
+				Text(
+					pluralStringResource(R.plurals.n_points_selected, frozenIds.size),
+					color = MaterialTheme.colorScheme.onSurface,
+					modifier = Modifier.padding(3.dp)
+				)
 
-					Box {
-						DragonIconButton(
-							icon = R.drawable.more_vert,
-							contentDescription = R.string.more,
-							onClick = { showMoreDialog = true }
-						)
+				Box {
+					DragonIconButton(
+						icon = R.drawable.more_vert,
+						contentDescription = R.string.more,
+						onClick = { showMoreDialog = true }
+					)
 
-						BurgerListAction(
-							actions =
-								listOf(
-									MoreOptions(
-										onClick = onSelectAll,
-										icon = R.drawable.select_all,
-										text = { stringResource(R.string.select_all) }
-									),
-									MoreOptions(
-										onClick = onInvert,
-										icon = R.drawable.swap_calls,
-										text = { stringResource(R.string.invert) }
-									)
+					BurgerListAction(
+						actions =
+							listOf(
+								MoreOptions(
+									onClick = onDelete,
+									icon = R.drawable.delete_forever,
+									text = { stringResource(R.string.delete) }
 								),
-							isExpanded = showMoreDialog,
-							onDismissRequest = { showMoreDialog = false }
-						)
-					}
+								MoreOptions(
+									onClick = onSelectAll,
+									icon = R.drawable.select_all,
+									text = { stringResource(R.string.select_all) }
+								),
+								MoreOptions(
+									onClick = onSelectAll,
+									icon = R.drawable.select_all,
+									text = { stringResource(R.string.select_all) }
+								),
+								MoreOptions(
+									onClick = onInvert,
+									icon = R.drawable.swap_calls,
+									text = { stringResource(R.string.invert) }
+								)
+							),
+						isExpanded = showMoreDialog,
+						onDismissRequest = { showMoreDialog = false }
+					)
 				}
 			}
 		}

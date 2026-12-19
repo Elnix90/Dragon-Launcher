@@ -84,8 +84,6 @@ fun SettingsScaffold(
 	}
 
 	BoxWithConstraints {
-		overlayContent?.invoke(this)
-
 		if (maxWidth <= maxHeight) {
 			Scaffold(
 				containerColor = Color.Transparent,
@@ -253,6 +251,7 @@ fun SettingsScaffold(
 				}
 			}
 		}
+		overlayContent?.invoke(this)
 	}
 
 	if (showHelpDialog) {

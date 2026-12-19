@@ -7,13 +7,15 @@ import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,7 +48,6 @@ import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.base.asMutableState
 import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
-import io.github.elnix90.shared.ui.base.components.RowWithScrollIndicator
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonModalBottomSheet
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
@@ -55,7 +56,7 @@ import io.github.elnix90.shared.ui.dragon.generic.MultiSelectConnectedButtonRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.Constants.Settings.TOUCH_THRESHOLD_PX
-import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.EnterNest
+import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.GoParentNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.NestManagement
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.ResetSystem
@@ -82,6 +83,7 @@ import org.elnix.dragonlauncher.settings.stores.map.DebugSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.UiSettingsStore
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.components.IntersectionShape
+import org.elnix.dragonlauncher.ui.compositionslocals.LocalNavigator
 import org.elnix.dragonlauncher.ui.dialogs.NestManagementSheet
 import org.elnix.dragonlauncher.ui.dialogs.editors.IntersectionShapeEditor
 import org.elnix.dragonlauncher.ui.dialogs.editors.NestEditor
@@ -94,10 +96,11 @@ import org.elnix.dragonlauncher.ui.helpers.swipe.backgroundCenteredSquareGrid
 import org.elnix.dragonlauncher.ui.helpers.swipe.centerOfNest
 
 @SuppressLint("ConfigurationScreenWidthHeight")
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @SettingScreen(NavigationRoute.NestEdit::class)
 @Composable
 fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
+	val navigator = LocalNavigator.current
 	val density = LocalDensity.current
 	val scope = rememberCoroutineScope()
 
@@ -250,12 +253,27 @@ fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 			)
 		},
 		bottomContent = {
-			RowWithScrollIndicator(rememberScrollState()) {
+			Row(
+				horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+			) {
 				AnimatedFab(
 					onClick = { showEditCurrentNestSheet = true },
 					icon = R.drawable.edit_rounded,
 					minSize = 70.dp,
 					containerColor = MaterialTheme.colorScheme.secondary
+				)
+
+				AnimatedFab(
+					onClick = {
+						pointsService.deselectAll()
+						navigator.navigate(NavigationRoute.PointsSettings)
+						showMoreSheet = false
+					},
+					icon = R.drawable.edit_nest,
+					minSize = 70.dp,
+					containerColor = MaterialTheme.colorScheme.tertiary
 				)
 
 				Column(
@@ -265,20 +283,18 @@ fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 					UndoRedoBlock(pointsService.undoRedo)
 
 					MultiSelectConnectedButtonRow(
-						entries = listOf(NestManagement, ResetSystem),
+						entries = NestEditTools.entries,
 						enabled = {
 							when (it) {
 								NestManagement -> true
-								GoParentNest -> error("Shouldn't happen")
-								EnterNest -> error("Shouldn't happen")
+								GoParentNest -> nestId != 0
 								ResetSystem -> manipulationSystem.canReset()
 							}
 						},
 						checked = {
 							when (it) {
 								NestManagement -> true
-								GoParentNest -> error("Shouldn't happen")
-								EnterNest -> error("Shouldn't happen")
+								GoParentNest -> nestId != 0
 								ResetSystem -> manipulationSystem.canReset()
 							}
 						}
@@ -289,11 +305,7 @@ fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 							}
 
 							GoParentNest -> {
-								error("Shouldn't happen")
-							}
-
-							EnterNest -> {
-								error("Shouldn't happen")
+								nestNavigation.goBack()
 							}
 
 							ResetSystem -> {
@@ -434,6 +446,7 @@ fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 									}
 								}
 
+								@Suppress("UnusedExpression")
 								when (draggingMode) {
 									ShapeDraggingMode.Move -> {
 										val oldScale = zoom.value
@@ -518,7 +531,7 @@ fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 									}
 
 									ShapeDraggingMode.None -> {
-										Unit
+										null
 									}
 								}
 							},
