@@ -129,10 +129,10 @@ import org.elnix.dragonlauncher.ui.settings.hold.HoldToActivateTab
 import org.elnix.dragonlauncher.ui.settings.hold.HoldToActivateTabViewModel
 import org.elnix.dragonlauncher.ui.settings.icons.IconsTab
 import org.elnix.dragonlauncher.ui.settings.layers.MainScreeLayersTab
-import org.elnix.dragonlauncher.ui.settings.nests.NestEditScreen
+import org.elnix.dragonlauncher.ui.settings.nests.NestEditTab
 import org.elnix.dragonlauncher.ui.settings.permissions.PermissionsTab
 import org.elnix.dragonlauncher.ui.settings.permissions.PermissionsViewModel
-import org.elnix.dragonlauncher.ui.settings.points.PointsSettingsScreen
+import org.elnix.dragonlauncher.ui.settings.points.PointsSettingsTab
 import org.elnix.dragonlauncher.ui.settings.points.PointsSettingsViewModel
 import org.elnix.dragonlauncher.ui.settings.themes.ThemesTab
 import org.elnix.dragonlauncher.ui.settings.wallpaper.WallpaperTab
@@ -429,7 +429,7 @@ fun MainAppUi(
 							}
 							entry<NavigationRoute.PointsSettings>(metadata = horizontalMetadata) {
 								val viewModel: PointsSettingsViewModel = hiltViewModel()
-								PointsSettingsScreen(viewModel)
+								PointsSettingsTab(viewModel)
 							}
 							entry<NavigationRoute.Settings>(metadata = horizontalMetadata) {
 								val viewModel: SettingsScreenViewModel = hiltViewModel()
@@ -493,7 +493,7 @@ fun MainAppUi(
 							entry<NavigationRoute.MainScreenLayers>(metadata = horizontalMetadata) { MainScreeLayersTab() }
 							entry<NavigationRoute.Workspace>(metadata = horizontalMetadata) { WorkspacesTab() }
 
-							entry<NavigationRoute.NestEdit>(metadata = horizontalMetadata) { NestEditScreen() }
+							entry<NavigationRoute.NestEdit>(metadata = horizontalMetadata) { NestEditTab() }
 
 							entry<NavigationRoute.LogsViewer>(metadata = horizontalMetadata) { key -> LogsViewerScreen(key.filename) }
 

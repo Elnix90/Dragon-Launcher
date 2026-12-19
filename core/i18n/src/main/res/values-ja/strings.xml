@@ -611,7 +611,6 @@
     <string name="presets">プリセット</string>
     <string name="steps">ステップ</string>
     <string name="edit_nest_help">ネストのサイズ, ドラッグ距離, 振動フィードバック, そして他の便利な設定を変更します</string>
-    <string name="reset_nest">このネストをデフォルトの状態にリセットしますか？</string>
     <string name="reset_nest_desc">変更した値は全て失われます！</string>
     <string name="use_custom_color_channels">カスタムカラーチャンネルを使用</string>
     <string name="use_custom_color_channels_desc">スイッチなどのマテリアルオブジェクトに使われるデフォルトのカラーチャンネルを上書きし、独自のものを使用します</string>

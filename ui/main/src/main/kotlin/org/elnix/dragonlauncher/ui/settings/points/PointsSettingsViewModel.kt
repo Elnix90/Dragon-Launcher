@@ -205,7 +205,7 @@ class PointsSettingsViewModel
 		val zoom = manipulationSystem.zoom
 
 		/**
-		 * Holds an Offset and provides helper functions and value to manage it in the [PointsSettingsScreen] scope.
+		 * Holds an Offset and provides helper functions and value to manage it in the [PointsSettingsTab] scope.
 		 */
 		inner class TransformedOffset(
 			/**
@@ -249,10 +249,8 @@ class PointsSettingsViewModel
 
 			/**
 			 * Whether the distance to the closest point is inferior to an arbitrary [TOUCH_THRESHOLD_PX].
-			 *
-			 * TODO Make this threshold dependent on the [zoom]
 			 */
-			val distanceSmallEnough: Boolean by lazy { distance <= TOUCH_THRESHOLD_PX }
+			val distanceSmallEnough: Boolean by lazy { distance <= TOUCH_THRESHOLD_PX / zoom.value }
 
 			/** Executes [block] if [distanceSmallEnough] */
 			inline infix fun ifDistanceIsSmallEnough(block: () -> Point?): Point? = if (distanceSmallEnough) block() else null

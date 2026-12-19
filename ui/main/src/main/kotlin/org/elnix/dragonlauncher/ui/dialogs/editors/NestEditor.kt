@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -101,7 +102,8 @@ fun NestEditor(
 	DragonModalBottomSheet(
 		onDismissRequest = {
 			onDismiss(editNest, getChangedShapes())
-		}
+		},
+		modifier = Modifier.imePadding()
 	) {
 		DialogTitle(
 			text = stringResource(if (!isDefaultEditing) R.string.edit_nest else R.string.edit_default_nest),
@@ -111,7 +113,7 @@ fun NestEditor(
 		Column(
 			modifier =
 				Modifier
-					.heightIn(max = 700.dp)
+					.heightIn(max = 800.dp)
 					.verticalScroll(rememberScrollState())
 		) {
 			if (nestDebugInfo) {

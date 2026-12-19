@@ -10,7 +10,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -68,7 +67,6 @@ import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.animation.bouncySpec
 import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
-import io.github.elnix90.shared.ui.base.components.RowWithScrollIndicator
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.base.modifiers.selfAlignHorizontally
 import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
@@ -88,11 +86,9 @@ import org.elnix.dragonlauncher.base.Constants
 import org.elnix.dragonlauncher.base.Constants.Settings.TOUCH_THRESHOLD_PX
 import org.elnix.dragonlauncher.base.cache.NestIntersectionShapesPathCache
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools
-import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.EnterNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.GoParentNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.NestManagement
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.ResetSystem
-import org.elnix.dragonlauncher.base.model.enumsui.toggle.SelectedPointEditTools
 import org.elnix.dragonlauncher.base.model.serializables.Action
 import org.elnix.dragonlauncher.base.model.serializables.CustomGlow
 import org.elnix.dragonlauncher.base.model.serializables.Point
@@ -114,7 +110,8 @@ import org.elnix.dragonlauncher.settings.stores.map.UiSettingsStore
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.components.ActionPlacementTopBar
 import org.elnix.dragonlauncher.ui.components.IntersectionShape
-import org.elnix.dragonlauncher.ui.components.SelectedPointsTopBar
+import org.elnix.dragonlauncher.ui.components.MultiSelectPointToolBar
+import org.elnix.dragonlauncher.ui.components.SelectedPointPopup
 import org.elnix.dragonlauncher.ui.composition.LocalNestDebugOverlay
 import org.elnix.dragonlauncher.ui.compositionslocals.LocalNavigator
 import org.elnix.dragonlauncher.ui.dialogs.ActionPickerSheet
@@ -139,7 +136,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(ExperimentalMaterial3Api::class)
 @SettingScreen(NavigationRoute.PointsSettings::class)
 @Composable
-fun PointsSettingsScreen(
+fun PointsSettingsTab(
 	viewModel: PointsSettingsViewModel,
 	iconsViewModel: IconsViewModel = activityViewModel(),
 	pointsViewModel: PointsViewModel = activityViewModel(),
@@ -197,7 +194,6 @@ fun PointsSettingsScreen(
 	val createLiveNestByDefaultWhenCreatingOpenCircleNestPoint by createLiveNestByDefaultWhenCreatingOpenCircleNestPoint.asState()
 
 	val selectedPointsIds: List<Int> by pointsService.selectedPointsIds.asState()
-	val aSinglePointIsSelected = selectedPointsIds.size == 1
 
 	var closestHoveredPoint by viewModel.closestHoveredPoint
 	var closestHoveredTempOffset by viewModel.closestHoveredTempOffset
@@ -361,7 +357,11 @@ fun PointsSettingsScreen(
 			)
 		},
 		bottomContent = {
-			RowWithScrollIndicator(rememberScrollState()) {
+			Row(
+				horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+			) {
 				AnimatedFab(
 					onClick = { showAddDialog = true },
 					icon = R.drawable.add,
@@ -369,21 +369,28 @@ fun PointsSettingsScreen(
 					containerColor = MaterialTheme.colorScheme.secondary
 				)
 
+				SettingAction(
+					title = R.string.edit_nest,
+					icon = R.drawable.edit_nest
+				) {
+					AnimatedFab(
+						onClick = {
+							pointsService.deselectAll()
+							navigator.navigate(NavigationRoute.NestEdit)
+							showMoreSheet = false
+						},
+						icon = R.drawable.edit_nest,
+						minSize = 70.dp,
+						containerColor = MaterialTheme.colorScheme.tertiary
+					)
+				}
+
 				Column(
 					verticalArrangement = Arrangement.spacedBy(5.dp),
 					horizontalAlignment = Alignment.CenterHorizontally
 				) {
 					UndoRedoBlock(pointsService.undoRedo)
 
-					val nestToGo =
-						if (selectedPointsIds.size == 1) {
-							val point = pointsService.findPointById(selectedPointsIds.first())
-							if (point != null && point.action is Action.OpenNest) (point.action as Action.OpenNest).nestId else null
-						} else {
-							null
-						}
-
-					val canGoNest = nestToGo != null
 					val canGoback = nestId != 0
 
 					MultiSelectConnectedButtonRow(
@@ -392,7 +399,6 @@ fun PointsSettingsScreen(
 							when (it) {
 								NestManagement -> true
 								GoParentNest -> canGoback
-								EnterNest -> canGoNest
 								ResetSystem -> manipulationSystem.canReset()
 							}
 						},
@@ -400,7 +406,6 @@ fun PointsSettingsScreen(
 							when (it) {
 								NestManagement -> true
 								GoParentNest -> canGoback
-								EnterNest -> canGoNest
 								ResetSystem -> manipulationSystem.canReset()
 							}
 						}
@@ -415,58 +420,8 @@ fun PointsSettingsScreen(
 								pointsService.deselectAll()
 							}
 
-							EnterNest -> {
-								nestToGo?.let {
-									nestsNavigationService.goToNest(it)
-									pointsService.deselectAll()
-								}
-							}
-
 							ResetSystem -> {
 								manipulationSystem.resetAnimated(scope)
-							}
-						}
-					}
-
-					MultiSelectConnectedButtonRow(
-						entries = SelectedPointEditTools.entries,
-						checked = {
-							when (it) {
-								SelectedPointEditTools.Edit -> aSinglePointIsSelected
-								SelectedPointEditTools.Duplicate -> selectedPointsIds.isNotEmpty()
-								SelectedPointEditTools.Remove -> selectedPointsIds.isNotEmpty()
-							}
-						},
-						enabled = {
-							when (it) {
-								SelectedPointEditTools.Edit -> aSinglePointIsSelected
-								SelectedPointEditTools.Duplicate -> selectedPointsIds.isNotEmpty()
-								SelectedPointEditTools.Remove -> selectedPointsIds.isNotEmpty()
-							}
-						}
-					) { option ->
-						when (option) {
-							SelectedPointEditTools.Edit -> {
-								showEditDialog = selectedPointsIds.firstOrNull() ?: return@MultiSelectConnectedButtonRow
-							}
-
-							SelectedPointEditTools.Remove -> {
-								selectedPointsIds.forEach { id ->
-									pointsService.removePoint(id)
-								}
-								pointsService.deselectAll()
-							}
-
-							SelectedPointEditTools.Duplicate -> {
-								selectedPointsIds.forEach { id ->
-									val oldPoint = pointsService.findPointById(id) ?: return@MultiSelectConnectedButtonRow
-									val newId =
-										pointsService.addPoint { newId ->
-											oldPoint.copy(id = newId)
-										}
-									viewModel.select(newId)
-									pointsService.autoSeparate(nestId, newId)
-								}
 							}
 						}
 					}
@@ -474,7 +429,7 @@ fun PointsSettingsScreen(
 			}
 		},
 		overlayContent = {
-			if (selectedPointsIds.isNotEmpty() && draggingMode == DraggingMode.Point) {
+			if (selectedPointsIds.isNotEmpty() && draggingMode != DraggingMode.Move) {
 				Canvas(
 					Modifier
 						.fillMaxSize()
@@ -524,6 +479,33 @@ fun PointsSettingsScreen(
 							)
 						}
 					}
+				}
+			}
+
+			if (selectedPointsIds.size == 1) {
+				val selectedId = selectedPointsIds.first()
+				val selectedPoint = pointsService.findPointById(selectedId)
+				if (selectedPoint != null && selectedPoint.nestId == nestId) {
+					val pointCenter =
+						canvasOriginInRoot + (selectedPointTempOffset[selectedId]?.offset?.value ?: selectedPoint.computePosition())
+					SelectedPointPopup(
+						point = selectedPoint,
+						defaultPoint = defaultPoint,
+						pointCenter = pointCenter,
+						onEdit = { showEditDialog = selectedId },
+						onDuplicate = {
+							val newId =
+								pointsService.addPoint { newId ->
+									selectedPoint.copy(id = newId)
+								}
+							viewModel.select(newId)
+							pointsService.autoSeparate(nestId, newId)
+						},
+						onDelete = {
+							pointsService.removePoint(selectedId)
+							pointsService.deselectAll()
+						}
+					)
 				}
 			}
 		}
@@ -663,6 +645,7 @@ fun PointsSettingsScreen(
 				}
 			}
 
+			// Gesture detection
 			Box(
 				Modifier
 					.fillMaxSize()
@@ -750,7 +733,7 @@ fun PointsSettingsScreen(
 												) ?: return@detectTransformGesturesWithStartAndEnd
 
 											closestHoveredPoint =
-												if (bestPExcept.getPos() distanceTo tr.normalizedOffset <= TOUCH_THRESHOLD_PX) {
+												if (bestPExcept.getPos() distanceTo tr.normalizedOffset <= TOUCH_THRESHOLD_PX / viewModel.zoom.value) {
 													bestPExcept
 												} else {
 													null
@@ -920,54 +903,6 @@ fun PointsSettingsScreen(
 						)
 					}
 			)
-			if (selectedPointsIds.isNotEmpty() && draggingMode != DraggingMode.Point) {
-				Canvas(
-					Modifier
-						.fillMaxSize()
-						.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-				) {
-					selectedPointsIds.forEach { id ->
-						val point = pointsService.findPointById(id) ?: return@forEach
-						if (point.nestId != nestId) return@forEach
-						val pointCenter = selectedPointTempOffset[id]?.offset?.value ?: point.computePosition()
-						withTransform({
-							scale(viewModel.zoom.value, viewModel.zoom.value, pivot = pointCenter)
-							rotate(viewModel.angle.value, pivot = pointCenter)
-						}) {
-							this.PointIcon(
-								point = point,
-								depth = 1,
-								center = pointCenter,
-								selected = true,
-								drawParams = draggedPointDrawParams
-							)
-						}
-					}
-				}
-
-				Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = 0.4f }) {
-					selectedPointsIds.forEach { id ->
-						val point = pointsService.findPointById(id) ?: return@forEach
-						if (point.nestId != nestId) return@forEach
-						val liveTargetId = point.liveNestTargetNestId ?: return@forEach
-						val openNest = point.action as? Action.OpenNest
-						if (openNest?.nestId == liveTargetId) return@forEach
-						val nestedNest = pointsService.findNestById(liveTargetId)
-						val pointCenter = selectedPointTempOffset[id]?.offset?.value ?: point.computePosition()
-						withTransform({
-							scale(viewModel.zoom.value, viewModel.zoom.value, pivot = pointCenter)
-							rotate(viewModel.angle.value, pivot = pointCenter)
-						}) {
-							this.NestOverlay(
-								nest = nestedNest,
-								depth = 1,
-								center = pointCenter,
-								drawParams = draggedPointDrawParams
-							)
-						}
-					}
-				}
-			}
 
 			val hoveredPointRadialGradientProgress by animateFloatAsState(if (ableToLaunchHoverAction) 1f else 0f)
 			if (closestHoveredTempOffset != null && ableToLaunchHoverAction && hoveredPointRadialGradientProgress > 0f) {
@@ -991,61 +926,19 @@ fun PointsSettingsScreen(
 						.verticalScroll(rememberScrollState()),
 				verticalArrangement = Arrangement.spacedBy(5.dp)
 			) {
-				val interactionSources = remember { List(2) { MutableInteractionSource() } }
-
-				ButtonGroup(
-					overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-					modifier = Modifier.fillMaxWidth()
+				SettingAction(
+					title = R.string.edit_default_point,
+					icon = R.drawable.edit_rounded
 				) {
-					customItem(
-						buttonGroupContent = {
-							SettingAction(
-								title = R.string.edit_nest,
-								icon = R.drawable.edit_nest
-							) {
-								DragonButton(
-									onClick = {
-										pointsService.deselectAll()
-										navigator.navigate(NavigationRoute.NestEdit)
-										showMoreSheet = false
-									},
-									modifier =
-										Modifier
-											.weight(1f)
-											.animateWidth(interactionSources[0]),
-									interactionSource = interactionSources[0]
-								) {
-									Icon(painter = painterResource(R.drawable.edit_nest), null)
-									Spacer(5.dp)
-									Text(stringResource(R.string.edit_nest_arg, nestId))
-								}
-							}
-						},
-						menuContent = {}
-					)
-
-					customItem(
-						buttonGroupContent = {
-							SettingAction(
-								title = R.string.edit_default_point,
-								icon = R.drawable.edit_rounded
-							) {
-								DragonButton(
-									onClick = { showEditDefaultPoint = true },
-									modifier =
-										Modifier
-											.weight(1f)
-											.animateWidth(interactionSources[1]),
-									interactionSource = interactionSources[1]
-								) {
-									Icon(painter = painterResource(R.drawable.edit_rounded), null)
-									Spacer(5.dp)
-									Text(stringResource(R.string.edit_default_point))
-								}
-							}
-						},
-						menuContent = { }
-					)
+					DragonSettingsGroup {
+						DragonButton(
+							onClick = { showEditDefaultPoint = true }
+						) {
+							Icon(painter = painterResource(R.drawable.edit_rounded), null)
+							Spacer(5.dp)
+							Text(stringResource(R.string.edit_default_point))
+						}
+					}
 				}
 
 				DragonSettingsGroup(R.string.snapping) {
@@ -1226,14 +1119,20 @@ fun PointsSettingsScreen(
 		) { showNestManagementDialog = false }
 	}
 
-	SelectedPointsTopBar(
+	MultiSelectPointToolBar(
 		modifier = Modifier.selfAlignHorizontally(),
 		points = points,
 		selectedPointsIds = selectedPointsIds,
 		onDeselect = { id -> viewModel.select(id) },
 		onInvert = { pointsService.invertSelection(nestId) },
 		onSelectAll = { pointsService.selectAll(nestId) },
-		onDeselectAll = { pointsService.deselectAll() }
+		onDeselectAll = { pointsService.deselectAll() },
+		onDelete = {
+			selectedPointsIds.forEach { id ->
+				pointsService.removePoint(id)
+			}
+			pointsService.deselectAll()
+		}
 	)
 
 	if (isInPlacementMode) {

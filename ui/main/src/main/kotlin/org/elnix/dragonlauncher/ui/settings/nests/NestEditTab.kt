@@ -2,29 +2,21 @@ package org.elnix.dragonlauncher.ui.settings.nests
 
 import android.annotation.SuppressLint
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.DropdownMenuGroup
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,40 +39,40 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceAtMost
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.runtime.asMutableState
 import io.github.elnix90.runtime.asState
-import io.github.elnix90.shared.ui.base.animation.rememberFancyAnimations
 import io.github.elnix90.shared.ui.base.asMutableState
 import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
-import io.github.elnix90.shared.ui.base.components.RowWithScrollIndicator
-import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
-import io.github.elnix90.shared.ui.dragon.components.DragonDropDownMenu
+import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonModalBottomSheet
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.shared.ui.dragon.generic.MultiSelectConnectedButtonRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.Settings.TOUCH_THRESHOLD_PX
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools
-import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.EnterNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.GoParentNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.NestManagement
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.ResetSystem
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.ShapesEditTools
+import org.elnix.dragonlauncher.base.model.serializables.Action
 import org.elnix.dragonlauncher.base.model.serializables.IntersectionShape
 import org.elnix.dragonlauncher.base.model.serializables.IntersectionShape.Companion.highlightedIfSelected
 import org.elnix.dragonlauncher.base.model.serializables.Nest
+import org.elnix.dragonlauncher.base.model.serializables.Point
 import org.elnix.dragonlauncher.base.navigation.ManipulationSystem
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.base.resolveShape
 import org.elnix.dragonlauncher.base.theme.LocalExtraColors
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.alphaMultiplier
+import org.elnix.dragonlauncher.ktx.distanceTo
 import org.elnix.dragonlauncher.ktx.px
 import org.elnix.dragonlauncher.ktx.rotateBy
 import org.elnix.dragonlauncher.ktx.snapToGrid
@@ -91,24 +83,24 @@ import org.elnix.dragonlauncher.settings.stores.map.DebugSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.UiSettingsStore
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.components.IntersectionShape
-import org.elnix.dragonlauncher.ui.components.IntersectionShapePreview
-import org.elnix.dragonlauncher.ui.components.burger.MoreOptions
+import org.elnix.dragonlauncher.ui.compositionslocals.LocalNavigator
 import org.elnix.dragonlauncher.ui.dialogs.NestManagementSheet
 import org.elnix.dragonlauncher.ui.dialogs.editors.IntersectionShapeEditor
 import org.elnix.dragonlauncher.ui.dialogs.editors.NestEditor
 import org.elnix.dragonlauncher.ui.helpers.DebugZone
 import org.elnix.dragonlauncher.ui.helpers.UndoRedoBlock
-import org.elnix.dragonlauncher.ui.helpers.detectTransformGestures
+import org.elnix.dragonlauncher.ui.helpers.detectTransformGesturesWithStartAndEnd
 import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 import org.elnix.dragonlauncher.ui.helpers.swipe.NestOverlay
 import org.elnix.dragonlauncher.ui.helpers.swipe.backgroundCenteredSquareGrid
 import org.elnix.dragonlauncher.ui.helpers.swipe.centerOfNest
 
 @SuppressLint("ConfigurationScreenWidthHeight")
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @SettingScreen(NavigationRoute.NestEdit::class)
 @Composable
-fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
+fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
+	val navigator = LocalNavigator.current
 	val density = LocalDensity.current
 	val scope = rememberCoroutineScope()
 
@@ -175,23 +167,23 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 	var center by remember { mutableStateOf(Offset.Zero) }
 
 	var selectedShapeId: Int? by remember { mutableStateOf(null) }
-	val isInDragAroundMode: Boolean = selectedShapeId == null
+	var draggingMode by remember { mutableStateOf(ShapeDraggingMode.None) }
 
 	var tempCancelZone by remember { mutableStateOf(currentNest.getCancelZone(defaultNest, false)) }
 
-	val paths: SnapshotStateMap<IntersectionShape, Path> = remember { mutableStateMapOf() }
+	val shapes: SnapshotStateMap<IntersectionShape, Path> = remember { mutableStateMapOf() }
 
 	fun addPath(shape: IntersectionShape) {
-		paths[shape] = shape.getShape(defaultShape, false).resolveShape().toPath(shape.getSize(density.density, defaultShape, false), density)
+		shapes[shape] = shape.getShape(defaultShape, false).resolveShape().toPath(shape.getSize(density.density, defaultShape, false), density)
 	}
 
 	LaunchedEffect(defaultShape.offset, defaultShape, defaultNest.intersectionShapes, currentNest.intersectionShapes) {
-		paths.clear()
+		shapes.clear()
 		currentNest.getInterSectionShapes(defaultNest, false).forEach { shape ->
 			addPath(shape)
 		}
 		// Reset the selected shape. if you only added new ones, it'll resolve to the same as before, but if you removed the current selected one, it'll deselect cause it won't find it
-		selectedShapeId = paths.keys.find { it.id == selectedShapeId }?.id
+		selectedShapeId = shapes.keys.find { it.id == selectedShapeId }?.id
 	}
 
 	var witnessShape: IntersectionShape? by remember { mutableStateOf(null) }
@@ -201,7 +193,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 		pointsService.updateNest(nestId) { old ->
 			old.copy(
 				intersectionShapes =
-					paths.keys
+					shapes.keys
 						.mapTo(mutableSetOf()) { it.snap() }
 						.takeIf { it != (defaultNest.intersectionShapes ?: Nest.defaultIntersectionShapes) }
 			)
@@ -248,166 +240,41 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 			saveCurrentNest()
 			pointsService.persist()
 		},
-		onReset = { pointsService.resetNest(nestId) },
-		helpText = stringResource(R.string.edit_nest_help),
-		resetText = stringResource(R.string.reset_nest_desc),
+		onReset = null,
+		resetText = null,
+		helpText = null,
 		resetTitle = stringResource(R.string.reset_nest),
 		horizontalPadding = 0.dp,
 		scrollableContent = false,
-		moreOptions = { dismiss ->
-			listOf(
-				MoreOptions(
-					text = { stringResource(R.string.edit_default_nest) },
-					onClick = {
-						showEditDefaultNestSheet = true
-						dismiss()
-					},
-					icon = R.drawable.edit_rounded
-				),
-				MoreOptions(
-					text = { stringResource(R.string.edit_default_shape) },
-					onClick = {
-						showEditDefaultShapeDialog = true
-						dismiss()
-					},
-					icon = R.drawable.edit_rounded
-				),
-				MoreOptions(
-					text = { stringResource(R.string.more) },
-					onClick = {
-						showMoreSheet = true
-						dismiss()
-					},
-					icon = R.drawable.add_circle
-				)
+		specialSettingsTitleContent = {
+			AnimatedFab(
+				onClick = { showMoreSheet = true },
+				icon = R.drawable.more_horiz
 			)
 		},
 		bottomContent = {
-			RowWithScrollIndicator(rememberScrollState()) {
-				Row(
-					horizontalArrangement = Arrangement.Center,
-					verticalAlignment = Alignment.CenterVertically
-				) {
-					AnimatedFab(
-						onClick = { showEditCurrentNestSheet = true },
-						icon = R.drawable.edit_rounded,
-						minSize = 70.dp,
-						containerColor = MaterialTheme.colorScheme.secondary
-					)
+			Row(
+				horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+			) {
+				AnimatedFab(
+					onClick = { showEditCurrentNestSheet = true },
+					icon = R.drawable.edit_rounded,
+					minSize = 70.dp,
+					containerColor = MaterialTheme.colorScheme.secondary
+				)
 
-					val interactionSource = rememberInteractionSource()
-					val isPressed by interactionSource.collectIsPressedAsState()
-
-					val fabAnimation = rememberFancyAnimations(
-						isPressed = isPressed,
-						normalShape = MaterialShapes.Cookie9Sided,
-						pressedShape = MaterialShapes.Cookie7Sided
-					)
-
-					var showDropDownMenu by remember { mutableStateOf(false) }
-
-					Box {
-						AnimatedFab(
-							onClick = { showDropDownMenu = true },
-							enabled = paths.isNotEmpty(),
-							icon = {
-								AnimatedContent(isInDragAroundMode) { isInDragAroundMode ->
-									val selectedShape =
-										if (isInDragAroundMode) {
-											null
-										} else {
-											selectedShapeId?.let { shapeId ->
-												paths.keys.firstOrNull { shape -> shape.id == shapeId }
-											}
-										}
-
-									if (selectedShape == null) {
-										Icon(
-											painter = painterResource(R.drawable.drag_pan),
-											contentDescription = stringResource(R.string.move_around_mode)
-										)
-									} else {
-										IntersectionShapePreview(
-											shape = selectedShape,
-											defaultShape = defaultShape,
-											size = 30.dp,
-											isDefaultEditing = false
-										)
-									}
-								}
-							},
-							interactionSource = interactionSource,
-							fabAnimation = fabAnimation,
-							minSize = 70.dp,
-							containerColor = MaterialTheme.colorScheme.tertiary
-						)
-
-						DragonDropDownMenu(
-							expanded = showDropDownMenu,
-							onDismissRequest = { showDropDownMenu = false }
-						) {
-							DropdownMenuGroup(
-								shapes = MenuDefaults.groupShapes()
-							) {
-								val filteredShapes = paths.keys.filter { it.id != selectedShapeId }
-								filteredShapes
-									.sortedBy { it.id }
-									.forEachIndexed { idx, shape ->
-										DropdownMenuItem(
-											text = {},
-											leadingIcon = {
-												IntersectionShapePreview(
-													shape = shape,
-													defaultShape = defaultShape,
-													size = 25.dp,
-													isDefaultEditing = false
-												)
-											},
-											trailingContent = {
-												Icon(
-													painter = painterResource(R.drawable.drag_indicator),
-													contentDescription = stringResource(R.string.drag_handle)
-												)
-											},
-											onClick = {
-												selectedShapeId = shape.id
-												showDropDownMenu = false
-											},
-											shape =
-												when (idx) {
-													0 -> MenuDefaults.leadingItemShape
-													filteredShapes.size if selectedShapeId != null -> MenuDefaults.trailingItemShape
-													else -> MenuDefaults.middleItemShape
-												}
-										)
-									}
-
-								if (selectedShapeId != null) {
-									DropdownMenuItem(
-										text = {},
-										leadingIcon = {
-											Icon(
-												painter = painterResource(R.drawable.close),
-												contentDescription = null
-											)
-										},
-										trailingContent = {
-											Icon(
-												painter = painterResource(R.drawable.drag_indicator),
-												contentDescription = stringResource(R.string.drag_handle)
-											)
-										},
-										onClick = {
-											selectedShapeId = null
-											showDropDownMenu = false
-										},
-										shape = MenuDefaults.trailingItemShape
-									)
-								}
-							}
-						}
-					}
-				}
+				AnimatedFab(
+					onClick = {
+						pointsService.deselectAll()
+						navigator.navigate(NavigationRoute.PointsSettings)
+						showMoreSheet = false
+					},
+					icon = R.drawable.edit_nest,
+					minSize = 70.dp,
+					containerColor = MaterialTheme.colorScheme.tertiary
+				)
 
 				Column(
 					verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -415,22 +282,19 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 				) {
 					UndoRedoBlock(pointsService.undoRedo)
 
-					val canGoback = nestId != 0
 					MultiSelectConnectedButtonRow(
-						entries = NestEditTools.entries.filterNot { it == EnterNest },
+						entries = NestEditTools.entries,
 						enabled = {
 							when (it) {
 								NestManagement -> true
-								GoParentNest -> canGoback
-								EnterNest -> error("Shouldn't happen")
+								GoParentNest -> nestId != 0
 								ResetSystem -> manipulationSystem.canReset()
 							}
 						},
 						checked = {
 							when (it) {
 								NestManagement -> true
-								GoParentNest -> canGoback
-								EnterNest -> error("Shouldn't happen")
+								GoParentNest -> nestId != 0
 								ResetSystem -> manipulationSystem.canReset()
 							}
 						}
@@ -442,39 +306,11 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 
 							GoParentNest -> {
 								nestNavigation.goBack()
-								pointsService.deselectAll()
-							}
-
-							EnterNest -> {
-								error("Shouldn't happen")
 							}
 
 							ResetSystem -> {
 								manipulationSystem.resetAnimated(scope)
 							}
-						}
-					}
-
-					MultiSelectConnectedButtonRow(
-						entries = ShapesEditTools.entries,
-						checked = {
-							when (it) {
-								ShapesEditTools.SnapOffset -> snapShapesOffset
-
-								ShapesEditTools.SnapCenter -> snapShapesCenter
-
-								// ShapesEditTools.SnapScale -> snapShapesScale
-								ShapesEditTools.SnapAngle -> snapShapeAngle
-							}
-						}
-					) {
-						when (it) {
-							ShapesEditTools.SnapOffset -> snapShapesOffset = !snapShapesOffset
-
-							ShapesEditTools.SnapCenter -> snapShapesCenter = !snapShapesCenter
-
-							// ShapesEditTools.SnapScale -> snapShapesScale = !snapShapesScale
-							ShapesEditTools.SnapAngle -> snapShapeAngle = !snapShapeAngle
 						}
 					}
 				}
@@ -520,7 +356,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 							)
 						}
 
-						paths.forEach { (shape, path) ->
+						shapes.forEach { (shape, path) ->
 							val selected = shape.id == selectedShapeId
 							this.IntersectionShape(
 								path = path,
@@ -539,7 +375,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 						center = center,
 						nest =
 							currentNest.copy(
-								intersectionShapes = paths.keys.mapTo(mutableSetOf()) { it.snap() },
+								intersectionShapes = shapes.keys.mapTo(mutableSetOf()) { it.snap() },
 								cancelZone = tempCancelZone
 							),
 						depth = Int.MAX_VALUE,
@@ -557,110 +393,193 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 			Box(
 				Modifier
 					.fillMaxSize()
-					.pointerInput(Unit, isInDragAroundMode, nestId) {
-						detectTransformGestures(
+					.pointerInput(Unit, nestId) {
+						fun findClosestShape(normalizedOffset: Offset): IntersectionShape? {
+							if (shapes.isEmpty()) return null
+							val threshold = TOUCH_THRESHOLD_PX / zoom.value
+							val (minOffset, shape) =
+								shapes.keys
+									.map { shape ->
+										pointsService.computePointOffsetRealTime(
+											point = Point(
+												id = -1,
+												offset = normalizedOffset,
+												action = Action.None,
+												shapeId = shape.id,
+												nestId = nestId
+											),
+											shape = shape
+										) to shape
+									}.minBy { (offset, _) -> offset distanceTo normalizedOffset }
+
+							return if ((minOffset distanceTo normalizedOffset) <= threshold) shape else null
+						}
+
+						detectTransformGesturesWithStartAndEnd(
 							panZoomLock = true,
-							onGestureStart = {
-								if (!isInDragAroundMode) {
-									netOffsetChange = Offset.Zero
-									witnessShape = paths.keys.find { it.id == selectedShapeId }?.snap()
+							onGesture = { fingerNumber, centroid, pan, gestureZoom, gestureRotate ->
+								if (!draggingMode.isDragging) {
+									when (fingerNumber) {
+										1 -> {
+											val canvasCentroid = manipulationSystem.normalize(manipulationSystem.transform(centroid))
+											val closestShape = findClosestShape(canvasCentroid)
+											if (closestShape != null) {
+												draggingMode = ShapeDraggingMode.Shape
+												selectedShapeId = closestShape.id
+												netOffsetChange = Offset.Zero
+												witnessShape = closestShape.snap()
+											} else {
+												draggingMode = ShapeDraggingMode.Move
+											}
+										}
+
+										else -> {
+											val selectedShape = selectedShapeId?.let { id -> shapes.keys.find { it.id == id } }
+											if (selectedShape != null) {
+												draggingMode = ShapeDraggingMode.Shape
+												netOffsetChange = Offset.Zero
+												witnessShape = selectedShape.snap()
+											} else {
+												draggingMode = ShapeDraggingMode.Move
+											}
+										}
+									}
+								}
+
+								@Suppress("UnusedExpression")
+								when (draggingMode) {
+									ShapeDraggingMode.Move -> {
+										val oldScale = zoom.value
+										val newScale = zoom.value * gestureZoom
+										val newAngle = angle.value + gestureRotate
+
+										val newOffset =
+											(offset.value + centroid / oldScale).rotateBy(gestureRotate) - (centroid / newScale + pan / oldScale)
+
+										// For natural zooming and rotating, the centroid of the gesture should
+										// be the fixed point where zooming and rotating occurs.
+										// We compute where the centroid was (in the pre-transformed coordinate
+										// space), and then compute where it will be after this delta.
+										// We then compute what the new offset should be to keep the centroid
+										// visually stationary for rotating and zooming, and also apply the pan.
+										scope.launch {
+											offset.snapTo(newOffset)
+											zoom.snapTo(newScale)
+											angle.snapTo(newAngle)
+										}
+									}
+
+									ShapeDraggingMode.Shape -> {
+										val shapeId = selectedShapeId ?: return@detectTransformGesturesWithStartAndEnd
+										val shape = shapes.keys.firstOrNull { it.id == shapeId } ?: return@detectTransformGesturesWithStartAndEnd
+
+										val oldScale = shape.getScale(defaultShape, false)
+										val newScale = oldScale * gestureZoom
+										val newAngle = (shape.getRotation(defaultShape, false) + gestureRotate) % 360
+
+										val canvasCentroid = manipulationSystem.normalize(manipulationSystem.transform(centroid))
+
+										// Same thing as above but there's no need to apply the offset (and in fact it'll break the whole thing)
+										// because the pan is the amount of drag
+										val canvasPan = (pan / zoom.value).rotateBy(-angle.value)
+
+										// Compute the new offset that keeps the gesture centroid
+										// visually fixed during rotation and scaling.
+										//
+										// Derivation:
+										//   C  = center + O + R(θ) * d       (pre-gesture)
+										//   C' = center + N + R(θ+Δθ) * d'  (post-gesture)
+										// where:
+										//   C  = canvas centroid,
+										//   O = old offset
+										//   θ = old angle
+										//   d  = local point offset from shape center
+										//   N  = new offset, Δθ = rotation delta,
+										//   d' = d * (newScale / oldScale) (path scales linearly)
+										//
+										// Solving for N with C' = C + pan:
+										//   N = (C - center) + pan
+										//       - R(Δθ) * (C - center - O) * (newScale / oldScale)
+										val newOffset =
+											canvasPan + canvasCentroid -
+												(canvasCentroid - shape.getOffset(defaultShape, false)).rotateBy(gestureRotate) *
+												(newScale / oldScale)
+
+										val newShape =
+											shape.copy(
+												offset = newOffset,
+												scale = newScale,
+												rotation = newAngle.toInt()
+											)
+
+										val newSnappedShape = newShape.snap()
+
+										netOffsetChange = newSnappedShape.getOffset(defaultShape, false) - witnessShape!!.getOffset(defaultShape, false)
+
+										shapes -= shape
+										addPath(newShape)
+
+										points
+											.filter { (_, point) -> point.nestId == nestId && point.shapeId == shapeId }
+											.forEach { (_, point) ->
+												point.pos =
+													pointsService.computePointOffsetRealTime(
+														point = point.copy(offset = point.offset + netOffsetChange),
+														shape = newSnappedShape
+													)
+											}
+									}
+
+									ShapeDraggingMode.None -> {
+										null
+									}
 								}
 							},
-							onGestureEnd = { totalPanChange: Offset, totalZoomChange: Float, totalRotationChange: Float ->
-								if (!isInDragAroundMode) {
+							onGestureEnd = {
+								if (draggingMode == ShapeDraggingMode.Shape) {
 									witnessShape = null
-
-									if ((totalPanChange.getDistanceSquared() > 0f) || totalZoomChange != 0f || totalRotationChange != 0f) {
-										saveCurrentNest()
-										pointsService.movePointsInShapeBy(
-											netOffsetChange = netOffsetChange,
-											nestId = nestId,
-											shapeId = selectedShapeId
-										)
-									}
-								}
-							}
-						) { centroid, pan, gestureZoom, gestureRotate ->
-							if (isInDragAroundMode) {
-								val oldScale = zoom.value
-								val newScale = zoom.value * gestureZoom
-								val newAngle = angle.value + gestureRotate
-
-								val newOffset =
-									(offset.value + centroid / oldScale).rotateBy(gestureRotate) - (centroid / newScale + pan / oldScale)
-
-								// For natural zooming and rotating, the centroid of the gesture should
-								// be the fixed point where zooming and rotating occurs.
-								// We compute where the centroid was (in the pre-transformed coordinate
-								// space), and then compute where it will be after this delta.
-								// We then compute what the new offset should be to keep the centroid
-								// visually stationary for rotating and zooming, and also apply the pan.
-								scope.launch {
-									offset.snapTo(newOffset)
-									zoom.snapTo(newScale)
-									angle.snapTo(newAngle)
-								}
-							} else {
-								val shapeId = selectedShapeId ?: return@detectTransformGestures
-								val shape = paths.keys.firstOrNull { it.id == shapeId } ?: return@detectTransformGestures
-
-								val oldScale = shape.getScale(defaultShape, false)
-								val newScale = oldScale * gestureZoom
-								val newAngle = (shape.getRotation(defaultShape, false) + gestureRotate) % 360
-
-								val canvasCentroid = manipulationSystem.normalize(manipulationSystem.transform(centroid))
-
-								// Same thing as above but there's no need to apply the offset (and in fact it'll break the whole thing)
-								// because the pan is the amount of drag
-								val canvasPan = (pan / zoom.value).rotateBy(-angle.value)
-
-								// Compute the new offset that keeps the gesture centroid
-								// visually fixed during rotation and scaling.
-								//
-								// Derivation:
-								//   C  = center + O + R(θ) * d       (pre-gesture)
-								//   C' = center + N + R(θ+Δθ) * d'  (post-gesture)
-								// where:
-								//   C  = canvas centroid,
-								//   O = old offset
-								//   θ = old angle
-								//   d  = local point offset from shape center
-								//   N  = new offset, Δθ = rotation delta,
-								//   d' = d * (newScale / oldScale) (path scales linearly)
-								//
-								// Solving for N with C' = C + pan:
-								//   N = (C - center) + pan
-								//       - R(Δθ) * (C - center - O) * (newScale / oldScale)
-								val newOffset =
-									canvasPan + canvasCentroid -
-										(canvasCentroid - shape.getOffset(defaultShape, false)).rotateBy(gestureRotate) *
-										(newScale / oldScale)
-
-								val newShape =
-									shape.copy(
-										offset = newOffset,
-										scale = newScale,
-										rotation = newAngle.toInt()
+									saveCurrentNest()
+									pointsService.movePointsInShapeBy(
+										netOffsetChange = netOffsetChange,
+										nestId = nestId,
+										shapeId = selectedShapeId
 									)
-
-								val newSnappedShape = newShape.snap()
-
-								netOffsetChange = newSnappedShape.getOffset(defaultShape, false) - witnessShape!!.getOffset(defaultShape, false)
-
-								paths -= shape
-								addPath(newShape)
-
-								points
-									.filter { (_, point) -> point.nestId == nestId && point.shapeId == shapeId }
-									.forEach { (_, point) ->
-										point.pos =
+								}
+								draggingMode = ShapeDraggingMode.None
+							}
+						)
+					}.pointerInput(Unit, nestId) {
+						detectTapGestures(
+							onTap = { tapOffset ->
+								if (shapes.isEmpty()) {
+									selectedShapeId = null
+									return@detectTapGestures
+								}
+								val normalizedOffset = manipulationSystem.normalize(manipulationSystem.transform(tapOffset))
+								val threshold = TOUCH_THRESHOLD_PX / zoom.value
+								val (minOffset, closestShape) =
+									shapes.keys
+										.map { shape ->
 											pointsService.computePointOffsetRealTime(
-												point = point.copy(offset = point.offset + netOffsetChange),
-												shape = newSnappedShape
-											)
+												point = Point(
+													id = -1,
+													offset = normalizedOffset,
+													action = Action.None,
+													shapeId = shape.id,
+													nestId = nestId
+												),
+												shape = shape
+											) to shape
+										}.minBy { (offset, _) -> offset distanceTo normalizedOffset }
+
+								selectedShapeId =
+									if ((minOffset distanceTo normalizedOffset) <= threshold) {
+										closestShape.id
+									} else {
+										null
 									}
 							}
-						}
+						)
 					}
 			)
 		}
@@ -668,25 +587,48 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 
 	if (showMoreSheet) {
 		DragonModalBottomSheet(
-			onDismissRequest = { showMoreSheet = false }
+			onDismissRequest = { showMoreSheet = false },
+			skipPartiallyExpanded = true
 		) {
 			DragonSettingsGroup(R.string.nest_info) {
-				Column(
-					modifier = Modifier.padding(10.dp)
+				DragonButton(
+					onClick = { showEditDefaultNestSheet = true }
 				) {
-					Text(
-						text = stringResource(R.string.shapes_number, currentNest.getInterSectionShapes(defaultNest, false).size),
-						modifier = Modifier.fillMaxWidth()
-					)
-					Text(
-						text = stringResource(R.string.current_nest, nestId),
-						modifier = Modifier.fillMaxWidth()
-					)
+					Text(stringResource(R.string.edit_default_nest))
 				}
-				HorizontalDivider(Modifier.padding(horizontal = 10.dp))
+				DragonButton(
+					onClick = { showEditDefaultShapeDialog = true }
+				) {
+					Text(stringResource(R.string.edit_default_shape))
+				}
 
-				Setting(UiSettingsStore.showGridWhenSnappingIsOn)
+				SwitchRow(
+					state = snapShapesOffset,
+					title = ShapesEditTools.SnapOffset.resId,
+					icon = ShapesEditTools.SnapOffset.iconEnabled
+				) { snapShapesOffset = it }
+				Setting(UiSettingsStore.showGridWhenSnappingIsOn, enabled = snapShapesOffset)
+
+				SwitchRow(
+					state = snapShapesCenter,
+					title = ShapesEditTools.SnapCenter.resId,
+					icon = ShapesEditTools.SnapCenter.iconEnabled
+				) { snapShapesCenter = it }
+				SwitchRow(
+					state = snapShapeAngle,
+					title = ShapesEditTools.SnapAngle.resId,
+					icon = ShapesEditTools.SnapAngle.iconEnabled
+				) { snapShapeAngle = it }
+
 				Setting(UiSettingsStore.nestsCellSizeDp)
+
+				DragonButton(
+					onClick = { pointsService.resetNest(nestId) },
+					isCancel = true,
+					needConfirm = true
+				) {
+					Text(stringResource(R.string.reset_nest))
+				}
 			}
 		}
 	}
@@ -702,7 +644,7 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 				tempCancelZone = it ?: defaultNest.cancelZone ?: Nest.defaultCancelZone
 			},
 			onUpdateShapes = { changedShapes ->
-				paths.clear()
+				shapes.clear()
 				changedShapes.forEach { (shape, offset) ->
 					addPath(shape)
 					points
@@ -771,8 +713,17 @@ fun NestEditScreen(pointsViewModel: PointsViewModel = activityViewModel()) {
 	}
 
 	DebugZone(DebugSettingsStore.nestDebugInfo) {
-		Text("Paths size: ${paths.size}")
+		Text("Paths size: ${shapes.size}")
 		Text("RecomposeTrigger: $recomposeTrigger")
 		Text(currentNest.intersectionShapes?.toString() ?: "null")
 	}
+}
+
+private enum class ShapeDraggingMode {
+	None,
+	Move,
+	Shape;
+
+	val isDragging: Boolean
+		get() = this != None
 }

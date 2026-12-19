@@ -670,7 +670,7 @@
 	<string name="presets">Presets</string>
 	<string name="steps">Steps</string>
 	<string name="edit_nest_help">Customize the size of the nest, the dragging distances, the haptic feedbacks, and other useful settings</string>
-	<string name="reset_nest">Reset this nest to it\'s default state?</string>
+	<string name="reset_nest">Reset this nest to default</string>
 	<string name="reset_nest_desc">You\'ll lose all custom values you changed!</string>
 	<string name="use_custom_color_channels">Use custom color channels</string>
 	<string name="use_custom_color_channels_desc">Override the default color channels used for the material objects, such as switches, to use mine</string>
