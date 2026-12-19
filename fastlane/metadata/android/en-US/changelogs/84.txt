@@ -1,0 +1,9 @@
+4.7.5 (Têtard)
+2026-12-19
+[FIXED]
+* Correct snapping in points settings
+[IMPROVED]
+* Wrote more documentation
+* Ui refinements
+[NEW]
+* You can move shapes freely directly by selecting them, no more shitty button
