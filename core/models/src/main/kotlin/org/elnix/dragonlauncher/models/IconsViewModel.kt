@@ -7,12 +7,15 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.applications.AppRepository
 import org.elnix.dragonlauncher.badges.Badge
 import org.elnix.dragonlauncher.badges.BadgeService
 import org.elnix.dragonlauncher.base.icons.LauncherIcon
 import org.elnix.dragonlauncher.base.model.models.Application
 import org.elnix.dragonlauncher.base.model.models.IconSettings
 import org.elnix.dragonlauncher.base.model.serializables.Action
+import org.elnix.dragonlauncher.base.model.serializables.CacheKey
 import org.elnix.dragonlauncher.base.model.serializables.CustomIcon
 import org.elnix.dragonlauncher.base.model.serializables.CustomIconProperties
 import org.elnix.dragonlauncher.base.model.serializables.Point
@@ -28,6 +31,7 @@ class IconsViewModel
 	constructor(
 		private val iconsService: IconService,
 		private val badgeService: BadgeService,
+		appRepository: AppRepository,
 		iconSettingsRepository: IconSettingsRepository
 	) : ViewModel() {
 		val iconSettings: StateFlow<IconSettings> =
@@ -40,22 +44,34 @@ class IconsViewModel
 		fun getIconPickerVM(application: Application): IconPickerVM =
 			IconPickerVM(application, iconsService)
 
+		private val appIconFlows = mutableMapOf<CacheKey, StateFlow<LauncherIcon?>>()
+		private val appBadgeFlows = mutableMapOf<CacheKey, StateFlow<Badge?>>()
+
 		fun getIcon(application: Application): StateFlow<LauncherIcon?> =
-			iconsService
-				.getAppIcon(
-					application
-				).stateIn(
-					viewModelScope,
-					SharingStarted.Eagerly,
-					null
-				)
+			synchronized(appIconFlows) {
+				appIconFlows.getOrPut(application.key) {
+					iconsService
+						.getAppIcon(application)
+						.stateIn(
+							viewModelScope,
+							SharingStarted.WhileSubscribed(FLOW_SHARE_TIMEOUT_MS),
+							null
+						)
+				}
+			}
 
 		fun getBadge(application: Application): StateFlow<Badge?> =
-			badgeService.getBadge(application).stateIn(
-				viewModelScope,
-				SharingStarted.Eagerly,
-				null
-			)
+			synchronized(appBadgeFlows) {
+				appBadgeFlows.getOrPut(application.key) {
+					badgeService
+						.getBadge(application)
+						.stateIn(
+							viewModelScope,
+							SharingStarted.WhileSubscribed(FLOW_SHARE_TIMEOUT_MS),
+							null
+						)
+				}
+			}
 
 		fun getIcon(shortcut: Action.LaunchShortcut): StateFlow<LauncherIcon?> =
 			iconsService
@@ -118,5 +134,17 @@ class IconsViewModel
 
 		init {
 			viewModelInitialized()
+
+			// A new app snapshot invalidates the memoized flows: they hold the previous [Application]
+			// instances and would otherwise keep uninstalled apps alive.
+			viewModelScope.launch {
+				appRepository.appsRevision.collect {
+					synchronized(appIconFlows) { appIconFlows.clear() }
+					synchronized(appBadgeFlows) { appBadgeFlows.clear() }
+				}
+			}
 		}
 	}
+
+/** How long a memoized icon/badge flow keeps its upstream alive after the last row stops collecting it. */
+private const val FLOW_SHARE_TIMEOUT_MS = 5_000L
