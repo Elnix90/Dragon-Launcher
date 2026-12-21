@@ -242,17 +242,7 @@ fun ShapedLauncherIcon(
 							}
 						}
 					} else if (number != null && number > 0 && number < 100) {
-						Text(
-							NumberFormat.getInstance(Locale.current.platformLocale).format(number),
-							color = MaterialTheme.colorScheme.secondaryContainer,
-							style =
-								MaterialTheme.typography.labelSmall.copy(
-									fontSize =
-										with(LocalDensity.current) {
-											size.toSp() * 0.2f
-										}
-								)
-						)
+						BadgeNumber(number = number, size = size)
 					}
 				}
 			}
@@ -265,6 +255,37 @@ fun ShapedLauncherIcon(
 //        .fromInt(argb)
 //        .tone(tone)
 // }
+
+/**
+ * Badge count of an app.
+ *
+ * NumberFormat construction is not cheap (locale data lookup) and a badge recomposes whenever its
+ * parent row does, so the formatted text and the text style are remembered instead of being rebuilt
+ * on every recomposition.
+ */
+@Composable
+private fun BadgeNumber(
+	number: Int,
+	size: Dp
+) {
+	val locale = Locale.current
+	val density = LocalDensity.current
+	val baseStyle = MaterialTheme.typography.labelSmall
+	val color = MaterialTheme.colorScheme.secondaryContainer
+
+	val text = remember(number, locale) {
+		NumberFormat.getInstance(locale.platformLocale).format(number)
+	}
+	val style = remember(baseStyle, size, density) {
+		baseStyle.copy(fontSize = with(density) { size.toSp() * 0.2f })
+	}
+
+	Text(
+		text = text,
+		color = color,
+		style = style
+	)
+}
 
 @Composable
 private fun ClockLayer(
