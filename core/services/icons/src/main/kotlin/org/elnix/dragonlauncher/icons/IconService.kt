@@ -80,6 +80,14 @@ private object ActivityIconCache : DragonCache<CacheKey, LauncherIcon>(50)
 
 private object DrawerIconCache : DragonCache<CacheKey, LauncherIcon>(200)
 
+/**
+ * Upper bound for the drawer icon cache.
+ *
+ * It covers several full drawer pages plus scroll slack, so scrolling stays warm, while keeping the
+ * retained icon layers bounded on devices with a large app list.
+ */
+private const val MAX_DRAWER_ICON_CACHE_SIZE = 96
+
 class IconService internal constructor(
 	private val ctx: Context,
 	private val iconPackManager: IconPackManager,
@@ -109,6 +117,24 @@ class IconService internal constructor(
 	private val iconSize = DrawerSettingsStore.iconSize.flow(ctx)
 
 	private val iconProviders: MutableStateFlow<List<IconProvider>> = MutableStateFlow(listOf())
+
+	/**
+	 * Identity of everything that can change a rendered icon: the icon settings, the extra colors and
+	 * the installed icon packs.
+	 *
+	 * The provider and transformation lists are rebuilt into brand-new objects on every setting or icon
+	 * pack emission, so their identity hash codes change even when the rendered result would be the same.
+	 * Using them in a cache key orphaned every cached icon on each rebuild. This signature only changes
+	 * when the inputs that actually affect rendering change.
+	 */
+	@Volatile
+	private var providersSignature: Int = 0
+
+	/** Bumped whenever the installed icon packs are (re)loaded, since that can change their content. */
+	private var iconPacksRevision: Int = 0
+
+	/** Whether [providersSignature] already describes a published provider list. */
+	private var providersSignaturePublished: Boolean = false
 
 	/**
 	 * Signal that installed icon packs have been updated. Force a reload of all icons.
@@ -142,10 +168,12 @@ class IconService internal constructor(
 
 		iconPacksUpdated.tryEmit(Unit)
 
-		// Size the drawer cache from the real app list instead of a fixed capacity.
+		// Size the drawer cache from the real app list instead of a fixed capacity, but never let it
+		// grow to one entry per installed app: only a screen or two is ever visible at once, and each
+		// entry keeps the app's icon layers (and their drawables) alive.
 		scope.launch {
 			appRepository.appsCount.collect { count ->
-				DrawerIconCache.updateMaxCacheSize(count)
+				DrawerIconCache.updateMaxCacheSize(count.coerceAtMost(MAX_DRAWER_ICON_CACHE_SIZE))
 			}
 		}
 
@@ -296,11 +324,30 @@ class IconService internal constructor(
 						)
 					}
 
+					val newSignature = listOf(settings, extraColors, iconPacksRevision).hashCode()
+					if (providersSignaturePublished && newSignature != providersSignature) {
+						// Every existing key is unreachable from now on: reclaim the entries immediately
+						// instead of holding two generations of icons until LRU pressure evicts them.
+						evictIconCaches()
+					}
+
+					// Set before publishing the new lists so a resolution woken by them reads the new signature.
+					providersSignature = newSignature
+					providersSignaturePublished = true
+
 					this@IconService.iconProviders.value = providers
 					this@IconService.transformations.value = transformations
 				}
 			}
 		}
+	}
+
+	private fun evictIconCaches() {
+		PointIconCache.evictAll()
+		ActionIconCache.evictAll()
+		ShortcutIconCache.evictAll()
+		ActivityIconCache.evictAll()
+		DrawerIconCache.evictAll()
 	}
 
 	fun getCustomAppIcon(application: Application): Flow<CustomIcon?> =
@@ -375,8 +422,8 @@ class IconService internal constructor(
 					subject = action::class,
 					appsRevision = revision,
 					customIconHashCode = 0,
-					providersHashCode = providers.hashCode(),
-					transformationsHashcode = transformations.hashCode()
+					providersHashCode = providersSignature,
+					transformationsHashcode = providersSignature
 				)
 
 			var icon =
@@ -438,8 +485,8 @@ class IconService internal constructor(
 					subject = shortcut,
 					appsRevision = revision,
 					customIconHashCode = 0,
-					providersHashCode = providers.hashCode(),
-					transformationsHashcode = transformations.hashCode()
+					providersHashCode = providersSignature,
+					transformationsHashcode = providersSignature
 				)
 
 			var icon =
@@ -486,8 +533,8 @@ class IconService internal constructor(
 					subject = activity,
 					appsRevision = revision,
 					customIconHashCode = 0,
-					providersHashCode = providers.hashCode(),
-					transformationsHashcode = transformations.hashCode()
+					providersHashCode = providersSignature,
+					transformationsHashcode = providersSignature
 				)
 
 			var icon =
@@ -528,9 +575,9 @@ class IconService internal constructor(
 				CacheKey(
 					subject = application.key,
 					appsRevision = revision,
-					customIconHashCode = 31 * customIcon.hashCode() + iconProviders.hashCode(),
-					providersHashCode = providers.hashCode(),
-					transformationsHashcode = transformations.hashCode()
+					customIconHashCode = 31 * customIcon.hashCode() + providersSignature,
+					providersHashCode = providersSignature,
+					transformationsHashcode = providersSignature
 				)
 
 			var icon =
@@ -599,8 +646,8 @@ class IconService internal constructor(
 					subject = point.key,
 					appsRevision = revision,
 					customIconHashCode = 31 * customIcon.hashCode() + effectiveProperties.hashCode(),
-					providersHashCode = providers.hashCode(),
-					transformationsHashcode = transformations.hashCode()
+					providersHashCode = providersSignature,
+					transformationsHashcode = providersSignature
 				)
 
 			/**
@@ -781,7 +828,10 @@ class IconService internal constructor(
 	fun requestIconPackListUpdate() {
 		scope.launch {
 			iconPackManager.updateIconPacks().also {
-				if (it) iconPacksUpdated.tryEmit(Unit)
+				if (it) {
+					iconPacksRevision++
+					iconPacksUpdated.tryEmit(Unit)
+				}
 			}
 		}
 	}
@@ -789,6 +839,7 @@ class IconService internal constructor(
 	fun reinstallAllIconPacks() {
 		scope.launch {
 			iconPackManager.updateIconPacks(forceReinstall = true)
+			iconPacksRevision++
 			iconPacksUpdated.tryEmit(Unit)
 		}
 	}
