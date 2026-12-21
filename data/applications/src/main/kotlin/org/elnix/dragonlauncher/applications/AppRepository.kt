@@ -14,17 +14,21 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -34,7 +38,6 @@ import org.elnix.dragonlauncher.appoverrides.AppOverridesManager
 import org.elnix.dragonlauncher.base.model.enumsui.select.WorkspaceViewMode
 import org.elnix.dragonlauncher.base.model.models.AppCategory.Companion.mapAppToSection
 import org.elnix.dragonlauncher.base.model.models.Application
-import org.elnix.dragonlauncher.base.model.models.Application.Companion.getPackageVersionName
 import org.elnix.dragonlauncher.base.model.models.LauncherApp
 import org.elnix.dragonlauncher.base.model.models.ResultScore
 import org.elnix.dragonlauncher.base.model.models.SystemApp
@@ -55,6 +58,7 @@ import org.elnix.dragonlauncher.points.PointsService
 import org.elnix.dragonlauncher.profiles.ProfileManager
 import org.elnix.dragonlauncher.settings.stores.map.DrawerSettingsStore
 import org.elnix.dragonlauncher.workspaces.WorkspacesManager
+import kotlin.time.Duration.Companion.milliseconds
 
 interface AppRepository {
 	fun getAllApps(): Flow<ImmutableList<Application>>
@@ -115,6 +119,7 @@ interface AppRepository {
 	fun loadShortcutIcon(packageName: String, shortcutId: String, sizePx: Int = 48): Bitmap?
 }
 
+@OptIn(FlowPreview::class)
 internal class AppRepositoryImpl(
 	private val ctx: Context,
 	private val profileManager: ProfileManager,
@@ -140,6 +145,14 @@ internal class AppRepositoryImpl(
 	override val appsCount: StateFlow<Int> = _appsCount.asStateFlow()
 
 	/**
+	 * Installed apps indexed by `(packageName, profile)`, rebuilt on every refresh.
+	 *
+	 * Icon resolution used to walk the whole app list to find the [Application] behind an action,
+	 * once per provider and once per drawer row. The index makes those lookups O(1).
+	 */
+	private val appsIndex = MutableStateFlow<Map<Pair<String, Profile>, Application>>(emptyMap())
+
+	/**
 	 * Keys of the last published app set. Only ever touched while holding [mutex], so it needs
 	 * no synchronization of its own.
 	 */
@@ -149,39 +162,49 @@ internal class AppRepositoryImpl(
 
 	private val mutex = Mutex()
 
+	/**
+	 * Refresh trigger shared by every [LauncherApps.Callback] and the profile listener.
+	 * [refreshRequests] is debounced, so a burst of package events yields one rebuild.
+	 */
+	private val refreshRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+	private fun requestRefresh() {
+		refreshRequests.tryEmit(Unit)
+	}
+
 	init {
 		launcherApps.registerCallback(
 			object : LauncherApps.Callback() {
 				override fun onShortcutsChanged(packageName: String, shortcuts: MutableList<ShortcutInfo>, user: UserHandle) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 
 				override fun onPackagesSuspended(packageNames: Array<out String>?, user: UserHandle?) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 
 				override fun onPackagesUnsuspended(packageNames: Array<out String>?, user: UserHandle?) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 
 				override fun onPackageAdded(packageName: String, user: UserHandle) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 
 				override fun onPackageRemoved(packageName: String, user: UserHandle) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 
 				override fun onPackageChanged(packageName: String, user: UserHandle) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 
 				override fun onPackagesAvailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 
 				override fun onPackagesUnavailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) {
-					scope.launch { refreshApps() }
+					requestRefresh()
 				}
 			},
 			Handler(Looper.getMainLooper())
@@ -192,16 +215,22 @@ internal class AppRepositoryImpl(
 			refreshApps()
 		}
 
-		// Listen for profile changes
+		// Android fires several callbacks per install/update, so collapse a burst of package events
+		// into a single rebuild instead of running one full refresh per event.
+		scope.launch {
+			refreshRequests
+				.debounce(REFRESH_COALESCE_MS.milliseconds)
+				.collect { refreshApps() }
+		}
+
+		// Listen for profile changes, but only rebuild when the profile set actually changes: the
+		// flow re-emits on unrelated profile state updates (lock state, quiet mode, ...).
 		scope.launch {
 			profiles
-				.runningFold<List<Profile>, Pair<List<Profile>?, List<Profile>?>>(null to null) { acc, value ->
-					acc.second to value
-				}.collectLatest { (prev, curr) ->
-					if (curr != null) {
-						refreshApps()
-					}
-				}
+				.map { it.toSet() }
+				.distinctUntilChanged()
+				.drop(1)
+				.collect { requestRefresh() }
 		}
 	}
 
@@ -213,31 +242,36 @@ internal class AppRepositoryImpl(
 
 			val launchableActivityInfos = packageManagerCompat.getLaunchableApps()
 			val allApplicationInfos = packageManagerCompat.getAllApplications()
+			// One bulk query instead of a getPackageInfo binder call per app.
+			val versionNames = packageManagerCompat.getVersionNames()
 
 			val profileMap = profiles.first().associateBy { it.userHandle.hashCode() }
 
 			launchableActivityInfos.forEach { activityInfo ->
-				val app = createLauncherApp(activityInfo, profileMap)
+				val app = createLauncherApp(activityInfo, profileMap, versionNames)
 				if (app != null) {
 					allApps.add(app)
 					launchable.add(app)
 				}
 			}
 
+			val launchablePackages =
+				launchableActivityInfos.mapTo(mutableSetOf()) { it.componentName.packageName }
+
 			allApplicationInfos.forEach { appInfo ->
-				val isLaunchable =
-					launchableActivityInfos.any {
-						it.componentName.packageName == appInfo.packageName
-					}
+				val isLaunchable = appInfo.packageName in launchablePackages
 
 				if (!isLaunchable && appInfo.packageName != ctx.packageName) {
-					val app = createSystemApp(appInfo, profileMap)
+					val app = createSystemApp(appInfo, profileMap, versionNames)
 					if (app != null) {
 						allApps.add(app)
 						system.add(app)
 					}
 				}
 			}
+
+			// Published before the lists so a reader woken by them never sees a stale index.
+			appsIndex.value = allApps.associateBy { it.packageName to it.profile }
 
 			installedApps.value = allApps
 			launchableApps.value = launchable
@@ -257,7 +291,8 @@ internal class AppRepositoryImpl(
 
 	private fun createLauncherApp(
 		activityInfo: LauncherActivityInfo,
-		profileMap: Map<Int, Profile>
+		profileMap: Map<Int, Profile>,
+		versionNames: Map<String, String?>
 	): Application? {
 		val applicationInfo = activityInfo.applicationInfo ?: return null
 
@@ -272,7 +307,7 @@ internal class AppRepositoryImpl(
 		}
 
 		val profile = profileMap[activityInfo.user.hashCode()] ?: return null
-		val versionName = getPackageVersionName(ctx, applicationInfo.packageName)
+		val versionName = versionNames[applicationInfo.packageName]
 		val category = mapAppToSection(applicationInfo)
 
 		return LauncherApp(
@@ -287,12 +322,13 @@ internal class AppRepositoryImpl(
 
 	private fun createSystemApp(
 		appInfo: ApplicationInfo,
-		profileMap: Map<Int, Profile>
+		profileMap: Map<Int, Profile>,
+		versionNames: Map<String, String?>
 	): Application? {
 		if (appInfo.packageName == ctx.packageName) return null
 
 		val profile = profileMap.values.firstOrNull() ?: return null
-		val versionName = getPackageVersionName(ctx, appInfo.packageName)
+		val versionName = versionNames[appInfo.packageName]
 
 		return SystemApp(
 			ctx = ctx,
@@ -312,16 +348,23 @@ internal class AppRepositoryImpl(
 	override fun findOne(
 		action: Action.LaunchApp
 	): Flow<Application?> =
-		getAllApps().map { apps ->
-			// Resolve the stored profile to the live one, as the persisted userHandle
-			// may have been serialized incorrectly (e.g. by older versions).
-			val correctedActionProfile = profileManager.resolveProfile(action.profile)
-			apps.firstOrNull { app ->
-				app.packageName == action.packageName && app.profile == correctedActionProfile
-			}
-		}
+		combine(appsIndex, appOverridesManager.appOverrides.flow) { _, _ -> findCurrent(action) }
 
-	override suspend fun fromAction(action: Action.LaunchApp): Application? = findOne(action).first()
+	override suspend fun fromAction(action: Action.LaunchApp): Application? = findCurrent(action)
+
+	/**
+	 * Looks [action] up in the current snapshot.
+	 *
+	 * Icon providers call this once per icon they build, so it must not allocate a flow chain: reading the
+	 * two state holders directly is equivalent to the first emission of [findOne].
+	 */
+	private suspend fun findCurrent(action: Action.LaunchApp): Application? {
+		// Resolve the stored profile to the live one, as the persisted userHandle
+		// may have been serialized incorrectly (e.g. by older versions).
+		val profile = profileManager.resolveProfile(action.profile) ?: return null
+		val app = appsIndex.value[action.packageName to profile] ?: return null
+		return app.withCustomLabel(appOverridesManager.appOverrides.value[app.key])
+	}
 
 	/**
 	 * Returns a filtered and sorted list of apps for the specified workspace as a reactive Flow.
@@ -496,3 +539,10 @@ internal class AppRepositoryImpl(
 	override fun loadShortcutIcon(packageName: String, shortcutId: String, sizePx: Int): Bitmap? =
 		packageManagerCompat.loadShortcutIcon(packageName, shortcutId, sizePx)
 }
+
+/**
+ * How long a burst of package events is coalesced before rebuilding the app list. Kept short
+ * enough that an installation shows up almost immediately, long enough to swallow the several
+ * callbacks a single install/update emits.
+ */
+private const val REFRESH_COALESCE_MS = 300L
