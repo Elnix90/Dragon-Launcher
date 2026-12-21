@@ -37,6 +37,14 @@ interface PackageManagerCompat {
 	fun getLaunchableApps(): List<LauncherActivityInfo>
 
 	/**
+	 * Version name of every installed package, fetched in a single PackageManager query.
+	 *
+	 * Building the app list used to call [android.content.pm.PackageManager.getPackageInfo] once per app
+	 * just for this, i.e. one binder round-trip per app per refresh.
+	 */
+	fun getVersionNames(): Map<String, String?>
+
+	/**
 	 * Lists every launcher activity of every app for the given [profiles], merging
 	 * [LauncherApps.getActivityList] (valid for every profile) with a raw
 	 * [PackageManager.queryIntentActivities] query for the current user.
@@ -80,30 +88,29 @@ internal class PackageManagerCompatImpl(
 	 * Get ALL installed applications across all profiles
 	 */
 	override fun getAllApplications(): List<ApplicationInfo> {
-		val result = mutableListOf<ApplicationInfo>()
-		val seenPackages = mutableSetOf<String>()
-
-		// TODO wtf why isn't the userHandle used?
-		userManager.userProfiles.forEach { userHandle ->
+		// Get all apps including hidden ones. The query is not scoped to a user handle (the per-user
+		// part is [getLaunchableApps]), so running it once per profile only repeated the same global query.
+		val apps =
 			try {
-				// Get all apps including hidden ones
-				val apps =
-					pm
-						.getInstalledApplications(PackageManager.GET_META_DATA)
-						.filter { it.enabled || (it.flags and ApplicationInfo.FLAG_SYSTEM) != 0 }
-
-				apps.forEach { appInfo ->
-					if (!seenPackages.contains(appInfo.packageName)) {
-						result.add(appInfo)
-						seenPackages.add(appInfo.packageName)
-					}
-				}
+				pm
+					.getInstalledApplications(PackageManager.GET_META_DATA)
+					.filter { it.enabled || (it.flags and ApplicationInfo.FLAG_SYSTEM) != 0 }
 			} catch (e: Exception) {
 				logE(PM_COMPAT_TAG, e) { "Error getting all applications" }
+				return emptyList()
 			}
-		}
-		return result
+
+		val seenPackages = mutableSetOf<String>()
+		return apps.filter { seenPackages.add(it.packageName) }
 	}
+
+	override fun getVersionNames(): Map<String, String?> =
+		try {
+			pm.getInstalledPackages(0).associate { it.packageName to it.versionName }
+		} catch (e: Exception) {
+			logE(PM_COMPAT_TAG, e) { "Error getting package versions" }
+			emptyMap()
+		}
 
 	/**
 	 * Get only launchable apps
@@ -119,13 +126,19 @@ internal class PackageManagerCompatImpl(
 					val key = "${packageName}_${userHandle.hashCode()}"
 					if (seenKeys.add(key)) {
 						// Prefer the app's default launcher alias over arbitrary shortcuts/aliases.
+						// Resolving costs a binder round-trip, and with a single candidate there is nothing to
+						// choose between, so only ask when the app actually declares several.
 						val resolvedActivity =
-							launcherApps.resolveActivity(
-								Intent(Intent.ACTION_MAIN)
-									.addCategory(Intent.CATEGORY_LAUNCHER)
-									.setPackage(packageName),
-								userHandle
-							)
+							if (packageActivities.size > 1) {
+								launcherApps.resolveActivity(
+									Intent(Intent.ACTION_MAIN)
+										.addCategory(Intent.CATEGORY_LAUNCHER)
+										.setPackage(packageName),
+									userHandle
+								)
+							} else {
+								null
+							}
 						result.add(
 							resolvedActivity?.takeIf { it.componentName.packageName == packageName }
 								?: packageActivities.first()
