@@ -241,6 +241,9 @@ fun AppGrid(
 				}
 
 			val mutableCategoryNames: SnapshotStateList<MutableCategory> = remember(allCategoryNames, categoryOrder) {
+				// Group once: filtering the whole app list per category made building the tiles O(categories x apps).
+				val appsByCategory = visibleApps.groupBy { it.effectiveCategory }
+
 				mutableStateListOf<MutableCategory>().apply {
 					val allCategories = if (categoryOrder.isNotEmpty()) {
 						allCategoryNames.sortedBy { displayCategory ->
@@ -252,15 +255,13 @@ fun AppGrid(
 					}
 
 					allCategories.forEach { displayCategory ->
-						val apps = visibleApps.filter { it.effectiveCategory == displayCategory }
-						if (apps.isNotEmpty()) {
-							add(
-								MutableCategory(
-									cat = displayCategory,
-									apps = apps
-								)
+						val apps = appsByCategory[displayCategory] ?: return@forEach
+						add(
+							MutableCategory(
+								cat = displayCategory,
+								apps = apps
 							)
-						}
+						)
 					}
 				}
 			}
