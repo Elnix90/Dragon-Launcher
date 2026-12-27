@@ -66,6 +66,7 @@ import io.github.elnix90.shared.ui.dragon.model.ExpandableSectionState
 import io.github.elnix90.ui.Setting
 import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.DefaultThemes
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.DefaultThemes.Amoled
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.DefaultThemes.Custom
@@ -197,6 +198,7 @@ fun ColorSelectorTab() {
 	SettingsScaffold(
 		title = stringResource(R.string.color_selector),
 		helpText = stringResource(R.string.color_selector_text),
+		helpUrl = SettingsDocs.COLORS,
 		resetText = stringResource(R.string.reset_colors_tab),
 		onReset = {
 			scope.launch {

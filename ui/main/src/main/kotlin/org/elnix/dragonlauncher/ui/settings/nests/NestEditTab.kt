@@ -56,6 +56,7 @@ import io.github.elnix90.shared.ui.dragon.generic.MultiSelectConnectedButtonRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.Constants.Settings.TOUCH_THRESHOLD_PX
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.GoParentNest
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.NestManagement
@@ -242,7 +243,8 @@ fun NestEditTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 		},
 		onReset = null,
 		resetText = null,
-		helpText = null,
+		helpText = stringResource(R.string.nest_editor_help),
+		helpUrl = SettingsDocs.NEST_EDITOR,
 		resetTitle = stringResource(R.string.reset_nest),
 		horizontalPadding = 0.dp,
 		scrollableContent = false,

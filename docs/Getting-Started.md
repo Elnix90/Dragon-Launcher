@@ -7,9 +7,9 @@ title: Getting Started
 This section covers everything you need to install and set up Dragon Launcher for the first time.
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/getting-started-welcome.png" width="22%" alt="getting-started-welcome"/>
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/getting-started-default-launcher.png" width="22%" alt="getting-started-default-launcher"/>
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/getting-started-welcome-2.png" width="22%" alt="getting-started-welcome-2"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/getting-started-welcome.png" width="22%" alt="getting-started-welcome"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/getting-started-default-launcher.png" width="22%" alt="getting-started-default-launcher"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/getting-started-welcome-2.png" width="22%" alt="getting-started-welcome-2"/>
 </p>
 
 Dragon Launcher is a gesture-based Android launcher. Instead of a grid of app icons, you drag toward points on the home screen and the launcher resolves the app you want from the direction and distance of your swipe. This page walks you through installing it, passing the first-run wizard, making it your default launcher, and understanding the first screen.

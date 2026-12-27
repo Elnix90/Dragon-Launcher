@@ -20,6 +20,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.settings.stores.array.StatusBarJsonSettingsStore
@@ -40,6 +41,7 @@ fun StatusBarTab() {
 	SettingsScaffold(
 		title = stringResource(R.string.status_bar),
 		helpText = stringResource(R.string.status_bar_tab_text),
+		helpUrl = SettingsDocs.STATUS_BAR,
 		resetText = stringResource(R.string.reset_status_bar),
 		onReset = {
 			scope.launch {

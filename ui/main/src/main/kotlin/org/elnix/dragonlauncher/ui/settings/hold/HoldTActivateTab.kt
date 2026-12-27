@@ -44,6 +44,7 @@ import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.HoldActions
 import org.elnix.dragonlauncher.base.model.serializables.CustomGlow
 import org.elnix.dragonlauncher.base.model.serializables.CustomObject
@@ -144,6 +145,7 @@ fun HoldToActivateTab(
 				title = stringResource(R.string.hold_settings),
 				onExit = swipeService::saveHoldObject,
 				helpText = stringResource(R.string.hold_settings_help),
+				helpUrl = SettingsDocs.HOLD_TO_ACTIVATE,
 				resetText = stringResource(R.string.reset_hold_tab),
 				onReset = {
 					scope.launch {
@@ -291,6 +293,7 @@ fun HoldToActivateTab(
 				onExit = swipeService::saveHoldObject,
 				scrollableContent = false,
 				helpText = stringResource(R.string.hold_settings_help),
+				helpUrl = SettingsDocs.HOLD_TO_ACTIVATE,
 				resetText = stringResource(R.string.reset_hold_tab),
 				onReset = {
 					scope.launch {

@@ -41,6 +41,7 @@ import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.serializables.Action
 import org.elnix.dragonlauncher.base.model.serializables.Profile
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
@@ -75,6 +76,7 @@ fun IconsTab(
 		title = stringResource(NavigationRoute.Icons.resId),
 		onExit = iconsViewModel::reloadAllPointsIcons,
 		helpText = stringResource(R.string.icon_pack_help),
+		helpUrl = SettingsDocs.ICONS,
 		resetText = stringResource(R.string.reset_icon_packs_tab),
 		onReset = {
 			scope.launch {

@@ -7,6 +7,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.settings.stores.map.DrawerSettingsStore
@@ -22,6 +23,7 @@ fun DrawerTab() {
 	SettingsScaffold(
 		title = stringResource(R.string.app_drawer),
 		helpText = stringResource(R.string.drawer_tab_text),
+		helpUrl = SettingsDocs.DRAWER,
 		resetText = stringResource(R.string.reset_drawer),
 		onReset = {
 			scope.launch {

@@ -34,6 +34,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SliderWithLabel
 import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.ui.SettingAction
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.serializables.MainScreenLayer
 import org.elnix.dragonlauncher.base.model.serializables.MainScreenLayer.Companion.copyWithEnabled
 import org.elnix.dragonlauncher.base.model.serializables.MainScreenLayer.Companion.label
@@ -67,6 +68,7 @@ fun MainScreeLayersTab(
 	SettingsScaffold(
 		title = stringResource(R.string.main_screen_layers),
 		helpText = stringResource(R.string.main_screen_layers_help),
+		helpUrl = SettingsDocs.MAIN_SCREEN_LAYERS,
 		onReset = swipeService::resetMainScreenLayers,
 		onExit = swipeService::saveMainScreenLayers,
 		lazyListState = lazyListState,

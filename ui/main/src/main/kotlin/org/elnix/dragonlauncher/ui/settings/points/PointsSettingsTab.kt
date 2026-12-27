@@ -84,6 +84,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.Constants
 import org.elnix.dragonlauncher.base.Constants.Settings.TOUCH_THRESHOLD_PX
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.cache.NestIntersectionShapesPathCache
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.NestEditTools.GoParentNest
@@ -336,7 +337,8 @@ fun PointsSettingsTab(
 	SettingsScaffold(
 		title = stringResource(R.string.points_settings),
 		onExit = { pointsService.persist() },
-		helpText = null,
+		helpText = stringResource(R.string.points_settings_help),
+		helpUrl = SettingsDocs.POINTS_SETTINGS,
 		onReset = null,
 		resetText = null,
 		horizontalPadding = 0.dp,

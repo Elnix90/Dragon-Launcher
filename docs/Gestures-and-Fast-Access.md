@@ -7,9 +7,9 @@ title: Gestures and Fast Access
 The core of Dragon Launcher: launch apps by dragging toward points placed on the home screen.
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/gestures-shocase-1.png" width="22%" alt="gestures-showcase-1"/>
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/gestures-shocase-2.png" width="22%" alt="gestures-showcase-2"/>
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/gestures-shocase-3.png" width="22%" alt="gestures-showcase-3"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/gesture-shocase-1.png" width="22%" alt="gestures-showcase-1"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/gesture-shocase-2.png" width="22%" alt="gestures-showcase-2"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/gesture-shocase-3.png" width="22%" alt="gestures-showcase-3"/>
 </p>
 
 Instead of tapping an icon, anywhere in home screen and drag toward a point. The launcher resolves

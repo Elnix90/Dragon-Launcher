@@ -15,6 +15,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.annotations.SettingHidden
 import io.github.elnix90.annotations.SettingScreen
@@ -23,6 +24,7 @@ import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.dragonlauncher.i18n.R
@@ -65,7 +67,8 @@ fun SettingsDebugTab() {
 
 	SettingsScaffold(
 		title = "Settings debug json",
-		helpText = "settings json",
+		helpText = stringResource(R.string.settings_json_help),
+		helpUrl = SettingsDocs.SETTINGS_JSON,
 		onReset = null,
 		resetText = null,
 		scrollableContent = false,

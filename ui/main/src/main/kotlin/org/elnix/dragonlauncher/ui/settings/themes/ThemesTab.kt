@@ -54,6 +54,7 @@ import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.BACKUP_TAG
 import org.elnix.dragonlauncher.THEMES_TAG
 import org.elnix.dragonlauncher.backup.BackupResult
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.loadThemes
 import org.elnix.dragonlauncher.base.model.enumsui.select.ExportImportTheme
 import org.elnix.dragonlauncher.base.model.models.ThemeObject
@@ -137,6 +138,7 @@ fun ThemesTab(backupViewModel: BackupViewModel = activityViewModel()) {
 	SettingsScaffold(
 		title = stringResource(R.string.theme_selector),
 		helpText = stringResource(R.string.theme_selector_help),
+		helpUrl = SettingsDocs.THEMES,
 		onReset = null,
 		resetText = null
 	) {

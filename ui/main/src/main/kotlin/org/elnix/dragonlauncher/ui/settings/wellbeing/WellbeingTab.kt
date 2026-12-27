@@ -32,6 +32,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import io.github.elnix90.ui.Setting
 import io.github.elnix90.ui.SettingAction
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.models.Application
 import org.elnix.dragonlauncher.base.model.models.ReminderMode
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
@@ -75,6 +76,7 @@ fun WellbeingTab(
 	SettingsScaffold(
 		title = stringResource(R.string.wellbeing),
 		helpText = stringResource(R.string.wellbeing_help),
+		helpUrl = SettingsDocs.WELLBEING,
 		resetTitle = stringResource(R.string.reset_default_settings),
 		resetText = stringResource(R.string.reset_settings_in_this_tab),
 		onReset = viewModel::onResetSettings

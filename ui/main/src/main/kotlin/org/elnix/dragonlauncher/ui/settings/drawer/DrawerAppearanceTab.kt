@@ -19,6 +19,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.generic.MultiSelectConnectedButtonRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.select.DrawerAlign.Bottom
 import org.elnix.dragonlauncher.base.model.enumsui.select.DrawerAlign.Top
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.HorizontalAlignment
@@ -54,6 +55,7 @@ fun DrawerAppearanceTab(drawerViewModel: DrawerViewModel = activityViewModel()) 
 	SettingsScaffold(
 		title = stringResource(NavigationRoute.DrawerAppearance.resId),
 		helpText = stringResource(R.string.drawer_appearance_help),
+		helpUrl = SettingsDocs.DRAWER_APPEARANCE,
 		resetText = null,
 		onReset = null,
 		bottomContent = {

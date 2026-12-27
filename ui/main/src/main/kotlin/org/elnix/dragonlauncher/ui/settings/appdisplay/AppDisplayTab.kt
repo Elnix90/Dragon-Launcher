@@ -18,6 +18,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.models.PointPreviewMode.Legacy
 import org.elnix.dragonlauncher.base.model.models.PointPreviewMode.New
 import org.elnix.dragonlauncher.base.model.serializables.Action
@@ -42,6 +43,7 @@ fun AppDisplayTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 	SettingsScaffold(
 		title = stringResource(R.string.app_display),
 		helpText = stringResource(R.string.app_display_desc),
+		helpUrl = SettingsDocs.APP_DISPLAY,
 		resetText = stringResource(R.string.reset_app_display_tab),
 		onReset = {
 			showPreview = false

@@ -77,6 +77,7 @@ import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.WidgetsToolsAddNestRemove
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.WidgetsToolsCenterReset
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.WidgetsToolsMoveUpDown
@@ -164,6 +165,7 @@ fun WidgetsTab(
 		title = stringResource(R.string.widgets),
 		onExit = widgetsService::save,
 		helpText = stringResource(R.string.widgets_tab_help),
+		helpUrl = SettingsDocs.WIDGETS,
 		resetText = stringResource(R.string.reset_widgets_tab),
 		onReset = { widgetsService.resetAllWidgets() },
 		applyPadding = false,

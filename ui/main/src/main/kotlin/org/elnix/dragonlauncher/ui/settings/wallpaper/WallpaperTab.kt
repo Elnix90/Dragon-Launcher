@@ -32,6 +32,7 @@ import io.github.elnix90.shared.ui.dragon.generic.ActionSelector
 import io.github.elnix90.ui.Setting
 import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.WallpaperHelper
 import org.elnix.dragonlauncher.base.model.models.WallpaperTarget
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
@@ -112,6 +113,7 @@ fun WallpaperTab() {
 	SettingsScaffold(
 		title = stringResource(R.string.wallpaper),
 		helpText = stringResource(R.string.wallpaper_help),
+		helpUrl = SettingsDocs.WALLPAPER,
 		onReset = null,
 		resetText = null
 	) {

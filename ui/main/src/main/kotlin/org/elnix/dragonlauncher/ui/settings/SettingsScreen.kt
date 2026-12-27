@@ -113,6 +113,7 @@ import kotlinx.coroutines.withContext
 import my.nanihadesuka.compose.LazyColumnScrollbar
 import my.nanihadesuka.compose.ScrollbarSelectionMode
 import my.nanihadesuka.compose.ScrollbarSettings
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.Constants.URLs.CODEBERG_REPO_LINK
 import org.elnix.dragonlauncher.base.Constants.URLs.DISCORD_INVITE_LINK
 import org.elnix.dragonlauncher.base.Constants.URLs.DOCUMENTATION_LINK
@@ -199,7 +200,8 @@ fun SettingsScreen(
 
 	SettingsScaffold(
 		title = stringResource(R.string.settings),
-		helpText = stringResource(R.string.settings),
+		helpText = stringResource(R.string.settings_help),
+		helpUrl = SettingsDocs.SETTINGS,
 		resetTitle = stringResource(R.string.reset_all_settings),
 		resetText = stringResource(R.string.every_setting_will_return_to_its_default_state_this_cannot_be_undone_the_app_will_kill_itself),
 		onReset = {

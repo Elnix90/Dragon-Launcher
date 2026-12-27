@@ -54,6 +54,7 @@ import io.github.elnix90.ui.Setting
 import io.github.elnix90.ui.TextRow
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.base.Constants
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.dragonlauncher.base.utils.LifecycleUtils
@@ -105,7 +106,8 @@ fun DebugTab(
 
 	SettingsScaffold(
 		title = stringResource(R.string.debug),
-		helpText = "Advanced developer tools and system overrides.",
+		helpText = stringResource(R.string.debug_help),
+		helpUrl = SettingsDocs.DEBUG,
 		onReset = null,
 		resetText = null
 	) {
