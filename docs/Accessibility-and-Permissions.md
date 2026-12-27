@@ -7,8 +7,8 @@ title: Accessibility and Permissions
 Understanding the special permissions Dragon Launcher may ask for and how to grant them.
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/permissions-screen.png" width="22%" alt="permissions-screen"/>
-    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/assets/wikis/accessibility-disclosure.png" width="22%" alt="settings-screen"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/permissions-screen.png" width="22%" alt="permissions-screen"/>
+    <img src="https://raw.githubusercontent.com/Elnix90/Dragon-Launcher/main/docs/assets/accessibility-disclosure.png" width="22%" alt="settings-screen"/>
 </p>
 
 A launcher is not an ordinary app. It has to observe the apps you open, draw over other apps, read

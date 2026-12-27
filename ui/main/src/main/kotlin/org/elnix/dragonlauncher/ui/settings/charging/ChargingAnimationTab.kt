@@ -23,6 +23,7 @@ import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.ui.Setting
 import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.settings.stores.map.ChargingAnimationSettingsStore
@@ -68,6 +69,7 @@ fun ChargingAnimationTab() {
 		SettingsScaffold(
 			title = stringResource(R.string.charging_animation),
 			helpText = stringResource(R.string.charging_animation_help),
+			helpUrl = SettingsDocs.CHARGING_ANIMATION,
 			resetText = stringResource(R.string.charging_animation_reset),
 			onReset = {
 				scope.launch {

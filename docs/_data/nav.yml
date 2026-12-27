@@ -8,18 +8,60 @@
   url: /Gestures-and-Fast-Access.html
 - title: Enable Live Nest for a Point
   url: /Enable-live-nest-for-a-point.html
+- title: Settings
+  url: /Settings.html
+- title: Points Settings
+  url: /Points-Settings.html
+- title: Nest Editor
+  url: /Nest-Editor.html
 - title: App Drawer
   url: /App-Drawer.html
 - title: Workspaces
   url: /Workspaces.html
+- title: Workspace Detail
+  url: /Workspace-Detail.html
+- title: Drawer Appearance
+  url: /Drawer-Appearance.html
+- title: Drawer Behavior
+  url: /Drawer-Behavior.html
+- title: Drawer Actions
+  url: /Drawer-Actions.html
 - title: Appearance and Theming
   url: /Appearance-and-Theming.html
+- title: Colors
+  url: /Colors.html
+- title: Themes
+  url: /Themes.html
+- title: Fonts
+  url: /Fonts.html
+- title: Icons
+  url: /Icons.html
+- title: Wallpaper
+  url: /Wallpaper.html
+- title: App Display
+  url: /App-Display.html
+- title: Main Screen Layers
+  url: /Main-Screen-Layers.html
+- title: Angle Line
+  url: /Angle-Line.html
+- title: Hold to Activate
+  url: /Hold-to-Activate.html
+- title: Status Bar
+  url: /Status-Bar.html
+- title: Charging Animation
+  url: /Charging-Animation.html
 - title: Widgets
   url: /Widgets.html
 - title: Wellbeing
   url: /Wellbeing.html
 - title: Backup and Data
   url: /Backup-and-Data.html
+- title: Settings JSON
+  url: /Settings-JSON.html
+- title: Logs
+  url: /Logs.html
+- title: Changelogs
+  url: /Changelogs.html
 - title: Security
   url: /Security.html
 - title: Accessibility and Permissions

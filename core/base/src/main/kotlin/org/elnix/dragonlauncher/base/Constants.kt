@@ -133,6 +133,46 @@ object Constants {
 		const val WEBLATE_LINK: String = "https://hosted.weblate.org/engage/dragon-launcher/"
 	}
 
+	/**
+	 * Documentation page of every settings tab, opened from the help dialog.
+	 * One constant per [org.elnix.dragonlauncher.base.navigation.NavigationRoute] settings screen.
+	 */
+	object SettingsDocs {
+		private const val BASE = URLs.DOCUMENTATION_LINK
+
+		const val SETTINGS: String = "${BASE}Settings.html"
+		const val APPEARANCE: String = "${BASE}Appearance-and-Theming.html"
+		const val APP_DISPLAY: String = "${BASE}App-Display.html"
+		const val CHARGING_ANIMATION: String = "${BASE}Charging-Animation.html"
+		const val COLORS: String = "${BASE}Colors.html"
+		const val WALLPAPER: String = "${BASE}Wallpaper.html"
+		const val WIDGETS: String = "${BASE}Widgets.html"
+		const val ICONS: String = "${BASE}Icons.html"
+		const val STATUS_BAR: String = "${BASE}Status-Bar.html"
+		const val FONTS: String = "${BASE}Fonts.html"
+		const val THEMES: String = "${BASE}Themes.html"
+		const val ANGLE_LINE: String = "${BASE}Angle-Line.html"
+		const val HOLD_TO_ACTIVATE: String = "${BASE}Hold-to-Activate.html"
+		const val MAIN_SCREEN_LAYERS: String = "${BASE}Main-Screen-Layers.html"
+		const val BEHAVIOR: String = "${BASE}Behavior.html"
+		const val GLOBAL_DRAGGING_MODE: String = "${BASE}Global-Dragging-Mode.html"
+		const val DRAWER: String = "${BASE}App-Drawer.html"
+		const val DRAWER_APPEARANCE: String = "${BASE}Drawer-Appearance.html"
+		const val DRAWER_BEHAVIOR: String = "${BASE}Drawer-Behavior.html"
+		const val DRAWER_ACTIONS: String = "${BASE}Drawer-Actions.html"
+		const val WORKSPACES: String = "${BASE}Workspaces.html"
+		const val WORKSPACE_DETAIL: String = "${BASE}Workspace-Detail.html"
+		const val BACKUP: String = "${BASE}Backup-and-Data.html"
+		const val WELLBEING: String = "${BASE}Wellbeing.html"
+		const val CHANGELOGS: String = "${BASE}Changelogs.html"
+		const val DEBUG: String = "${BASE}Debug-Mode.html"
+		const val LOGS: String = "${BASE}Logs.html"
+		const val SETTINGS_JSON: String = "${BASE}Settings-JSON.html"
+		const val PERMISSIONS: String = "${BASE}Accessibility-and-Permissions.html"
+		const val POINTS_SETTINGS: String = "${BASE}Points-Settings.html"
+		const val NEST_EDITOR: String = "${BASE}Nest-Editor.html"
+	}
+
 	object Settings {
 		const val TOUCH_THRESHOLD_PX: Float = 100f
 		const val COLLIDING_SHAPE_THRESHOLD_PX: Float = 50f

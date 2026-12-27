@@ -65,6 +65,7 @@
     <string name="drawer_tab_text">Here you can customize appearance/behavior of you  app drawer</string>
     <string name="set_default_launcher">Set as default launcher</string>
     <string name="close">Close</string>
+    <string name="learn_more">Learn more</string>
     <string name="dragging_distance_selection">Dragging Distance Selection</string>
     <string name="cancel_zone">Cancel Zone Drag</string>
     <string name="preview_scale_factor">Preview Scale Factor</string>
@@ -1218,4 +1219,11 @@
 	<string name="use_accessibility_instead_of_context">Use accessibility instead of context</string>
 	<string name="use_accessibility_instead_of_context_desc">Expand action panel using accessibility instead of context</string>
 	<string name="auto_raise_dragon_on_system_launcher_desc">Automatically raise Dragon when on the system launcher (requires accessibility)</string>
+    <string name="settings_help">Your hub for every setting in Dragon Launcher. Pick a page to change it, and use its help button to read more.</string>
+    <string name="permissions_help">Grant the optional Android permissions Dragon uses for the features you turn on. Each permission is only requested when needed.</string>
+    <string name="points_settings_help">Edit the points of the current nest: add, move, group and configure the actions they trigger.</string>
+    <string name="nest_editor_help">Edit the current nest: its shapes, cancel zone and default point. Open the more menu for nest-wide editing options.</string>
+    <string name="logs_help">Inspect and share the launcher logs. Enable logging, pick log levels, filter by tag and open or clear the log files.</string>
+    <string name="settings_json_help">Read the raw JSON of your settings. Choose which stores to include, copy it, or export all keys while debugging.</string>
+    <string name="debug_help">Developer tools and system overrides. Everything here is meant for troubleshooting, not for everyday use.</string>
 </resources>

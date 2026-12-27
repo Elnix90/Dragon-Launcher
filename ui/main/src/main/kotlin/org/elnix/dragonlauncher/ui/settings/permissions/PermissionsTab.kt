@@ -24,6 +24,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.SwitchRow
 import io.github.elnix90.shared.ui.dragon.components.ValidateCancelButtons
 import io.github.elnix90.ui.SettingAction
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.permissions.PermissionGroup
@@ -38,7 +39,8 @@ fun PermissionsTab(
 
 	SettingsScaffold(
 		title = stringResource(R.string.permissions),
-		helpText = null,
+		helpText = stringResource(R.string.permissions_help),
+		helpUrl = SettingsDocs.PERMISSIONS,
 		onReset = null,
 		resetText = null
 	) {

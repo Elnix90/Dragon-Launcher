@@ -44,6 +44,7 @@ import io.github.elnix90.shared.ui.dragon.generic.SingleSelectConnectedButtonRow
 import io.github.elnix90.ui.Setting
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.select.AngleObject
 import org.elnix.dragonlauncher.base.model.models.AngleLineObjects
 import org.elnix.dragonlauncher.base.model.models.AngleLineObjects.Angle
@@ -194,6 +195,7 @@ fun AngleLineTab(
 					swipeService.saveAngleLineOrder()
 				},
 				helpText = stringResource(R.string.angle_line_help),
+				helpUrl = SettingsDocs.ANGLE_LINE,
 				resetText = stringResource(R.string.reset_angle_tab),
 				onReset = {
 					swipeService.resetLineObjects()
@@ -352,6 +354,7 @@ fun AngleLineTab(
 					swipeService.saveAngleLineOrder()
 				},
 				helpText = stringResource(R.string.angle_line_help),
+				helpUrl = SettingsDocs.ANGLE_LINE,
 				resetText = stringResource(R.string.reset_angle_tab),
 				onReset = {
 					swipeService.resetLineObjects()

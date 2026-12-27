@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.ui.Setting
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.settings.stores.map.DrawerSettingsStore
@@ -20,6 +21,7 @@ fun DrawerBehaviorTab() {
 	SettingsScaffold(
 		title = stringResource(R.string.drawer_behavior),
 		helpText = stringResource(R.string.drawer_behavior_help),
+		helpUrl = SettingsDocs.DRAWER_BEHAVIOR,
 		resetText = null,
 		onReset = null
 	) {

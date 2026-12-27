@@ -56,6 +56,7 @@ import io.github.elnix90.shared.ui.dragon.text.DialogTitle
 import io.github.elnix90.shared.ui.dragon.text.TextWithDescription
 import io.github.elnix90.ui.Setting
 import org.elnix.dragonlauncher.LOGS_TAG
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.dragonlauncher.base.utils.CopyPasteUtils.createShareableFile
@@ -147,7 +148,8 @@ fun LogsTab(dragonLogViewModel: DragonLogViewModel = activityViewModel()) {
 
 	SettingsScaffold(
 		title = "Logs",
-		helpText = "Logs, need more info?",
+		helpText = stringResource(R.string.logs_help),
+		helpUrl = SettingsDocs.LOGS,
 		onReset = null,
 		resetText = null,
 		specialSettingsTitleContent = {

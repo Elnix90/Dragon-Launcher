@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ui.helpers.settings.RouteItem
@@ -15,6 +16,7 @@ fun AppearanceTab() {
 	SettingsScaffold(
 		title = stringResource(NavigationRoute.Appearance.resId),
 		helpText = stringResource(R.string.appearance_tab_text),
+		helpUrl = SettingsDocs.APPEARANCE,
 		resetText = null,
 		onReset = null
 	) {

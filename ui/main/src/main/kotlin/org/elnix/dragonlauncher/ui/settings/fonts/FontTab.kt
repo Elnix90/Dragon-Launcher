@@ -54,6 +54,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.FONT_PROVIDER
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.fonts.fontNameToFont
 import org.elnix.dragonlauncher.i18n.R
@@ -141,6 +142,7 @@ fun FontTab() {
 	SettingsScaffold(
 		title = stringResource(R.string.font_selector),
 		helpText = stringResource(R.string.font_manage_help),
+		helpUrl = SettingsDocs.FONTS,
 		onReset = null,
 		resetText = null,
 		lazyContent = {

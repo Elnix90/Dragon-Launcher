@@ -49,6 +49,7 @@ import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.elnix.dragonlauncher.BACKUP_TAG
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
 import org.elnix.dragonlauncher.base.utils.DateUtils
 import org.elnix.dragonlauncher.i18n.R
@@ -116,6 +117,7 @@ fun BackupTab(backupViewModel: BackupViewModel = activityViewModel()) {
 			backupViewModel.backupService.saveBackupStores(final)
 		},
 		helpText = ctx.getString(R.string.backup_restore_text),
+		helpUrl = SettingsDocs.BACKUP,
 		resetText = stringResource(R.string.reset_backup_tab),
 		onReset = { backupViewModel.backupService.resetBackupStores() }
 	) {

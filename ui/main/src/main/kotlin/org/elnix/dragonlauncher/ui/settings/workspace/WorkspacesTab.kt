@@ -19,6 +19,7 @@ import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.WorkspaceAction
 import org.elnix.dragonlauncher.base.model.serializables.Workspace
 import org.elnix.dragonlauncher.base.model.serializables.WorkspaceType
@@ -51,6 +52,7 @@ fun WorkspacesTab(drawerViewModel: DrawerViewModel = activityViewModel()) {
 		SettingsScaffold(
 			title = stringResource(R.string.workspaces),
 			helpText = stringResource(R.string.workspace_help),
+			helpUrl = SettingsDocs.WORKSPACES,
 			resetText = stringResource(R.string.reset_workspaces),
 			onReset = { workspaceManager.resetWorkspaces() },
 			bottomContent = {

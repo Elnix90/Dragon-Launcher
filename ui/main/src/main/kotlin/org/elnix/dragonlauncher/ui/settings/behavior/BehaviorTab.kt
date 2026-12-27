@@ -25,6 +25,7 @@ import io.github.elnix90.shared.ui.dragon.generic.ActionSelectorRow
 import io.github.elnix90.ui.Setting
 import io.github.elnix90.ui.SettingAction
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.LockMethod.Device
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.LockMethod.None
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.LockMethod.Pattern
@@ -78,6 +79,7 @@ fun BehaviorTab(
 		SettingsScaffold(
 			title = stringResource(R.string.behavior),
 			helpText = stringResource(R.string.behavior_help),
+			helpUrl = SettingsDocs.BEHAVIOR,
 			resetText = stringResource(R.string.reset_behavior_tab),
 			onReset = {
 				scope.launch {

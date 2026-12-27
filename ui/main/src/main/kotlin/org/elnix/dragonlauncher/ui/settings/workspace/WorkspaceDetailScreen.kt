@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.base.asState
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
 import io.github.elnix90.shared.ui.dragon.generic.SingleSelectConnectedButtonRow
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.select.LocalWorkspaceViewMode
 import org.elnix.dragonlauncher.base.model.enumsui.select.WorkspaceViewMode
 import org.elnix.dragonlauncher.base.model.serializables.Profile
@@ -70,6 +71,7 @@ fun WorkspaceDetailScreen(
 			title = "${stringResource(R.string.workspace)}: ${workspace.id}",
 			scrollableContent = false,
 			helpText = stringResource(R.string.workspace_detail_help),
+			helpUrl = SettingsDocs.WORKSPACE_DETAIL,
 			onReset = { workspaceManager.resetWorkspace(workspaceId) },
 			resetTitle = stringResource(R.string.reset_workspace),
 			resetText = stringResource(R.string.reset_this_workspace_to_default_apps)

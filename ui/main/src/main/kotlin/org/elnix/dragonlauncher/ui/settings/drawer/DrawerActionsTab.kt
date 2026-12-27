@@ -27,6 +27,7 @@ import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.ResetIcon
 import io.github.elnix90.shared.ui.dragon.components.SliderWithLabel
 import kotlinx.coroutines.launch
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.DrawerActions.Companion.notDisabled
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.DrawerActions.Companion.notNone
 import org.elnix.dragonlauncher.base.navigation.NavigationRoute
@@ -59,6 +60,7 @@ fun DrawerActionsTab() {
 	SettingsScaffold(
 		title = stringResource(R.string.drawer_actions),
 		helpText = stringResource(R.string.drawer_actions_help),
+		helpUrl = SettingsDocs.DRAWER_ACTIONS,
 		resetText = null,
 		onReset = null
 	) {

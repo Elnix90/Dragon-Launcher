@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import io.github.elnix90.shared.ui.base.asState
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.models.PointsViewModel
 import org.elnix.dragonlauncher.ui.base.activityViewModel
@@ -29,6 +30,7 @@ fun GlobalDraggingModeSetup(
 	SettingsScaffold(
 		title = stringResource(R.string.global_dragging_mode_setup),
 		helpText = stringResource(R.string.global_dragging_mode_setup_help),
+		helpUrl = SettingsDocs.GLOBAL_DRAGGING_MODE,
 		resetText = stringResource(R.string.global_dragging_mode_setup_reset),
 		onReset = null,
 		scrollableContent = false,

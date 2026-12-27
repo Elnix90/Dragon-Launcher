@@ -7,6 +7,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.loadChangelogs
 import org.elnix.dragonlauncher.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.dragonlauncher.base.utils.VersionsUtils.getVersionCode
@@ -26,6 +27,7 @@ fun ChangelogsScreen() {
 	SettingsScaffold(
 		title = stringResource(R.string.changelogs),
 		helpText = stringResource(R.string.changelogs_help),
+		helpUrl = SettingsDocs.CHANGELOGS,
 		resetText = null,
 		onReset = null,
 		lazyContent = {

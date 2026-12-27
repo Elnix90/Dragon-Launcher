@@ -1,7 +1,9 @@
 package org.elnix.dragonlauncher.ui.helpers.settings
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,8 +27,14 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -34,15 +43,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.elnix90.shared.ui.base.components.AnimatedFab
 import io.github.elnix90.shared.ui.base.components.Spacer
 import io.github.elnix90.shared.ui.base.modifiers.conditional
-import io.github.elnix90.shared.ui.dragon.components.DragonIconButton
-import io.github.elnix90.shared.ui.dragon.components.ResetIcon
+import io.github.elnix90.shared.ui.dragon.components.DragonButton
 import io.github.elnix90.shared.ui.dragon.dialogs.UserValidation
+import io.github.elnix90.shared.ui.dragon.text.DialogDescription
+import io.github.elnix90.shared.ui.dragon.text.DialogTitle
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ui.components.burger.MoreOptions
 import org.elnix.dragonlauncher.ui.compositionslocals.LocalNavigator
@@ -50,7 +64,8 @@ import org.elnix.dragonlauncher.ui.compositionslocals.LocalNavigator
 @Composable
 fun SettingsScaffold(
 	title: String,
-	helpText: String?,
+	helpText: String,
+	helpUrl: String,
 	resetTitle: String = stringResource(R.string.reset_default_settings),
 	resetText: String?,
 	onReset: (() -> Unit)?,
@@ -81,6 +96,28 @@ fun SettingsScaffold(
 	// Exit hook: runs whenever this screen leaves composition
 	DisposableEffect(Unit) {
 		onDispose { onExit?.invoke() }
+	}
+
+	@Composable
+	fun ResetIcon() {
+		if (onReset != null) {
+			AnimatedFab(
+				onClick = { showResetDialog = true },
+				icon = R.drawable.reset,
+				minSize = 50.dp,
+				containerColor = MaterialTheme.colorScheme.secondary
+			)
+		}
+	}
+
+	@Composable
+	fun HelpIcon() {
+		AnimatedFab(
+			onClick = { showHelpDialog = true },
+			icon = R.drawable.help,
+			minSize = 50.dp,
+			containerColor = MaterialTheme.colorScheme.tertiary
+		)
 	}
 
 	BoxWithConstraints {
@@ -120,18 +157,8 @@ fun SettingsScaffold(
 							onBack = navigator::onBack
 						) {
 							specialSettingsTitleContent?.invoke()
-
-							if (onReset != null) {
-								ResetIcon { showResetDialog = true }
-							}
-
-							if (helpText != null) {
-								DragonIconButton(
-									onClick = { showHelpDialog = true },
-									icon = R.drawable.help,
-									contentDescription = R.string.help
-								)
-							}
+							ResetIcon()
+							HelpIcon()
 						}
 					}
 				}
@@ -201,17 +228,8 @@ fun SettingsScaffold(
 						modifier = Modifier.fillMaxWidth(0.2f),
 						onBack = navigator::onBack,
 						resetAndHelp = {
-							if (onReset != null) {
-								ResetIcon { showResetDialog = true }
-							}
-
-							if (helpText != null) {
-								DragonIconButton(
-									onClick = { showHelpDialog = true },
-									icon = R.drawable.help,
-									contentDescription = R.string.help
-								)
-							}
+							ResetIcon()
+							HelpIcon()
 						},
 						specialContent = {
 							specialSettingsTitleContent?.invoke()
@@ -255,16 +273,12 @@ fun SettingsScaffold(
 	}
 
 	if (showHelpDialog) {
-		UserValidation(
+		SettingsHelpDialog(
 			title = "$title ${stringResource(R.string.help)}",
-			message = helpText,
-			validateText = stringResource(R.string.close),
-			titleIcon = R.drawable.help,
-			titleColor = MaterialTheme.colorScheme.onSurfaceVariant,
-			titleBgColor = MaterialTheme.colorScheme.surfaceVariant
-		) {
-			showHelpDialog = false
-		}
+			description = helpText,
+			learnMoreUrl = helpUrl,
+			onDismiss = { showHelpDialog = false }
+		)
 	}
 	if (showResetDialog && resetText != null && onReset != null) {
 		UserValidation(
@@ -276,4 +290,77 @@ fun SettingsScaffold(
 			showResetDialog = false
 		}
 	}
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun SettingsHelpDialog(
+	title: String,
+	description: String,
+	learnMoreUrl: String,
+	onDismiss: () -> Unit
+) {
+	val uriHandler = LocalUriHandler.current
+
+	AlertDialog(
+		onDismissRequest = onDismiss,
+		confirmButton = {
+			DragonButton(
+				onClick = {
+					uriHandler.openUri(learnMoreUrl)
+					onDismiss()
+				},
+				modifier = Modifier.fillMaxWidth()
+			) {
+				Icon(
+					painter = painterResource(R.drawable.open_in_new),
+					contentDescription = null
+				)
+				Spacer(5.dp)
+				Text(stringResource(R.string.learn_more))
+			}
+		},
+		icon = {
+			Box(
+				contentAlignment = Alignment.Center,
+				modifier =
+					Modifier
+						.size(48.dp)
+						.background(
+							color = Color(0xFF1E7000),
+							shape = MaterialShapes.Pill.toShape()
+						)
+			) {
+				Icon(
+					painter = painterResource(R.drawable.help),
+					contentDescription = null,
+					tint = MaterialTheme.colorScheme.onSurfaceVariant
+				)
+			}
+		},
+		title = {
+			DialogTitle(
+				text = title,
+				modifier =
+					Modifier
+						.fillMaxWidth()
+						.padding(bottom = 4.dp)
+						.clip(MaterialTheme.shapes.large)
+						.background(MaterialTheme.colorScheme.surface)
+						.padding(8.dp)
+			)
+		},
+		text = {
+			DialogDescription(
+				text = description,
+				modifier =
+					Modifier
+						.padding(top = 8.dp)
+						.verticalScroll(rememberScrollState())
+			)
+		},
+		containerColor = MaterialTheme.colorScheme.surface,
+		tonalElevation = 6.dp,
+		shape = MaterialTheme.shapes.large
+	)
 }

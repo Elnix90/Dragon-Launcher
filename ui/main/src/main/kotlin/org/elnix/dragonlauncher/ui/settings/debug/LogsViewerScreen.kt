@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import io.github.elnix90.shared.ui.base.components.AnimatedFab
+import org.elnix.dragonlauncher.base.Constants.SettingsDocs
 import org.elnix.dragonlauncher.base.utils.CopyPasteUtils.copyToClipboard
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.showToast
@@ -38,6 +39,7 @@ fun LogsViewerScreen(
 	SettingsScaffold(
 		title = filename,
 		helpText = "Viewing logs from the log file: $filename\n - ${lines.size} total lines\n - ${logs.length} total chars",
+		helpUrl = SettingsDocs.LOGS,
 		onReset = null,
 		resetText = null,
 		scrollableContent = false,
