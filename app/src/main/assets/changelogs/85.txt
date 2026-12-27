@@ -1,0 +1,7 @@
+4.7.6 (Têtard)
+2026-12-27
+[IMPROVED]
+* Some optimization (I tried)
+* Ui refinements
+[NEW]
+* Almost complete documentation for each settings page
