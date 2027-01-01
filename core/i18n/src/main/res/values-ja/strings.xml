@@ -1182,4 +1182,13 @@
     <string name="import_settings_desc">ファイルからインポート</string>
     <string name="export_settings_desc">ファイルへエクスポート</string>
     <string name="pinned_shortcut_added">ネストの中心に追加されました</string>
+    <string name="learn_more">詳しく知る（英語）</string>
+    <string name="reset_nest">ネストをデフォルトにリセットする</string>
+    <string name="settings_help">Dragon Launcherの設定画面です。変更したい項目を選び、ヘルプボタンで詳細を確認することができます。</string>
+    <string name="permissions_help">特定の機能のため、Dragon Launcherに任意で権限を付与することができます。すべての権限は必要なときにのみ要求されます。</string>
+    <string name="points_settings_help">ネスト上のポイントを編集します。追加、移動、実行時の挙動の変更などが可能です。</string>
+    <string name="nest_editor_help">ネスト自体を編集します。形、キャンセルゾーン、デフォルトのポイントの変更が可能です。ネスト全体を対象とした設定を表示するには、詳細メニューを開いてください。</string>
+    <string name="logs_help">ランチャーのログを確認・共有します。記録の有効化、ログレベルの選択、タグによるフィルタリングのほか、ログの表示や消去が可能です。</string>
+    <string name="settings_json_help">設定で保存されるJSONデータを確認できます。主に、デバッグのために含めるデータの選択、コピーやエクスポートが可能です。</string>
+    <string name="debug_help">開発者ツールおよびシステムのオーバーライド項目で、すべてトラブルシューティングを目的としたものであり、日常的な使用を想定したものではありません。</string>
 </resources>
