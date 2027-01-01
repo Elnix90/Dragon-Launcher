@@ -122,7 +122,7 @@ fun DebugTab(
 			DragonButton(
 				onClick = {
 					scope.launch {
-						PrivateSettingsStore.lastSeenVersionCodeWhatsNew.set(ctx, 1)
+						PrivateSettingsStore.lastSeenVersionCodeWhatsNew.set(1)
 					}
 				}
 			) {
@@ -140,8 +140,8 @@ fun DebugTab(
 			DragonButton(
 				onClick = {
 					scope.launch {
-						PrivateSettingsStore.lastSeenVersionCodeGoogleLockdownWarning.set(ctx, 0)
-						DebugSettingsStore.showGoogleLockDownWarning.reset(ctx)
+						PrivateSettingsStore.lastSeenVersionCodeGoogleLockdownWarning.set(0)
+						DebugSettingsStore.showGoogleLockDownWarning.reset()
 					}
 					GoogleWarningManager.updateWarningDialog(true)
 				}
@@ -245,7 +245,7 @@ fun DebugTab(
 
 			fun setSystemPackage() {
 				scope.launch {
-					DebugSettingsStore.systemLauncherPackageName.set(ctx, customSystemPackage)
+					DebugSettingsStore.systemLauncherPackageName.set(customSystemPackage)
 				}
 				animatedIcon.setSuccess()
 			}
@@ -257,7 +257,7 @@ fun DebugTab(
 			DragonButton(
 				onClick = {
 					scope.launch {
-						DebugSettingsStore.systemLauncherPackageName.set(ctx, systemLauncherPackageName)
+						DebugSettingsStore.systemLauncherPackageName.set(systemLauncherPackageName)
 					}
 				},
 				enabled = setButtonEnabled
@@ -447,7 +447,7 @@ fun DebugTab(
 			ExpandableSection(storeResetSectionState) {
 				AllStores.forEach { store ->
 					DragonButton(
-						onClick = { scope.launch { store.resetAll(ctx) } },
+						onClick = { scope.launch { store.resetAll() } },
 						isCancel = true
 					) {
 						Text("Reset ${store.name}")

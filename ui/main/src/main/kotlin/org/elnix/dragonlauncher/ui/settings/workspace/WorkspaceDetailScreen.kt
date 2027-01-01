@@ -17,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.shared.ui.base.asState
@@ -47,7 +46,6 @@ fun WorkspaceDetailScreen(
 	drawerViewModel: DrawerViewModel = activityViewModel(),
 	profilesViewModel: ProfilesViewModel = activityViewModel()
 ) {
-	val ctx = LocalContext.current
 	val workspaceManager = drawerViewModel.workspaceManager
 	val workspaces by workspaceManager.workspaces.asState()
 	val workspace = workspaces.first { it.id == workspaceId }
@@ -59,7 +57,7 @@ fun WorkspaceDetailScreen(
 		drawerViewModel.clearSearchQuery()
 
 		// This way, the remove from workspace and add to workspace will work, otherwise they add and remove apps to the real last workspace used
-		DrawerSettingsStore.lastWorkspaceUsed.set(ctx, workspaceId)
+		DrawerSettingsStore.lastWorkspaceUsed.set(workspaceId)
 	}
 
 	val apps by drawerViewModel

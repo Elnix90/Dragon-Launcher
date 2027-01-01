@@ -13,7 +13,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.util.fastCoerceAtMost
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.elnix90.shared.base.SettingFlow
 import jakarta.inject.Inject
@@ -73,15 +72,15 @@ class PointsSettingsViewModel
 		val selectedPointTempOffset: SnapshotStateMap<Int, TempPos> = mutableStateMapOf()
 
 		/** Current value of the [UiSettingsStore.snapPoints] setting. */
-		val snapPoints = UiSettingsStore.snapPoints.stateFlow(application, viewModelScope)
-		private val snapPointsToShapes = UiSettingsStore.snapPointsToShapes.stateFlow(application, viewModelScope)
-		private val allowFreePoints = UiSettingsStore.allowFreePoints.stateFlow(application, viewModelScope)
-		private val multiSelectPoints = UiSettingsStore.multiSelectPoints.stateFlow(application, viewModelScope)
+		val snapPoints = UiSettingsStore.snapPoints.stateFlow()
+		private val snapPointsToShapes = UiSettingsStore.snapPointsToShapes.stateFlow()
+		private val allowFreePoints = UiSettingsStore.allowFreePoints.stateFlow()
+		private val multiSelectPoints = UiSettingsStore.multiSelectPoints.stateFlow()
 
 		/** Current value of the [UiSettingsStore.snapPointsAngle] setting. */
-		val snapPointsAngle = UiSettingsStore.snapPointsAngle.stateFlow(application, viewModelScope)
-		private val snapPointAngleThreshold = UiSettingsStore.snapPointAngleThreshold.stateFlow(application, viewModelScope)
-		private val snapPointAngleLinesStartAngle = UiSettingsStore.snapPointAngleLinesStartAngle.stateFlow(application, viewModelScope)
+		val snapPointsAngle = UiSettingsStore.snapPointsAngle.stateFlow()
+		private val snapPointAngleThreshold = UiSettingsStore.snapPointAngleThreshold.stateFlow()
+		private val snapPointAngleLinesStartAngle = UiSettingsStore.snapPointAngleLinesStartAngle.stateFlow()
 
 		/**
 		 * Snaps an angle (in degrees) onto the angle-snapping lines defined by

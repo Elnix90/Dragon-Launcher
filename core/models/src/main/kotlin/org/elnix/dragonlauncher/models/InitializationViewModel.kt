@@ -59,7 +59,7 @@ class InitializationViewModel
 			viewModelScope.launch {
 				pointsService.set(points, nests)
 				pointsService.persist()
-				PrivateSettingsStore.hasInitialized.set(application, true)
+				PrivateSettingsStore.hasInitialized.set(true)
 			}
 		}
 

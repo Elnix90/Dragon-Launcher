@@ -1,7 +1,7 @@
 package org.elnix.dragonlauncher.logs
 
 import android.content.Context
-import io.github.elnix90.core.objects.BooleanSettingObject
+import io.github.elnix90.core.settings.Setting
 import io.github.elnix90.logging.FileLoggingTree
 import io.github.elnix90.logging.LogAlert
 import io.github.elnix90.logging.logE
@@ -42,7 +42,7 @@ internal class LogsServiceIml(
 	private val _alertFlow = MutableStateFlow<LogAlert?>(null)
 	override val alertFlow: StateFlow<LogAlert?> = _alertFlow
 
-	private val enableLogging: BooleanSettingObject = DebugSettingsStore.enableLogging
+	private val enableLogging: Setting<Boolean> = DebugSettingsStore.enableLogging
 	private val maxRecentLogs = 50
 
 	init {
@@ -52,19 +52,19 @@ internal class LogsServiceIml(
 			updateLoggingState()
 
 			launch {
-				DebugSettingsStore.snackBarLogLevel.flow(ctx).collect {
+				DebugSettingsStore.snackBarLogLevel.flow().collect {
 					fileTree?.snackBarLogLevel = it
 				}
 			}
 
 			launch {
-				DebugSettingsStore.filesLogLevel.flow(ctx).collect {
+				DebugSettingsStore.filesLogLevel.flow().collect {
 					fileTree?.filesLogsLevel = it
 				}
 			}
 
 			launch {
-				DebugSettingsStore.filterTag.flow(ctx).collect {
+				DebugSettingsStore.filterTag.flow().collect {
 					fileTree?.filterTag = it
 				}
 			}
@@ -82,11 +82,11 @@ internal class LogsServiceIml(
 
 	override fun updateEnableLogging(enable: Boolean) {
 		scope.launch {
-			if (enableLogging.get(ctx) == enable) {
+			if (enableLogging.get() == enable) {
 				return@launch
 			}
 
-			DebugSettingsStore.enableLogging.set(ctx, enable)
+			DebugSettingsStore.enableLogging.set(enable)
 			updateLoggingState()
 		}
 	}
@@ -94,7 +94,7 @@ internal class LogsServiceIml(
 	private suspend fun updateLoggingState() {
 		val tree = fileTree ?: return
 		val plantedTrees = Timber.forest()
-		if (enableLogging.get(ctx)) {
+		if (enableLogging.get()) {
 			if (tree !in plantedTrees) {
 				Timber.plant(tree)
 			}

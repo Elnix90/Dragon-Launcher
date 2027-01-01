@@ -516,7 +516,7 @@ internal class PointsServiceImpl(
 		scope.launch {
 			val errors = mutableListOf<DecodeError>()
 
-			val pointsJsonString = PointsSettingsStore.jsonSetting.get(ctx)
+			val pointsJsonString = PointsSettingsStore.jsonSetting.get()
 			try {
 				val decodedPoints = PointsJson.decodeAndThrow<Set<Point>>(pointsJsonString)
 				if (decodedPoints != null) {
@@ -531,7 +531,7 @@ internal class PointsServiceImpl(
 				)
 			}
 
-			val nestsJsonString = NestsSettingsStore.jsonSetting.get(ctx)
+			val nestsJsonString = NestsSettingsStore.jsonSetting.get()
 			try {
 				val decodedNests = NestsJson.decodeAndThrow<Set<Nest>>(nestsJsonString)
 				if (decodedNests != null) {
@@ -546,7 +546,7 @@ internal class PointsServiceImpl(
 				)
 			}
 
-			val defaultPointJsonString = DefaultPointSettingsStore.jsonSetting.get(ctx)
+			val defaultPointJsonString = DefaultPointSettingsStore.jsonSetting.get()
 			try {
 				val decodedDefaultPoint = DefaultPointJson.decodeAndThrow<Point>(defaultPointJsonString)
 				if (decodedDefaultPoint != null) {
@@ -561,7 +561,7 @@ internal class PointsServiceImpl(
 				)
 			}
 
-			val defaultNestJsonString = DefaultNestSettingsStore.jsonSetting.get(ctx)
+			val defaultNestJsonString = DefaultNestSettingsStore.jsonSetting.get()
 			try {
 				val decodedDefaultNest = DefaultNestJson.decodeAndThrow<Nest>(defaultNestJsonString)
 				if (decodedDefaultNest != null) {
@@ -576,7 +576,7 @@ internal class PointsServiceImpl(
 				)
 			}
 
-			val defaultShapeJsonString = DefaultShapeSettingsStore.jsonSetting.get(ctx)
+			val defaultShapeJsonString = DefaultShapeSettingsStore.jsonSetting.get()
 			try {
 				val decodedDefaultShape = DefaultShapeJson.decodeAndThrow<IntersectionShape>(defaultShapeJsonString)
 				if (decodedDefaultShape != null) {
@@ -609,26 +609,26 @@ internal class PointsServiceImpl(
 			scope.launch {
 				launch {
 					val encodedPoints = PointsJson.encode<Set<Point>>(_points.value.values.toSet())
-					PointsSettingsStore.jsonSetting.set(ctx, encodedPoints)
+					PointsSettingsStore.jsonSetting.set(encodedPoints)
 				}
 
 				launch {
 					val encodedNests = NestsJson.encode<Set<Nest>>(_nests.value.values.toSet())
-					NestsSettingsStore.jsonSetting.set(ctx, encodedNests)
+					NestsSettingsStore.jsonSetting.set(encodedNests)
 				}
 				launch {
 					val encodedDefaultPoint = DefaultPointJson.encode(defaultPoint.value)
-					DefaultPointSettingsStore.jsonSetting.set(ctx, encodedDefaultPoint)
+					DefaultPointSettingsStore.jsonSetting.set(encodedDefaultPoint)
 				}
 
 				launch {
 					val encodedDefaultNest = DefaultNestJson.encode(defaultNest.value)
-					DefaultNestSettingsStore.jsonSetting.set(ctx, encodedDefaultNest)
+					DefaultNestSettingsStore.jsonSetting.set(encodedDefaultNest)
 				}
 
 				launch {
 					val encodedDefaultShape = DefaultShapeJson.encode(defaultIntersectionShape.value)
-					DefaultShapeSettingsStore.jsonSetting.set(ctx, encodedDefaultShape)
+					DefaultShapeSettingsStore.jsonSetting.set(encodedDefaultShape)
 				}
 			}
 		}

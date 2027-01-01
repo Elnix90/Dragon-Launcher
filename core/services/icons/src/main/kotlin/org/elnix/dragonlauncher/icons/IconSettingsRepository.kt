@@ -1,15 +1,12 @@
 package org.elnix.dragonlauncher.icons
 
-import android.content.Context
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import org.elnix.dragonlauncher.base.model.models.IconSettings
 import org.elnix.dragonlauncher.settings.stores.map.IconsSettingsStore
 
-class IconSettingsRepository(
-	ctx: Context
-) {
+class IconSettingsRepository internal constructor() {
 	val defaultSettings =
 		IconSettings(
 			foregroundScale = IconsSettingsStore.foregroundScale.default,
@@ -17,19 +14,19 @@ class IconSettingsRepository(
 			onlyScaleIconPacks = IconsSettingsStore.onlyScaleIconPacks.default
 		)
 
-	private val selectedIconPack: Flow<String> = IconsSettingsStore.selectedIconPack.flow(ctx)
-	private val useIconTint: Flow<Boolean> = IconsSettingsStore.useIconTint.flow(ctx)
-	private val iconTint: Flow<Color> = IconsSettingsStore.iconsTint.flow(ctx)
-	private val onlyTintIconPack: Flow<Boolean> = IconsSettingsStore.onlyTintIconPack.flow(ctx)
-	private val themedIcons: Flow<Boolean> = IconsSettingsStore.themedIcons.flow(ctx)
+	private val selectedIconPack: Flow<String> = IconsSettingsStore.selectedIconPack.flow()
+	private val useIconTint: Flow<Boolean> = IconsSettingsStore.useIconTint.flow()
+	private val iconTint: Flow<Color> = IconsSettingsStore.iconsTint.flow()
+	private val onlyTintIconPack: Flow<Boolean> = IconsSettingsStore.onlyTintIconPack.flow()
+	private val themedIcons: Flow<Boolean> = IconsSettingsStore.themedIcons.flow()
 
-	private val renderForeground: Flow<Boolean> = IconsSettingsStore.renderForeground.flow(ctx)
-	private val renderBackground: Flow<Boolean> = IconsSettingsStore.renderBackground.flow(ctx)
-	private val foregroundScale: Flow<Float> = IconsSettingsStore.foregroundScale.flow(ctx)
-	private val backgroundScale: Flow<Float> = IconsSettingsStore.backgroundScale.flow(ctx)
-	private val onlyScaleIconPacks: Flow<Boolean> = IconsSettingsStore.onlyScaleIconPacks.flow(ctx)
-	private val forceThemed: Flow<Boolean> = IconsSettingsStore.forceThemed.flow(ctx)
-	private val adaptify: Flow<Boolean> = IconsSettingsStore.adaptify.flow(ctx)
+	private val renderForeground: Flow<Boolean> = IconsSettingsStore.renderForeground.flow()
+	private val renderBackground: Flow<Boolean> = IconsSettingsStore.renderBackground.flow()
+	private val foregroundScale: Flow<Float> = IconsSettingsStore.foregroundScale.flow()
+	private val backgroundScale: Flow<Float> = IconsSettingsStore.backgroundScale.flow()
+	private val onlyScaleIconPacks: Flow<Boolean> = IconsSettingsStore.onlyScaleIconPacks.flow()
+	private val forceThemed: Flow<Boolean> = IconsSettingsStore.forceThemed.flow()
+	private val adaptify: Flow<Boolean> = IconsSettingsStore.adaptify.flow()
 
 	private val tintFlow: Flow<Color?> =
 		combine(useIconTint, iconTint) { use, tint ->

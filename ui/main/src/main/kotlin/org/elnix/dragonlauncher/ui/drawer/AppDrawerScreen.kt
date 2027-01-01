@@ -170,7 +170,7 @@ fun AppDrawerScreen(
 	LaunchedEffect(pagerState.currentPage) {
 		val newWorkspace = if (activeWorkspaces.size > pagerState.currentPage) activeWorkspaces[pagerState.currentPage] else null
 		val targetId = newWorkspace?.id ?: activeWorkspaces.firstOrNull()?.id
-		DrawerSettingsStore.lastWorkspaceUsed.set(ctx, targetId)
+		DrawerSettingsStore.lastWorkspaceUsed.set(targetId)
 	}
 
 	fun closeKeyboard() {

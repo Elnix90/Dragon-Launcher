@@ -114,7 +114,7 @@ class IconService internal constructor(
 
 	private val defaultPoint: SettingFlow<Point> = pointService.defaultPoint
 
-	private val iconSize = DrawerSettingsStore.iconSize.flow(ctx)
+	private val iconSize = DrawerSettingsStore.iconSize.flow()
 
 	private val iconProviders: MutableStateFlow<List<IconProvider>> = MutableStateFlow(listOf())
 

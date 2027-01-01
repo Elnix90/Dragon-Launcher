@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -115,7 +114,6 @@ fun HoldToActivateTab(
 	viewModel: HoldToActivateTabViewModel,
 	swipeViewModel: SwipeViewModel = activityViewModel()
 ) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	val swipeService = swipeViewModel.swipeService
@@ -149,7 +147,7 @@ fun HoldToActivateTab(
 				resetText = stringResource(R.string.reset_hold_tab),
 				onReset = {
 					scope.launch {
-						HoldToActivateArcSettingsStore.resetAll(ctx)
+						HoldToActivateArcSettingsStore.resetAll()
 						swipeService.resetHoldObject()
 					}
 				},
@@ -297,7 +295,7 @@ fun HoldToActivateTab(
 				resetText = stringResource(R.string.reset_hold_tab),
 				onReset = {
 					scope.launch {
-						HoldToActivateArcSettingsStore.resetAll(ctx)
+						HoldToActivateArcSettingsStore.resetAll()
 						swipeService.resetHoldObject()
 					}
 				}
@@ -452,7 +450,6 @@ private fun EditBlock(
 	longCLickSettingsDuration: Int,
 	onEditHoltElements: () -> Unit
 ) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	EditCustomObjectBlock(
@@ -481,7 +478,7 @@ private fun EditBlock(
 						 * The number of rotations to achieve the same speed in both sides of the shape when playing (works best with circle)
 						 */
 						val magicNumber = 1000f / longCLickSettingsDuration
-						HoldToActivateArcSettingsStore.rotationsPerSecond.set(ctx, magicNumber)
+						HoldToActivateArcSettingsStore.rotationsPerSecond.set(magicNumber)
 					}
 				}
 			) {
@@ -524,7 +521,6 @@ private fun PresetRow(
 	pulsingRadius: Float,
 	pulsingDuration: Int
 ) {
-	val ctx = LocalContext.current
 	val extraColors = LocalExtraColors.current
 
 	val scope = rememberCoroutineScope()
@@ -620,17 +616,14 @@ private fun PresetRow(
 		set = { preset ->
 			scope.launch {
 				swipeService.holdObject.value = preset.customObject
-				HoldToActivateArcSettingsStore.holdDelayBeforeStartingLongClickSettings.set(
-					ctx,
-					preset.holdDelayBeforeStartingLongClickSettings
-				)
-				HoldToActivateArcSettingsStore.longCLickSettingsDuration.set(ctx, preset.longCLickSettingsDuration)
-				HoldToActivateArcSettingsStore.holdToActivateSettingsTolerance.set(ctx, preset.holdToActivateSettingsTolerance)
-				HoldToActivateArcSettingsStore.showToleranceOnMainScreen.set(ctx, preset.showToleranceOnMainScreen)
-				HoldToActivateArcSettingsStore.rotationsPerSecond.set(ctx, preset.rotationsPerSecond)
-				HoldToActivateArcSettingsStore.holdRgbLoading.set(ctx, preset.holdRgbLoading)
-				HoldToActivateArcSettingsStore.pulsingRadius.set(ctx, preset.pulsingRadius)
-				HoldToActivateArcSettingsStore.pulsingRDuration.set(ctx, preset.pulsingDuration)
+				HoldToActivateArcSettingsStore.holdDelayBeforeStartingLongClickSettings.set(preset.holdDelayBeforeStartingLongClickSettings)
+				HoldToActivateArcSettingsStore.longCLickSettingsDuration.set(preset.longCLickSettingsDuration)
+				HoldToActivateArcSettingsStore.holdToActivateSettingsTolerance.set(preset.holdToActivateSettingsTolerance)
+				HoldToActivateArcSettingsStore.showToleranceOnMainScreen.set(preset.showToleranceOnMainScreen)
+				HoldToActivateArcSettingsStore.rotationsPerSecond.set(preset.rotationsPerSecond)
+				HoldToActivateArcSettingsStore.holdRgbLoading.set(preset.holdRgbLoading)
+				HoldToActivateArcSettingsStore.pulsingRadius.set(preset.pulsingRadius)
+				HoldToActivateArcSettingsStore.pulsingRDuration.set(preset.pulsingDuration)
 			}
 		}
 	)

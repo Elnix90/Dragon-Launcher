@@ -2,7 +2,6 @@ package org.elnix.dragonlauncher.ui.settings.drawer
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
@@ -17,7 +16,6 @@ import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 @SettingScreen(NavigationRoute.DrawerSettings::class)
 @Composable
 fun DrawerTab() {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	SettingsScaffold(
@@ -27,7 +25,7 @@ fun DrawerTab() {
 		resetText = stringResource(R.string.reset_drawer),
 		onReset = {
 			scope.launch {
-				DrawerSettingsStore.resetAll(ctx)
+				DrawerSettingsStore.resetAll()
 			}
 		}
 	) {

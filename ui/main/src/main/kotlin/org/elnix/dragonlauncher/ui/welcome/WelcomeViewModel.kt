@@ -43,7 +43,7 @@ class WelcomeViewModel
 
 		fun setAsSeen() {
 			viewModelScope.launch {
-				PrivateSettingsStore.hasSeenWelcomeScreen.set(application, true)
+				PrivateSettingsStore.hasSeenWelcomeScreen.set(true)
 
 				// Do not reset the pager state instantly because otherwise the animation would be ugly
 				delay(3.seconds)

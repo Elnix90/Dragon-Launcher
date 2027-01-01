@@ -80,7 +80,7 @@ fun IconsTab(
 		resetText = stringResource(R.string.reset_icon_packs_tab),
 		onReset = {
 			scope.launch {
-				IconsSettingsStore.resetAll(ctx)
+				IconsSettingsStore.resetAll()
 			}
 		},
 		topContent = {
@@ -171,7 +171,7 @@ fun IconsTab(
 					description = pack.packageName,
 					onClick = {
 						scope.launch {
-							IconsSettingsStore.selectedIconPack.set(ctx, pack.packageName)
+							IconsSettingsStore.selectedIconPack.set(pack.packageName)
 						}
 					}
 				) {
@@ -194,7 +194,7 @@ fun IconsTab(
 				description = stringResource(R.string.use_original_app_icon),
 				onClick = {
 					scope.launch {
-						IconsSettingsStore.selectedIconPack.reset(ctx)
+						IconsSettingsStore.selectedIconPack.reset()
 					}
 				}
 			) {

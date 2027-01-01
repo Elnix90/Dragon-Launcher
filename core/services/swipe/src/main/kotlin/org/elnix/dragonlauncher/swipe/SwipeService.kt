@@ -252,11 +252,11 @@ internal class SwipeServiceImpl(
 		pointsService.deselectAll()
 	}
 
-	private val doubleClickAction = BehaviorSettingsStore.doubleClickAction.stateFlow(ctx, scope)
-	private val leftPadding = BehaviorSettingsStore.leftPadding.stateFlow(ctx, scope)
-	private val rightPadding = BehaviorSettingsStore.rightPadding.stateFlow(ctx, scope)
-	private val topPadding = BehaviorSettingsStore.topPadding.stateFlow(ctx, scope)
-	private val bottomPadding = BehaviorSettingsStore.bottomPadding.stateFlow(ctx, scope)
+	private val doubleClickAction = BehaviorSettingsStore.doubleClickAction.stateFlow()
+	private val leftPadding = BehaviorSettingsStore.leftPadding.stateFlow()
+	private val rightPadding = BehaviorSettingsStore.rightPadding.stateFlow()
+	private val topPadding = BehaviorSettingsStore.topPadding.stateFlow()
+	private val bottomPadding = BehaviorSettingsStore.bottomPadding.stateFlow()
 
 	override suspend fun PointerInputScope.mainDragGesture() {
 		awaitPointerEventScope {
@@ -438,10 +438,10 @@ internal class SwipeServiceImpl(
 	}
 
 	private val useAccessibilityInsteadOfContextToExpandActionPanel =
-		DebugSettingsStore.useAccessibilityInsteadOfContextToExpandActionPanel.stateFlow(ctx, scope)
+		DebugSettingsStore.useAccessibilityInsteadOfContextToExpandActionPanel.stateFlow()
 
 	private val openRootNestEachTime =
-		BehaviorSettingsStore.openRootNestEachTime.stateFlow(ctx, scope)
+		BehaviorSettingsStore.openRootNestEachTime.stateFlow()
 
 	override val showShizukuCommandPrompter: SettingFlow<Action.RunAdbCommand?> = SettingFlow(null)
 
@@ -537,7 +537,7 @@ internal class SwipeServiceImpl(
 				val workspaceId = action.workspaceId
 				if (workspaceId != null) {
 					scope.launch {
-						DrawerSettingsStore.lastWorkspaceUsed.set(ctx, workspaceId)
+						DrawerSettingsStore.lastWorkspaceUsed.set(workspaceId)
 					}
 				}
 				_navigatorChannel.trySend(NavigationRoute.Drawer)
@@ -684,15 +684,15 @@ internal class SwipeServiceImpl(
 	private val _holdProgress: Animatable<Float, AnimationVector1D> = Animatable(0f)
 	override val holdProgress: State<Float> = _holdProgress.asState()
 
-	override val longCLickSettingsDuration: StateFlow<Int> = HoldToActivateArcSettingsStore.longCLickSettingsDuration.stateFlow(ctx, scope)
-	override val holdToActivateSettingsTolerance: StateFlow<Dp> = HoldToActivateArcSettingsStore.holdToActivateSettingsTolerance.stateFlow(ctx, scope)
+	override val longCLickSettingsDuration: StateFlow<Int> = HoldToActivateArcSettingsStore.longCLickSettingsDuration.stateFlow()
+	override val holdToActivateSettingsTolerance: StateFlow<Dp> = HoldToActivateArcSettingsStore.holdToActivateSettingsTolerance.stateFlow()
 	override val holdDelayBeforeStartingLongClickSettings: StateFlow<Int> =
-		HoldToActivateArcSettingsStore.holdDelayBeforeStartingLongClickSettings.stateFlow(ctx, scope)
-	override val rotationsPerSecond: StateFlow<Float> = HoldToActivateArcSettingsStore.rotationsPerSecond.stateFlow(ctx, scope)
-	override val holdRgbLoading: StateFlow<Boolean> = HoldToActivateArcSettingsStore.holdRgbLoading.stateFlow(ctx, scope)
-	override val showToleranceOnMainScreen: StateFlow<Boolean> = HoldToActivateArcSettingsStore.showToleranceOnMainScreen.stateFlow(ctx, scope)
-	override val pulsingRadius: StateFlow<Float> = HoldToActivateArcSettingsStore.pulsingRadius.stateFlow(ctx, scope)
-	override val pulsingDuration: StateFlow<Int> = HoldToActivateArcSettingsStore.pulsingRDuration.stateFlow(ctx, scope)
+		HoldToActivateArcSettingsStore.holdDelayBeforeStartingLongClickSettings.stateFlow()
+	override val rotationsPerSecond: StateFlow<Float> = HoldToActivateArcSettingsStore.rotationsPerSecond.stateFlow()
+	override val holdRgbLoading: StateFlow<Boolean> = HoldToActivateArcSettingsStore.holdRgbLoading.stateFlow()
+	override val showToleranceOnMainScreen: StateFlow<Boolean> = HoldToActivateArcSettingsStore.showToleranceOnMainScreen.stateFlow()
+	override val pulsingRadius: StateFlow<Float> = HoldToActivateArcSettingsStore.pulsingRadius.stateFlow()
+	override val pulsingDuration: StateFlow<Int> = HoldToActivateArcSettingsStore.pulsingRDuration.stateFlow()
 
 	override fun loadAllFromDisk() {
 		loadMainScreenLayers()
@@ -705,16 +705,16 @@ internal class SwipeServiceImpl(
 
 	private fun loadAngleLineObjects() {
 		scope.launch {
-			val lineJsonString = LineObjectSettingStore.jsonSetting.get(ctx)
+			val lineJsonString = LineObjectSettingStore.jsonSetting.get()
 			lineObject.value = loadCustomObject(lineJsonString, defaultLineCustomObject)
 
-			val angleJsonString = AngleObjectSettingStore.jsonSetting.get(ctx)
+			val angleJsonString = AngleObjectSettingStore.jsonSetting.get()
 			angleObject.value = loadCustomObject(angleJsonString, defaultAngleCustomObject)
 
-			val startJsonString = StartObjectSettingStore.jsonSetting.get(ctx)
+			val startJsonString = StartObjectSettingStore.jsonSetting.get()
 			startObject.value = loadCustomObject(startJsonString, defaultStartCustomObject)
 
-			val endJsonString = EndObjectSettingStore.jsonSetting.get(ctx)
+			val endJsonString = EndObjectSettingStore.jsonSetting.get()
 			endObject.value = loadCustomObject(endJsonString, defaultEndCustomObject)
 		}
 	}
@@ -722,38 +722,38 @@ internal class SwipeServiceImpl(
 	override fun saveLineObjects() {
 		scope.launch {
 			val lineJsonString = json.encodeToString(lineObject.value)
-			LineObjectSettingStore.jsonSetting.set(ctx, lineJsonString)
+			LineObjectSettingStore.jsonSetting.set(lineJsonString)
 
 			val angleJsonString = json.encodeToString(angleObject.value)
-			AngleObjectSettingStore.jsonSetting.set(ctx, angleJsonString)
+			AngleObjectSettingStore.jsonSetting.set(angleJsonString)
 
 			val startJsonString = json.encodeToString(startObject.value)
-			StartObjectSettingStore.jsonSetting.set(ctx, startJsonString)
+			StartObjectSettingStore.jsonSetting.set(startJsonString)
 
 			val endJsonString = json.encodeToString(endObject.value)
-			EndObjectSettingStore.jsonSetting.set(ctx, endJsonString)
+			EndObjectSettingStore.jsonSetting.set(endJsonString)
 		}
 	}
 
 	override fun resetLineObjects() {
 		scope.launch {
 			lineObject.value = defaultLineCustomObject
-			LineObjectSettingStore.jsonSetting.reset(ctx)
+			LineObjectSettingStore.jsonSetting.reset()
 
 			angleObject.value = defaultAngleCustomObject
-			AngleObjectSettingStore.jsonSetting.reset(ctx)
+			AngleObjectSettingStore.jsonSetting.reset()
 
 			startObject.value = defaultStartCustomObject
-			StartObjectSettingStore.jsonSetting.reset(ctx)
+			StartObjectSettingStore.jsonSetting.reset()
 
 			endObject.value = defaultEndCustomObject
-			EndObjectSettingStore.jsonSetting.reset(ctx)
+			EndObjectSettingStore.jsonSetting.reset()
 		}
 	}
 
 	private fun loadHoldObject() {
 		scope.launch {
-			val holdJsonString = HoldToActivateObject.jsonSetting.get(ctx)
+			val holdJsonString = HoldToActivateObject.jsonSetting.get()
 			holdObject.value = loadCustomObject(holdJsonString, defaultHoldCustomObject)
 		}
 	}
@@ -761,20 +761,20 @@ internal class SwipeServiceImpl(
 	override fun saveHoldObject() {
 		scope.launch {
 			val holdJsonString = json.encodeToString(holdObject.value)
-			HoldToActivateObject.jsonSetting.set(ctx, holdJsonString)
+			HoldToActivateObject.jsonSetting.set(holdJsonString)
 		}
 	}
 
 	override fun resetHoldObject() {
 		scope.launch {
 			holdObject.value = defaultHoldCustomObject
-			HoldToActivateObject.jsonSetting.reset(ctx)
+			HoldToActivateObject.jsonSetting.reset()
 		}
 	}
 
 	private fun loadAngleLineOrder() {
 		scope.launch {
-			val orderString = AngleLineSettingsStore.angleLineObjectsOrder.get(ctx)
+			val orderString = AngleLineSettingsStore.angleLineObjectsOrder.get()
 
 			lineObjectOrder.value = try {
 				orderString
@@ -791,20 +791,20 @@ internal class SwipeServiceImpl(
 	override fun saveAngleLineOrder() {
 		scope.launch {
 			val orderString = lineObjectOrder.value.joinToString(",")
-			AngleLineSettingsStore.angleLineObjectsOrder.set(ctx, orderString)
+			AngleLineSettingsStore.angleLineObjectsOrder.set(orderString)
 		}
 	}
 
 	override fun resetAngleLineOrder() {
 		scope.launch {
 			lineObjectOrder.value = AngleLineObjects.entries
-			AngleLineSettingsStore.angleLineObjectsOrder.reset(ctx)
+			AngleLineSettingsStore.angleLineObjectsOrder.reset()
 		}
 	}
 
 	private fun loadMainScreenLayers() {
 		scope.launch {
-			val mainScreenLayerString = MainScreenLayersSettingsStore.jsonSetting.getOrNull(ctx)
+			val mainScreenLayerString = MainScreenLayersSettingsStore.jsonSetting.getOrNull()
 			mainScreenLayerOrder.value = mainScreenLayerString
 				?.let { MainScreenLayerJson.decode<List<MainScreenLayer>>(it) }
 				?.takeIf { layers ->
@@ -827,14 +827,14 @@ internal class SwipeServiceImpl(
 	override fun saveMainScreenLayers() {
 		scope.launch {
 			val mainScreenLayersString = MainScreenLayerJson.encode(mainScreenLayerOrder.value)
-			MainScreenLayersSettingsStore.jsonSetting.set(ctx, mainScreenLayersString)
+			MainScreenLayersSettingsStore.jsonSetting.set(mainScreenLayersString)
 		}
 	}
 
 	override fun resetMainScreenLayers() {
 		scope.launch {
 			mainScreenLayerOrder.value = defaultMainScreenLayers
-			MainScreenLayersSettingsStore.jsonSetting.reset(ctx)
+			MainScreenLayersSettingsStore.jsonSetting.reset()
 		}
 	}
 
@@ -852,7 +852,7 @@ internal class SwipeServiceImpl(
 
 	private fun loadHoldMenuEntries() {
 		scope.launch {
-			val holdMenuString = HoldToActivateArcSettingsStore.holdMenuEntriesJson.get(ctx)
+			val holdMenuString = HoldToActivateArcSettingsStore.holdMenuEntriesJson.get()
 			val decoded = HoldMenuEntriesJson.decode<List<NavigationRoute>>(holdMenuString, emptyList())
 			setHoldMenuEntries(decoded)
 		}
@@ -861,20 +861,20 @@ internal class SwipeServiceImpl(
 	override fun saveHoldMenuEntries() {
 		scope.launch {
 			val encoded = HoldMenuEntriesJson.encode<List<NavigationRoute>>(holdMenuEntriesString.value)
-			HoldToActivateArcSettingsStore.holdMenuEntriesJson.set(ctx, encoded)
+			HoldToActivateArcSettingsStore.holdMenuEntriesJson.set(encoded)
 		}
 	}
 
 	override fun resetHoldMenuEntries() {
 		scope.launch {
 			holdMenuEntriesString.value = emptyList()
-			HoldToActivateArcSettingsStore.holdMenuEntriesJson.reset(ctx)
+			HoldToActivateArcSettingsStore.holdMenuEntriesJson.reset()
 		}
 	}
 
 	private fun loadGlobalDraggingMode() {
 		scope.launch {
-			val globalDraggingModeString = BehaviorSettingsStore.globalDraggingMode.get(ctx)
+			val globalDraggingModeString = BehaviorSettingsStore.globalDraggingMode.get()
 			val decoded = GlobalDraggingModeJson.decode<GlobalDraggingMode>(globalDraggingModeString, GlobalDraggingMode.default)
 			globalDraggingMode.value = decoded
 
@@ -887,14 +887,14 @@ internal class SwipeServiceImpl(
 	override fun saveGlobalDraggingMode() {
 		scope.launch {
 			val encoded = GlobalDraggingModeJson.encode(globalDraggingMode.value)
-			BehaviorSettingsStore.globalDraggingMode.set(ctx, encoded)
+			BehaviorSettingsStore.globalDraggingMode.set(encoded)
 		}
 	}
 
 	override fun resetGlobalDraggingMode() {
 		scope.launch {
 			globalDraggingMode.value = GlobalDraggingMode.default
-			BehaviorSettingsStore.globalDraggingMode.reset(ctx)
+			BehaviorSettingsStore.globalDraggingMode.reset()
 		}
 	}
 

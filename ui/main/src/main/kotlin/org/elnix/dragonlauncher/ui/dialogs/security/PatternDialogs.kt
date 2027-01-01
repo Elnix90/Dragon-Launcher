@@ -164,7 +164,6 @@ fun PatternSetup(
 	}
 
 	if (showWarningDialog) {
-		val ctx = LocalContext.current
 		val scope = rememberCoroutineScope()
 
 		UserValidation(
@@ -172,7 +171,7 @@ fun PatternSetup(
 			message = stringResource(R.string.pin_code_warning_desc),
 			doNotRemindMeAgain = {
 				scope.launch {
-					UiSettingsStore.doNotRemindMeAgainPinLockWarning.set(ctx, true)
+					UiSettingsStore.doNotRemindMeAgainPinLockWarning.set(true)
 				}
 			},
 			onDismiss = onDismiss

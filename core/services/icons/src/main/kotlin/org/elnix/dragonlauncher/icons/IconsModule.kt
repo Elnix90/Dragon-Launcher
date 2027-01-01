@@ -19,9 +19,7 @@ import org.elnix.dragonlauncher.points.PointsService
 internal object IconsModule {
 	@Provides
 	@Singleton
-	fun provideIconSettingsRepository(
-		@ApplicationContext ctx: Context
-	): IconSettingsRepository = IconSettingsRepository(ctx)
+	fun provideIconSettingsRepository(): IconSettingsRepository = IconSettingsRepository()
 
 	@Provides
 	@Singleton

@@ -268,7 +268,7 @@ fun AppGrid(
 
 			fun saveOrder() {
 				scope.launch {
-					DrawerSettingsStore.categoryOrder.set(ctx, mutableCategoryNames.map { it.cat })
+					DrawerSettingsStore.categoryOrder.set(mutableCategoryNames.map { it.cat })
 				}
 			}
 

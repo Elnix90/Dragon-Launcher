@@ -23,7 +23,6 @@ dependencies {
 	api(libs.kotlinx.coroutines.core)
 
 	runtimeOnly(libs.kotlinx.coroutines.android)
-	runtimeOnly(libs.androidx.datastore.core)
 
 	implementation(project(":core:i18n"))
 	implementation(project(":core:settings"))

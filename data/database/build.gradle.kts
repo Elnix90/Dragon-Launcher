@@ -28,6 +28,5 @@ dependencies {
 
 	api(libs.dagger)
 	api(libs.kotlinx.coroutines.core)
-
-	runtimeOnly(libs.androidx.datastore.core)
+	api(project(":core:settings"))
 }

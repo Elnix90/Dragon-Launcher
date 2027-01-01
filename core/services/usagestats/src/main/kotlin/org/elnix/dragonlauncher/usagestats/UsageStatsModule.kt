@@ -1,10 +1,8 @@
 package org.elnix.dragonlauncher.usagestats
 
-import android.content.Context
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import jakarta.inject.Singleton
 
@@ -13,7 +11,5 @@ import jakarta.inject.Singleton
 internal object UsageStatsModule {
 	@Provides
 	@Singleton
-	fun provideUsageStatsService(
-		@ApplicationContext context: Context
-	): UsageStatsService = UsageStatsServiceImpl(context)
+	fun provideUsageStatsService(): UsageStatsService = UsageStatsServiceImpl()
 }

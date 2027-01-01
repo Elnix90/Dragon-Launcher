@@ -6,6 +6,8 @@ import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import dagger.hilt.android.HiltAndroidApp
+import io.github.elnix90.core.settings.Settings
+import io.github.elnix90.core.settings.SettingsRepository
 import io.github.elnix90.core.stores.JsonArraySettingsStore
 import io.github.elnix90.core.stores.JsonObjectSettingsStore
 import io.github.elnix90.core.stores.MapSettingsStore
@@ -19,22 +21,24 @@ import org.elnix.dragonlauncher.settings.AllStores
 import org.elnix.dragonlauncher.settings.stores.map.LanguageSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.PrivateSettingsStore
 import timber.log.Timber
+import javax.inject.Inject
 
 @HiltAndroidApp
 class DragonLauncherApplication : Application() {
+	@Inject
+	lateinit var settingsRepository: SettingsRepository
+
 	@SuppressLint("LogNotTimber")
 	override fun onCreate() {
 		super.onCreate()
+		runBlocking { Settings.init(settingsRepository) }
 		val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
 
 		Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
 			Log.e("DragonCrash", "FATAL CRASH on thread ${thread.name}: ${throwable.message}", throwable)
 
 			runBlocking {
-				PrivateSettingsStore.lastCrashStackTrace.set(
-					this@DragonLauncherApplication,
-					throwable.stackTraceToString()
-				)
+				PrivateSettingsStore.lastCrashStackTrace.set(throwable.stackTraceToString())
 			}
 
 			defaultHandler?.uncaughtException(thread, throwable)
@@ -45,7 +49,7 @@ class DragonLauncherApplication : Application() {
 		initializeAllStores()
 
 		CoroutineScope(Dispatchers.Default).launch {
-			val tag = LanguageSettingsStore.keyLang.get(this@DragonLauncherApplication)
+			val tag = LanguageSettingsStore.keyLang.get()
 			if (tag.isNotEmpty()) {
 				AppCompatDelegate.setApplicationLocales(
 					LocaleListCompat.forLanguageTags(tag)

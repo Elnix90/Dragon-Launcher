@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -47,7 +46,6 @@ sealed class BetaVersionType {
 fun BetaVersionWarning(
 	betaVersionType: BetaVersionType
 ) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	Card(
@@ -94,7 +92,7 @@ fun BetaVersionWarning(
 					DragonIconButton(
 						onClick = {
 							scope.launch {
-								PrivateSettingsStore.hideBetaVersionWarning.set(ctx, true)
+								PrivateSettingsStore.hideBetaVersionWarning.set(true)
 							}
 						},
 						icon = R.drawable.close,

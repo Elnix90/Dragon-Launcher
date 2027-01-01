@@ -115,7 +115,7 @@ internal class AppLaunchServiceImpl(
 	override fun requestAppLaunch(app: Application) {
 		viewModelScope.launch {
 			val startAppTimer =
-				WellbeingSettingsStore.socialMediaPauseEnabled.get(ctx) && app.packageName in WellbeingSettingsStore.pausedApps.get(ctx)
+				WellbeingSettingsStore.socialMediaPauseEnabled.get() && app.packageName in WellbeingSettingsStore.pausedApps.get()
 
 			if (startAppTimer) {
 				_pendingAppLaunch.trySend(app)
@@ -130,11 +130,11 @@ internal class AppLaunchServiceImpl(
 		AppTimerService.start(
 			ctx = ctx,
 			application = app,
-			reminderEnabled = WellbeingSettingsStore.reminderEnabled.flow(ctx).first(),
-			reminderIntervalMinutes = WellbeingSettingsStore.reminderIntervalMinutes.flow(ctx).first(),
+			reminderEnabled = WellbeingSettingsStore.reminderEnabled.flow().first(),
+			reminderIntervalMinutes = WellbeingSettingsStore.reminderIntervalMinutes.flow().first(),
 			reminderMode =
 				WellbeingSettingsStore.reminderMode
-					.flow(ctx)
+					.flow()
 					.first()
 					.toString(),
 			timeLimitMinutes = timeLimitMinutes
@@ -145,7 +145,7 @@ internal class AppLaunchServiceImpl(
 		viewModelScope.launch {
 			// A null duration means "no time limit", but the timer service
 			// is still needed when periodic reminders are enabled.
-			val startTimer = duration != null || WellbeingSettingsStore.reminderEnabled.flow(ctx).first()
+			val startTimer = duration != null || WellbeingSettingsStore.reminderEnabled.flow().first()
 			if (startTimer) {
 				startTimer(duration, application)
 			}

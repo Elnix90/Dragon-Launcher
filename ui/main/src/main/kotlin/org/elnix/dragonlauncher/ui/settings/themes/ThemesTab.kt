@@ -105,8 +105,8 @@ fun ThemesTab(backupViewModel: BackupViewModel = activityViewModel()) {
 			onJsonReady = { json ->
 				scope.launch {
 					try {
-						ColorSettingsStore.backupColors(ctx)
-						ColorModesSettingsStore.colorTestMode.set(ctx, true)
+						ColorSettingsStore.backupColors()
+						ColorModesSettingsStore.colorTestMode.set(true)
 
 						SettingsBackupManager.importSettingsFromJson(ctx, json, themeSettingsStores)
 						backupService.result.value =
@@ -118,8 +118,8 @@ fun ThemesTab(backupViewModel: BackupViewModel = activityViewModel()) {
 					} catch (e: Exception) {
 						logE(BACKUP_TAG, e) { "Import failed" }
 
-						ColorSettingsStore.restoreColors(ctx)
-						ColorModesSettingsStore.colorTestMode.reset(ctx)
+						ColorSettingsStore.restoreColors()
+						ColorModesSettingsStore.colorTestMode.reset()
 
 						backupService.result.value =
 							BackupResult(
@@ -191,8 +191,8 @@ fun ThemesTab(backupViewModel: BackupViewModel = activityViewModel()) {
 							onLongClick = { showJson = theme.json },
 							onClick = {
 								scope.launch {
-									ColorSettingsStore.backupColors(ctx)
-									ColorModesSettingsStore.colorTestMode.set(ctx, true)
+									ColorSettingsStore.backupColors()
+									ColorModesSettingsStore.colorTestMode.set(true)
 									SettingsBackupManager.importSettingsFromJson(ctx, theme.json, themeSettingsStores)
 								}
 							}
@@ -207,7 +207,7 @@ fun ThemesTab(backupViewModel: BackupViewModel = activityViewModel()) {
 				val json = SettingsBackupManager.createJsonToExport(ctx, themeSettingsStores, true)
 
 				userThemes.add(json.toString())
-				UiSettingsStore.userThemes.set(ctx, userThemes)
+				UiSettingsStore.userThemes.set(userThemes)
 			}
 		}
 
@@ -246,14 +246,14 @@ fun ThemesTab(backupViewModel: BackupViewModel = activityViewModel()) {
 						onRemove = {
 							userThemes.remove(string)
 							scope.launch {
-								UiSettingsStore.userThemes.set(ctx, userThemes)
+								UiSettingsStore.userThemes.set(userThemes)
 							}
 						},
 						onLongClick = { showJson = json },
 						onClick = {
 							scope.launch {
-								ColorSettingsStore.backupColors(ctx)
-								ColorModesSettingsStore.colorTestMode.set(ctx, true)
+								ColorSettingsStore.backupColors()
+								ColorModesSettingsStore.colorTestMode.set(true)
 								SettingsBackupManager.importSettingsFromJson(ctx, json, themeSettingsStores)
 							}
 						}

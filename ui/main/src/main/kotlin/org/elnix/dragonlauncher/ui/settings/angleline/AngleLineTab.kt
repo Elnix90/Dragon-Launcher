@@ -31,7 +31,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.annotations.SettingScreen
@@ -520,7 +519,6 @@ private fun EditBlock(
 	currentEditObject: AngleObject,
 	onEditCurrentEditObject: (AngleObject) -> Unit
 ) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	SingleSelectConnectedButtonRow(
@@ -604,7 +602,7 @@ private fun EditBlock(
 			Setting(UiSettingsStore.linePreviewSnapToAction) { enabled ->
 				if (!enabled) {
 					scope.launch {
-						UiSettingsStore.animationWhenSnapping.set(ctx, false)
+						UiSettingsStore.animationWhenSnapping.set(false)
 					}
 				}
 			}
@@ -632,7 +630,6 @@ private fun PresetRow(
 	order: List<AngleLineObjects>,
 	swipeService: SwipeService
 ) {
-	val ctx = LocalContext.current
 	val extraColors = LocalExtraColors.current
 
 	val scope = rememberCoroutineScope()
@@ -846,14 +843,14 @@ private fun PresetRow(
 				swipeService.startObject.value = preset.startObject
 				swipeService.endObject.value = preset.endObject
 
-				AngleLineSettingsStore.startAndAngleShareSameRandomAngle.set(ctx, preset.startAndAngleShareSameRandomAngle)
-				AngleLineSettingsStore.useSnappedAngleOrRealAngle.set(ctx, preset.useSnappedAngleOrRealAngle)
-				AngleLineSettingsStore.showLineObjectPreview.set(ctx, preset.showLineObjectPreview)
-				AngleLineSettingsStore.showAngleLineObjectPreview.set(ctx, preset.showAngleLineObjectPreview)
-				AngleLineSettingsStore.showStartObjectPreview.set(ctx, preset.showStartObjectPreview)
-				AngleLineSettingsStore.showEndObjectPreview.set(ctx, preset.showEndObjectPreview)
-				AngleLineSettingsStore.angleLineObjectsOrder.set(ctx, preset.angleLineObjectsOrder?.joinToString(",") { it.name })
-				ColorSettingsStore.angleLineColor.set(ctx, preset.color)
+				AngleLineSettingsStore.startAndAngleShareSameRandomAngle.set(preset.startAndAngleShareSameRandomAngle)
+				AngleLineSettingsStore.useSnappedAngleOrRealAngle.set(preset.useSnappedAngleOrRealAngle)
+				AngleLineSettingsStore.showLineObjectPreview.set(preset.showLineObjectPreview)
+				AngleLineSettingsStore.showAngleLineObjectPreview.set(preset.showAngleLineObjectPreview)
+				AngleLineSettingsStore.showStartObjectPreview.set(preset.showStartObjectPreview)
+				AngleLineSettingsStore.showEndObjectPreview.set(preset.showEndObjectPreview)
+				AngleLineSettingsStore.angleLineObjectsOrder.set(preset.angleLineObjectsOrder?.joinToString(",") { it.name })
+				ColorSettingsStore.angleLineColor.set(preset.color)
 			}
 		}
 	)

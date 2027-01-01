@@ -5,6 +5,7 @@ import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 internal const val COMPILE_SDK = 37
+internal const val COMPILE_SDK_MINOR = 1
 internal const val MIN_SDK = 26
 internal const val TARGET_SDK = 37
 
@@ -14,7 +15,7 @@ internal const val TARGET_SDK = 37
 internal const val CODE_NAME = "Têtard"
 internal val JAVA_VERSION: JavaVersion = JavaVersion.VERSION_21
 
-internal const val KOTLIN_METADATA_VERSION = "2.3.0-Beta1"
+internal const val KOTLIN_METADATA_VERSION = "2.5.0"
 
 internal fun Project.configureKotlinAndroid() {
 	extensions.configure(KotlinAndroidProjectExtension::class.java) {

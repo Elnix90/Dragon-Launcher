@@ -60,7 +60,7 @@ internal class WidgetServiceImpl(
 	override val dm: DisplayMetrics = ctx.resources.displayMetrics
 
 	override val cellSizePx: StateFlow<Float> =
-		widgetsCellSizeDp.flow(ctx).map { it.value * dm.density }.stateIn(
+		widgetsCellSizeDp.flow().map { it.value * dm.density }.stateIn(
 			scope = scope,
 			started = SharingStarted.Eagerly,
 			initialValue = 30 * dm.density
@@ -89,7 +89,7 @@ internal class WidgetServiceImpl(
 
 	override fun save() {
 		scope.launch {
-			WidgetsSettingsStore.jsonSetting.set(ctx, WidgetsJson.encode(snapshotWidgets()))
+			WidgetsSettingsStore.jsonSetting.set(WidgetsJson.encode(snapshotWidgets()))
 		}
 	}
 
@@ -183,7 +183,7 @@ internal class WidgetServiceImpl(
 		}
 
 		scope.launch {
-			WidgetsSettingsStore.resetAll(ctx)
+			WidgetsSettingsStore.resetAll()
 		}
 	}
 
@@ -209,7 +209,7 @@ internal class WidgetServiceImpl(
 
 	private fun loadWidgets() {
 		scope.launch {
-			val widgetsJsonString = WidgetsSettingsStore.jsonSetting.get(ctx)
+			val widgetsJsonString = WidgetsSettingsStore.jsonSetting.get()
 			widgets.value = WidgetsJson.decode<List<Widget>>(widgetsJsonString, emptyList())
 		}
 	}

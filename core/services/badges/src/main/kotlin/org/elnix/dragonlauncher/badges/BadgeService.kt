@@ -1,6 +1,5 @@
 package org.elnix.dragonlauncher.badges
 
-import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,7 +24,6 @@ interface BadgeService {
 }
 
 internal class BadgeServiceImpl(
-	ctx: Context,
 	profileManager: ProfileManager,
 	notificationRepository: NotificationRepository
 ) : BadgeService {
@@ -41,7 +39,7 @@ internal class BadgeServiceImpl(
 
 	init {
 		scope.launch {
-			DrawerSettingsStore.recentlyInstalledAppsDuration.flow(ctx).collect { duration ->
+			DrawerSettingsStore.recentlyInstalledAppsDuration.flow().collect { duration ->
 				badgeProviders.value = badgeProviders.value.filter { it !is RecentAppBadgeProvider }
 				badgeProviders.value += RecentAppBadgeProvider(duration)
 			}

@@ -1,17 +1,17 @@
 package org.elnix.dragonlauncher.settings.stores.map
 
-import android.content.Context
 import androidx.compose.ui.graphics.Color
 import io.github.elnix90.annotations.SettingKey
 import io.github.elnix90.annotations.SettingsStore
-import io.github.elnix90.core.objects.ColorSettingObject
-import io.github.elnix90.core.objects.color
+import io.github.elnix90.core.settings.Setting
+import io.github.elnix90.core.settings.color
 import io.github.elnix90.core.stores.MapSettingsStore
 import org.elnix.dragonlauncher.base.theme.AmoledDragonColorScheme
 import org.elnix.dragonlauncher.base.theme.DefaultExtraColors
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.randomColor
 
+@Suppress("UNCHECKED_CAST")
 @SettingsStore
 object ColorSettingsStore : MapSettingsStore() {
 	@SettingKey
@@ -560,33 +560,33 @@ object ColorSettingsStore : MapSettingsStore() {
 			default = DefaultExtraColors.launchActivity
 		)
 
-	suspend fun setAllRandomColors(ctx: Context) {
-		setAllColors(ctx) { randomColor() }
+	suspend fun setAllRandomColors() {
+		setAllColors { randomColor() }
 	}
 
-	suspend fun setAllSameColors(ctx: Context, color: Color) {
-		setAllColors(ctx) { color }
+	suspend fun setAllSameColors(color: Color) {
+		setAllColors { color }
 	}
 
-	suspend fun setAllColors(ctx: Context, color: () -> Color) {
-		ALL.forEach { (it as ColorSettingObject).set(ctx, color()) }
+	suspend fun setAllColors(color: () -> Color) {
+		ALL.forEach { (it as Setting<Color>).set(color()) }
 	}
 
 	// For test mode backup
 	private val backupColorsMap = mutableMapOf<String, Color?>()
 
-	suspend fun backupColors(ctx: Context) {
+	suspend fun backupColors() {
 		backupColorsMap.clear()
 		ALL.forEach { setting ->
-			setting as ColorSettingObject
+			setting as Setting<Color>
 
-			backupColorsMap[setting.key] = setting.getOrNull(ctx)
+			backupColorsMap[setting.key] = setting.getOrNull()
 		}
 	}
 
-	suspend fun restoreColors(ctx: Context) {
+	suspend fun restoreColors() {
 		backupColorsMap.forEach { (key, color) ->
-			(ALL.find { it.key == key } as? ColorSettingObject)?.set(ctx, color)
+			(ALL.find { it.key == key } as? Setting<Color>)?.set(color)
 		}
 		backupColorsMap.clear()
 	}

@@ -27,7 +27,7 @@ class SettingsScreenViewModel
 		val textFieldState = TextFieldState()
 		val usageStats = usageStatsService.stats
 
-		private val hideBetaVersionWarning = PrivateSettingsStore.hideBetaVersionWarning.stateFlow(application, viewModelScope)
+		private val hideBetaVersionWarning = PrivateSettingsStore.hideBetaVersionWarning.stateFlow()
 		val showBetaVersionWarning = hideBetaVersionWarning
 			.map {
 				it && application.isBetaVersion()

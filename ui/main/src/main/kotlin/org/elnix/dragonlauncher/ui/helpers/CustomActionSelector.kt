@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.elnix90.core.settings.Setting
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.theme.AppObjectsColors
 import io.github.elnix90.shared.ui.base.components.Spacer
@@ -43,7 +44,6 @@ import org.elnix.dragonlauncher.base.theme.LocalExtraColors
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.semiTransparentIfDisabled
 import org.elnix.dragonlauncher.models.DrawerViewModel
-import org.elnix.dragonlauncher.settings.specialObjects.ActionSettingObject
 import org.elnix.dragonlauncher.ui.actions.ActionIcon
 import org.elnix.dragonlauncher.ui.actions.ActivityIcon
 import org.elnix.dragonlauncher.ui.actions.AppIcon
@@ -204,8 +204,7 @@ fun DragonGroupScope.ActionSelector(
 }
 
 @Composable
-fun DragonGroupScope.SettingActionSelector(setting: ActionSettingObject) {
-	val ctx = LocalContext.current
+fun DragonGroupScope.SettingActionSelector(setting: Setting<Action>) {
 	val scope = rememberCoroutineScope()
 
 	val currentAction by setting.asState()
@@ -218,18 +217,18 @@ fun DragonGroupScope.SettingActionSelector(setting: ActionSettingObject) {
 		switchEnabled = true,
 		onToggle = {
 			scope.launch {
-				setting.set(ctx, Action.None)
+				setting.set(Action.None)
 			}
 		},
 		resetEnabled = currentAction != setting.default,
 		onReset = {
 			scope.launch {
-				setting.reset(ctx)
+				setting.reset()
 			}
 		},
 		onSelected = {
 			scope.launch {
-				setting.set(ctx, it)
+				setting.set(it)
 			}
 		}
 	)

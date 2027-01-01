@@ -6,7 +6,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -30,7 +29,6 @@ import org.elnix.dragonlauncher.ui.settings.permissions.AccessibilityDisclosureD
 @SettingScreen(NavigationRoute.Welcome::class)
 @Composable
 fun WelcomePageSettings(viewModel: WelcomeViewModel) {
-	val ctx = LocalContext.current
 	var showAccessibilityDialog by viewModel.showAccessibilityDialog
 
 	WelcomePagerHeader {
@@ -78,7 +76,7 @@ fun WelcomePageSettings(viewModel: WelcomeViewModel) {
 				// If the user disabled the backup, also remove the uri
 				if (!it) {
 					scope.launch {
-						BackupSettingsStore.autoBackupUri.reset(ctx)
+						BackupSettingsStore.autoBackupUri.reset()
 					}
 				}
 			}

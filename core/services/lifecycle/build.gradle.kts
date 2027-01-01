@@ -24,6 +24,4 @@ dependencies {
 
 	api(project(":core:base"))
 	implementation(project(":core:i18n"))
-
-	runtimeOnly(libs.androidx.datastore.core)
 }

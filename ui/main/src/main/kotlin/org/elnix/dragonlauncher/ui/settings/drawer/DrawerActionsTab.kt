@@ -17,11 +17,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.annotations.SettingScreen
+import io.github.elnix90.core.settings.DpSettingType
 import io.github.elnix90.shared.ui.base.modifiers.semiTransparentIfDisabled
 import io.github.elnix90.shared.ui.dragon.components.DragonSettingsGroup
 import io.github.elnix90.shared.ui.dragon.components.ResetIcon
@@ -40,7 +40,6 @@ import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 @SettingScreen(NavigationRoute.DrawerActions::class)
 @Composable
 fun DrawerActionsTab() {
-	val ctx = LocalContext.current
 	val drawerSettings = LocalDrawerSettings.current
 	val scope = rememberCoroutineScope()
 
@@ -86,8 +85,8 @@ fun DrawerActionsTab() {
 					leftWidth != DrawerSettingsStore.leftDrawerWidth.default || rightWidth != DrawerSettingsStore.rightDrawerWidth.default
 				) {
 					scope.launch {
-						DrawerSettingsStore.leftDrawerWidth.reset(ctx)
-						DrawerSettingsStore.rightDrawerWidth.reset(ctx)
+						DrawerSettingsStore.leftDrawerWidth.reset()
+						DrawerSettingsStore.rightDrawerWidth.reset()
 					}
 				}
 			}
@@ -152,19 +151,19 @@ fun DrawerActionsTab() {
 			SliderWithLabel(
 				label = stringResource(DrawerSettingsStore.leftDrawerWidth.title!!),
 				value = leftWidth,
-				valueRange = DrawerSettingsStore.leftDrawerWidth.allowedRange,
+				valueRange = (DrawerSettingsStore.leftDrawerWidth.type as DpSettingType).allowedRange,
 				enabled = leftDrawerAction.notDisabled,
 				resetEnabled = leftWidth != DrawerSettingsStore.leftDrawerWidth.default,
 				onReset = {
 					leftWidth = leftDrawerWidth
 					scope.launch {
-						DrawerSettingsStore.leftDrawerWidth.reset(ctx)
+						DrawerSettingsStore.leftDrawerWidth.reset()
 					}
 				},
 				onDragStateChange = { isDragging ->
 					if (!isDragging) {
 						scope.launch {
-							DrawerSettingsStore.leftDrawerWidth.set(ctx, leftWidth)
+							DrawerSettingsStore.leftDrawerWidth.set(leftWidth)
 						}
 					}
 				}
@@ -173,19 +172,19 @@ fun DrawerActionsTab() {
 			SliderWithLabel(
 				label = stringResource(R.string.right_drawer_width),
 				value = rightWidth,
-				valueRange = DrawerSettingsStore.rightDrawerWidth.allowedRange,
+				valueRange = (DrawerSettingsStore.rightDrawerWidth.type as DpSettingType).allowedRange,
 				enabled = rightDrawerAction.notDisabled,
 				resetEnabled = rightWidth != DrawerSettingsStore.rightDrawerWidth.default,
 				onReset = {
 					rightWidth = rightDrawerWidth
 					scope.launch {
-						DrawerSettingsStore.rightDrawerWidth.reset(ctx)
+						DrawerSettingsStore.rightDrawerWidth.reset()
 					}
 				},
 				onDragStateChange = { isDragging ->
 					if (!isDragging) {
 						scope.launch {
-							DrawerSettingsStore.rightDrawerWidth.set(ctx, rightWidth)
+							DrawerSettingsStore.rightDrawerWidth.set(rightWidth)
 						}
 					}
 				}

@@ -46,8 +46,8 @@ class SecurityViewModel
 
 		fun removeLock() {
 			viewModelScope.launch {
-				PrivateSettingsStore.settingsHash.reset(application)
-				PrivateSettingsStore.lockMethod.reset(application)
+				PrivateSettingsStore.settingsHash.reset()
+				PrivateSettingsStore.lockMethod.reset()
 				unlock()
 			}
 		}
@@ -55,8 +55,8 @@ class SecurityViewModel
 		fun setPinLockMethod(pin: String) {
 			viewModelScope.launch {
 				val hash = securityService.hash(pin)
-				PrivateSettingsStore.settingsHash.set(application, hash)
-				PrivateSettingsStore.lockMethod.set(application, Pin)
+				PrivateSettingsStore.settingsHash.set(hash)
+				PrivateSettingsStore.lockMethod.set(Pin)
 				application.showToast(application.getString(R.string.pin_set_success))
 				unlock()
 			}
@@ -65,8 +65,8 @@ class SecurityViewModel
 		fun setPatternLockMethod(pattern: String) {
 			viewModelScope.launch {
 				val hash = securityService.hash(pattern)
-				PrivateSettingsStore.settingsHash.set(application, hash)
-				PrivateSettingsStore.lockMethod.set(application, Pattern)
+				PrivateSettingsStore.settingsHash.set(hash)
+				PrivateSettingsStore.lockMethod.set(Pattern)
 				application.showToast(application.getString(R.string.pattern_set_successfully))
 				unlock()
 			}
@@ -74,8 +74,8 @@ class SecurityViewModel
 
 		fun setDeviceLockScreenMethod() {
 			viewModelScope.launch {
-				PrivateSettingsStore.settingsHash.reset(application)
-				PrivateSettingsStore.lockMethod.set(application, Device)
+				PrivateSettingsStore.settingsHash.reset()
+				PrivateSettingsStore.lockMethod.set(Device)
 				unlock()
 			}
 		}

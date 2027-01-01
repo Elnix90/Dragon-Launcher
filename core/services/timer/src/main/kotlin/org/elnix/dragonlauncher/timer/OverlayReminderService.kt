@@ -148,10 +148,10 @@ class OverlayReminderService : Service() {
 		serviceScope.launch {
 			try {
 				// Read user preferences (which stats to show)
-				val showSession = WellbeingSettingsStore.popupShowSessionTime.get(this@OverlayReminderService)
-				val showToday = WellbeingSettingsStore.popupShowTodayTime.get(this@OverlayReminderService)
+				val showSession = WellbeingSettingsStore.popupShowSessionTime.get()
+				val showToday = WellbeingSettingsStore.popupShowTodayTime.get()
 				val showRemaining =
-					WellbeingSettingsStore.popupShowRemainingTime.get(this@OverlayReminderService)
+					WellbeingSettingsStore.popupShowRemainingTime.get()
 
 				val isWarning = mode == "time_warning"
 

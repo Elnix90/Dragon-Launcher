@@ -1,6 +1,5 @@
 package org.elnix.dragonlauncher.workspaces
 
-import android.content.Context
 import io.github.elnix90.logging.logE
 import io.github.elnix90.shared.base.SettingFlow
 import kotlinx.coroutines.CoroutineScope
@@ -21,13 +20,11 @@ import org.elnix.dragonlauncher.settings.stores.map.DrawerSettingsStore
 
 private object WorkspaceJson : DragonJson<List<Workspace>>()
 
-class WorkspacesManager(
-	private val ctx: Context
-) {
+class WorkspacesManager internal constructor() {
 	private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
 	val workspaces: SettingFlow<List<Workspace>> = SettingFlow(defaultWorkspaces)
-	val selectedWorkspaceId: Flow<String> = DrawerSettingsStore.lastWorkspaceUsed.flow(ctx)
+	val selectedWorkspaceId: Flow<String> = DrawerSettingsStore.lastWorkspaceUsed.flow()
 
 //    val selectedWorkspace: Flow<Workspace?> = combine(workspaces.flow, selectedWorkspaceId) { workspaces, selected ->
 //        if (workspaces.isEmpty()) return@combine null
@@ -44,7 +41,7 @@ class WorkspacesManager(
 	private suspend fun loadWorkspaces() =
 		withContext(Dispatchers.IO) {
 			try {
-				val jsonString = WorkspaceSettingsStore.jsonSetting.get(ctx)
+				val jsonString = WorkspaceSettingsStore.jsonSetting.get()
 				if (jsonString.isBlank()) return@withContext
 
 				val loadedState = WorkspaceJson.decode(jsonString, defaultWorkspaces)
@@ -59,7 +56,7 @@ class WorkspacesManager(
 		scope.launch(Dispatchers.IO) {
 			if (workspaces.value == defaultWorkspaces) return@launch
 			val json = WorkspaceJson.encode(workspaces.value)
-			WorkspaceSettingsStore.jsonSetting.set(ctx, json)
+			WorkspaceSettingsStore.jsonSetting.set(json)
 		}
 	}
 
@@ -80,7 +77,7 @@ class WorkspacesManager(
 //        selectedWorkspaceId.value = id
 //
 //        scope.launch {
-//            DrawerSettingsStore.lastWorkspaceUsed.set(ctx, id)
+//            DrawerSettingsStore.lastWorkspaceUsed.set(id)
 //        }
 //    }
 
@@ -159,7 +156,7 @@ class WorkspacesManager(
 		workspaces.value = defaultWorkspaces
 
 		scope.launch {
-			WorkspaceSettingsStore.resetAll(ctx)
+			WorkspaceSettingsStore.resetAll()
 		}
 	}
 }

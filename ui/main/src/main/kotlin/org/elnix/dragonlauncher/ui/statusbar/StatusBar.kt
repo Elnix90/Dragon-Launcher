@@ -167,7 +167,6 @@ private data class StatusBarElement(
 
 @Composable
 fun EditStatusBar() {
-	val ctx = LocalContext.current
 	val haptic = LocalHapticFeedback.current
 
 	val scope = rememberCoroutineScope()
@@ -186,7 +185,7 @@ fun EditStatusBar() {
 	suspend fun load() {
 		elements.clear()
 
-		val loadedElements = StatusBarJsonSettingsStore.jsonSetting.get(ctx)
+		val loadedElements = StatusBarJsonSettingsStore.jsonSetting.get()
 
 		val elementsJson = StatusBarJson.decode<List<StatusBar>>(loadedElements, emptyList())
 
@@ -208,7 +207,7 @@ fun EditStatusBar() {
 	fun save() {
 		val elementsJson = StatusBarJson.encode(elements.map { it.item })
 		scope.launch {
-			StatusBarJsonSettingsStore.jsonSetting.set(ctx, elementsJson)
+			StatusBarJsonSettingsStore.jsonSetting.set(elementsJson)
 		}
 	}
 

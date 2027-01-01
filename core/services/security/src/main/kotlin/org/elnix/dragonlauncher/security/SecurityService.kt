@@ -45,12 +45,10 @@ interface SecurityService {
 /**
  * Utility object for settings lock security operations.
  */
-internal class SecurityServiceImpl(
-	ctx: Context
-) : SecurityService {
+internal class SecurityServiceImpl : SecurityService {
 	private val digest = MessageDigest.getInstance("SHA-256")
 
-	private val storedHash = PrivateSettingsStore.settingsHash.flow(ctx)
+	private val storedHash = PrivateSettingsStore.settingsHash.flow()
 
 	override fun hash(pin: String): String {
 		val hashBytes = digest.digest(pin.toByteArray(Charsets.UTF_8))

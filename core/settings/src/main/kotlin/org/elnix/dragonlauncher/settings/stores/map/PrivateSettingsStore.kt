@@ -2,10 +2,10 @@ package org.elnix.dragonlauncher.settings.stores.map
 
 import io.github.elnix90.annotations.SettingKey
 import io.github.elnix90.annotations.SettingsStore
-import io.github.elnix90.core.objects.boolean
-import io.github.elnix90.core.objects.enum
-import io.github.elnix90.core.objects.int
-import io.github.elnix90.core.objects.string
+import io.github.elnix90.core.settings.boolean
+import io.github.elnix90.core.settings.enum
+import io.github.elnix90.core.settings.int
+import io.github.elnix90.core.settings.string
 import io.github.elnix90.core.stores.MapSettingsStore
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.LockMethod
 import org.elnix.dragonlauncher.i18n.R

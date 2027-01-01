@@ -8,21 +8,26 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.ActivityInfo
-import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.retain.retain
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.FragmentActivity
@@ -33,6 +38,7 @@ import io.github.elnix90.logging.logE
 import io.github.elnix90.logging.logI
 import io.github.elnix90.logging.logW
 import io.github.elnix90.runtime.asState
+import io.github.elnix90.shared.ui.base.compositionlocals.LocalDisableHapticFeedbackGlobally
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -41,20 +47,24 @@ import org.elnix.dragonlauncher.TAG
 import org.elnix.dragonlauncher.WIDGET_TAG
 import org.elnix.dragonlauncher.base.WidgetHostProvider
 import org.elnix.dragonlauncher.base.model.serializables.Action
+import org.elnix.dragonlauncher.base.theme.AmoledDragonColorScheme
 import org.elnix.dragonlauncher.base.utils.VersionsUtils.getVersionCode
 import org.elnix.dragonlauncher.i18n.R
 import org.elnix.dragonlauncher.ktx.showToast
 import org.elnix.dragonlauncher.models.AppLifecycleViewModel
 import org.elnix.dragonlauncher.models.BackupViewModel
 import org.elnix.dragonlauncher.models.DragonLogViewModel
+import org.elnix.dragonlauncher.models.SettingsMigrationViewModel
 import org.elnix.dragonlauncher.models.WidgetsViewModel
 import org.elnix.dragonlauncher.settings.AllStores
 import org.elnix.dragonlauncher.settings.stores.map.BehaviorSettingsStore
+import org.elnix.dragonlauncher.settings.stores.map.LanguageSettingsStore
 import org.elnix.dragonlauncher.settings.stores.map.PrivateSettingsStore
 import org.elnix.dragonlauncher.theme.DragonLauncherTheme
 import org.elnix.dragonlauncher.ui.MainAppUi
 import org.elnix.dragonlauncher.ui.base.activityViewModel
 import org.elnix.dragonlauncher.ui.dialogs.CrashScreen
+import org.elnix.dragonlauncher.ui.dialogs.MigrationDialog
 import org.elnix.dragonlauncher.ui.widgets.LauncherWidgetHolder
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -297,14 +307,14 @@ class MainActivity :
 			var lastStackTrace by retain { mutableStateOf<String?>(null) }
 
 			LaunchedEffect(Unit) {
-				lastStackTrace = PrivateSettingsStore.lastCrashStackTrace.getOrNull(this@MainActivity)
+				lastStackTrace = PrivateSettingsStore.lastCrashStackTrace.getOrNull()
 				isCrashStackLoading = false
 			}
 
 			LaunchedEffect(Unit) {
-				val installVersionCode = PrivateSettingsStore.installVersionCode.getOrNull(ctx)
+				val installVersionCode = PrivateSettingsStore.installVersionCode.getOrNull()
 				if (installVersionCode == null) {
-					PrivateSettingsStore.installVersionCode.set(ctx, ctx.getVersionCode())
+					PrivateSettingsStore.installVersionCode.set(ctx.getVersionCode())
 				}
 			}
 
@@ -313,6 +323,38 @@ class MainActivity :
 			}
 
 			if (lastStackTrace.isNullOrBlank()) {
+				val migrationViewModel: SettingsMigrationViewModel = activityViewModel()
+				var isMigrationNeeded by remember { mutableStateOf<Boolean?>(null) }
+				LaunchedEffect(Unit) {
+					isMigrationNeeded = migrationViewModel.isMigrationNeeded()
+				}
+
+				if (isMigrationNeeded == null) {
+					return@setContent
+				}
+
+				if (isMigrationNeeded == true) {
+					MaterialExpressiveTheme(
+						colorScheme = AmoledDragonColorScheme,
+						motionScheme = MotionScheme.expressive()
+					) {
+						CompositionLocalProvider(LocalDisableHapticFeedbackGlobally provides false) {
+							MigrationDialog(
+								migrate = migrationViewModel::attemptAutoMigration,
+								onDismiss = {
+									isMigrationNeeded = false
+									val tag = LanguageSettingsStore.keyLang.get()
+									if (tag.isNotEmpty()) {
+										AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+									}
+								},
+								canDisagree = false
+							)
+						}
+					}
+					return@setContent
+				}
+
 				val backupViewModel: BackupViewModel = activityViewModel()
 
 				DragonLauncherTheme {
@@ -380,7 +422,7 @@ class MainActivity :
 						stackTrace = lastStackTrace ?: "Unable to recover last stackTrace",
 						onDismiss = {
 							scope.launch {
-								PrivateSettingsStore.lastCrashStackTrace.reset(ctx)
+								PrivateSettingsStore.lastCrashStackTrace.reset()
 							}
 							lastStackTrace = null
 						}
