@@ -72,7 +72,7 @@ fun ImportBackupButton(
 							)
 
 						onConfirm?.invoke()
-						PrivateSettingsStore.hasInitialized.set(ctx, true)
+						PrivateSettingsStore.hasInitialized.set(true)
 						pointsViewModel.pointsService.load()
 						swipeViewModel.swipeService.loadAllFromDisk()
 						importJson = null

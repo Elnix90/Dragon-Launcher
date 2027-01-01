@@ -10,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.annotations.SettingScreen
@@ -38,7 +37,6 @@ import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 @SettingScreen(NavigationRoute.DrawerAppearance::class)
 @Composable
 fun DrawerAppearanceTab(drawerViewModel: DrawerViewModel = activityViewModel()) {
-	val ctx = LocalContext.current
 	val drawerSettings = LocalDrawerSettings.current
 	val scope = rememberCoroutineScope()
 
@@ -82,12 +80,12 @@ fun DrawerAppearanceTab(drawerViewModel: DrawerViewModel = activityViewModel()) 
 			Setting(DrawerSettingsStore.showAppLabelsInDrawer)
 			Setting(DrawerSettingsStore.labelTextColor, enabled = drawerSettings.showAppLabelsInDrawer)
 			Setting(DrawerSettingsStore.showAppLabelShadow, enabled = drawerSettings.showAppLabelsInDrawer)
-			Setting(DrawerSettingsStore.drawerAlign) {
+			Setting(DrawerSettingsStore.drawerAlign, desc = {
 				when (it) {
 					Top -> stringResource(R.string.drawer_align_top_desc)
 					Bottom -> stringResource(R.string.drawer_align_bottom_desc)
 				}
-			}
+			})
 			Setting(DrawerSettingsStore.recentlyInstalledAppsDuration)
 			DrawerIconShapePicker()
 		}
@@ -114,13 +112,13 @@ fun DrawerAppearanceTab(drawerViewModel: DrawerViewModel = activityViewModel()) 
 
 		DragonSettingsGroup(R.string.grid_settings) {
 			Setting(DrawerSettingsStore.gridSize)
-			Setting(DrawerSettingsStore.iconSize) { value ->
+			Setting(DrawerSettingsStore.iconSize, customDesc = { value ->
 				if (value == 0.dp) {
 					stringResource(R.string.not_showed)
 				} else {
 					null
 				}
-			}
+			})
 			Setting(DrawerSettingsStore.iconsSpacingHorizontal)
 			Setting(DrawerSettingsStore.iconsSpacingVertical)
 
@@ -131,7 +129,7 @@ fun DrawerAppearanceTab(drawerViewModel: DrawerViewModel = activityViewModel()) 
 					entries = HorizontalAlignment.entries,
 					checked = { horizontalAlignment == it }
 				) {
-					scope.launch { DrawerSettingsStore.horizontalAlignment.set(ctx, it) }
+					scope.launch { DrawerSettingsStore.horizontalAlignment.set(it) }
 				}
 			}
 		}

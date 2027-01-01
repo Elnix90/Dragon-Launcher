@@ -8,7 +8,6 @@ android {
 }
 
 dependencies {
-	implementation(libs.androidx.datastore.core)
 	implementation(libs.dragon.logging)
 	implementation(libs.core)
 	implementation(libs.androidx.annotation)

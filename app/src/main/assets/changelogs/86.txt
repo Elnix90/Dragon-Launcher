@@ -1,0 +1,4 @@
+4.8.0 (Nidhogg)
+2026-12-27
+[NEW]
+* New settings system change, again :) it now uses a database

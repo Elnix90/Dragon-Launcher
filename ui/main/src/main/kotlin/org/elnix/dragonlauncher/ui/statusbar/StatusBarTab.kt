@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -32,7 +31,6 @@ import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 @SettingScreen(NavigationRoute.StatusBar::class)
 @Composable
 fun StatusBarTab() {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 	var showStatusBar by showStatusBar()
 
@@ -45,8 +43,8 @@ fun StatusBarTab() {
 		resetText = stringResource(R.string.reset_status_bar),
 		onReset = {
 			scope.launch {
-				StatusBarSettingsStore.resetAll(ctx)
-				StatusBarJsonSettingsStore.resetAll(ctx)
+				StatusBarSettingsStore.resetAll()
+				StatusBarJsonSettingsStore.resetAll()
 				showStatusBar = false
 			}
 		},

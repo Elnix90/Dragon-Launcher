@@ -1,6 +1,5 @@
 package org.elnix.dragonlauncher.appoverrides
 
-import android.content.Context
 import io.github.elnix90.logging.logE
 import io.github.elnix90.shared.base.SettingFlow
 import kotlinx.coroutines.CoroutineScope
@@ -23,9 +22,7 @@ import org.elnix.dragonlauncher.settings.stores.objects.AppOverridesSettingsStor
 
 object AppOverridesJson : DragonJson<AppOverrideState>()
 
-class AppOverridesManager(
-	private val ctx: Context
-) {
+class AppOverridesManager internal constructor() {
 	private val scope = CoroutineScope(Job() + Dispatchers.IO)
 
 	val appOverrides: SettingFlow<AppOverrideState> = SettingFlow(defaultAppOverrides)
@@ -37,7 +34,7 @@ class AppOverridesManager(
 	private suspend fun loadAppOverrides() =
 		withContext(Dispatchers.IO) {
 			try {
-				val jsonString = AppOverridesSettingsStore.jsonSetting.get(ctx)
+				val jsonString = AppOverridesSettingsStore.jsonSetting.get()
 				if (jsonString.isBlank()) return@withContext
 
 				val loadedState = AppOverridesJson.decode(jsonString, defaultAppOverrides)
@@ -52,7 +49,7 @@ class AppOverridesManager(
 		scope.launch(Dispatchers.IO) {
 			if (appOverrides.value == defaultAppOverrides) return@launch
 			val json = AppOverridesJson.encode(appOverrides.value)
-			AppOverridesSettingsStore.jsonSetting.set(ctx, json)
+			AppOverridesSettingsStore.jsonSetting.set(json)
 		}
 
 	private inline fun update(cacheKey: CacheKey, newOverride: (AppOverride) -> AppOverride?) {

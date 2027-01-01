@@ -35,8 +35,8 @@ fun rememberAutoBackupLauncher(
 				)
 				// Proceed only if successful
 				scope.launch {
-					BackupSettingsStore.autoBackupUri.set(ctx, uri.toString())
-					BackupSettingsStore.autoBackupEnabled.set(ctx, true)
+					BackupSettingsStore.autoBackupUri.set(uri.toString())
+					BackupSettingsStore.autoBackupEnabled.set(true)
 				}
 				backupService.result.value =
 					BackupResult(

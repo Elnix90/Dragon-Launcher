@@ -8,7 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,7 +38,6 @@ import io.github.elnix90.shared.ui.base.remember.rememberInteractionSource
 import org.elnix.dragonlauncher.base.Constants.URLs.DISCORD_INVITE_LINK
 import org.elnix.dragonlauncher.i18n.R
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 fun WelcomePageTutorial() {
 	val uriHandler = LocalUriHandler.current

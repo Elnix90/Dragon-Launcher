@@ -1,6 +1,5 @@
 package org.elnix.dragonlauncher.usagestats
 
-import android.content.Context
 import io.github.elnix90.logging.LogTag
 import io.github.elnix90.logging.logE
 import kotlinx.coroutines.CancellationException
@@ -9,7 +8,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -37,21 +35,19 @@ interface UsageStatsService {
 	fun resetStats()
 }
 
-internal class UsageStatsServiceImpl(
-	private val ctx: Context
-) : UsageStatsService {
+internal class UsageStatsServiceImpl : UsageStatsService {
 	private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 	private val events = Channel<UsageStatsEvent>(Channel.UNLIMITED)
 	private val _stats = MutableStateFlow(UsageStats())
 
 	override val stats: StateFlow<UsageStats> = _stats.asStateFlow()
 
-	private val enableUsageStatsCollection = BehaviorSettingsStore.enableUsageStats.stateFlow(ctx, scope, SharingStarted.Eagerly)
+	private val enableUsageStatsCollection = BehaviorSettingsStore.enableUsageStats.stateFlow()
 
 	init {
 		scope.launch {
 			_stats.value = UsageStatsJson.decode(
-				UsageStatsSettingsStore.jsonSetting.get(ctx),
+				UsageStatsSettingsStore.jsonSetting.get(),
 				UsageStats()
 			)
 
@@ -61,7 +57,7 @@ internal class UsageStatsServiceImpl(
 
 				try {
 					UsageStatsJson.encode(updatedStats)?.let { encoded ->
-						UsageStatsSettingsStore.jsonSetting.set(ctx, encoded)
+						UsageStatsSettingsStore.jsonSetting.set(encoded)
 					}
 				} catch (e: CancellationException) {
 					throw e

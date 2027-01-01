@@ -127,7 +127,7 @@ fun FontTab() {
 								FileOutputStream(destFile).use { output -> input.copyTo(output) }
 							}
 							val fontName = fileName.substringBeforeLast(".")
-							UiSettingsStore.globalFont.set(ctx, fontName)
+							UiSettingsStore.globalFont.set(fontName)
 							refreshTrigger = (refreshTrigger + 1) % 1000
 							ctx.showToast("Font $fontName added!")
 						} catch (e: Exception) {
@@ -325,7 +325,7 @@ fun FontTab() {
 									}
 								} else {
 									scope.launch {
-										UiSettingsStore.globalFont.set(ctx, font)
+										UiSettingsStore.globalFont.set(font)
 									}
 								}
 							}
@@ -376,7 +376,7 @@ private fun FontRow(
 		Spacer(12.dp)
 		val fontFamily =
 			try {
-				fontNameToFont(font, ctx)
+				ctx.fontNameToFont(font)
 			} catch (_: Exception) {
 				FontFamily.Default
 			}

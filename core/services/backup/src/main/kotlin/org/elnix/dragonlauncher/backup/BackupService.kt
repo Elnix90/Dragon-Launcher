@@ -66,25 +66,25 @@ internal class BackupServiceIml(
 	override fun saveBackupStores(storeNames: Set<String>?) {
 		scope.launch {
 			if (storeNames == null) {
-				BackupSettingsStore.backupStores.reset(ctx)
+				BackupSettingsStore.backupStores.reset()
 			} else {
-				BackupSettingsStore.backupStores.set(ctx, storeNames)
+				BackupSettingsStore.backupStores.set(storeNames)
 			}
 		}
 	}
 
 	override fun resetBackupStores() {
 		scope.launch {
-			BackupSettingsStore.resetAll(ctx)
+			BackupSettingsStore.resetAll()
 		}
 	}
 
 	private suspend fun performBackup() {
-		if (!BackupSettingsStore.autoBackupEnabled.get(ctx)) {
+		if (!BackupSettingsStore.autoBackupEnabled.get()) {
 			logV(BACKUP_TAG) { "Auto-backup disabled" }
 			return
 		}
-		val uriString = BackupSettingsStore.autoBackupUri.get(ctx)
+		val uriString = BackupSettingsStore.autoBackupUri.get()
 		if (uriString.isBlank()) {
 			logW(BACKUP_TAG) { "No backup URI set" }
 			return
@@ -97,7 +97,7 @@ internal class BackupServiceIml(
 		}
 		val selectedStores =
 			BackupSettingsStore.backupStores
-				.get(ctx)
+				.get()
 				.takeIf { it.isNotEmpty() }
 				?: backupableStores.mapTo(mutableSetOf()) { it.name }
 

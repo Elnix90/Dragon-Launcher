@@ -1,6 +1,5 @@
 package org.elnix.dragonlauncher.recents
 
-import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -24,7 +23,6 @@ interface RecentsService {
 }
 
 internal class RecentsServiceImpl(
-	private val ctx: Context,
 	private val applicationRepository: AppRepository
 ) : RecentsService {
 	private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -39,7 +37,7 @@ internal class RecentsServiceImpl(
 
 	private suspend fun loadRecentlyUsedApps() =
 		withContext(Dispatchers.IO) {
-			val json = DrawerSettingsStore.recentlyUsedPackages.get(ctx)
+			val json = DrawerSettingsStore.recentlyUsedPackages.get()
 			if (json.isNotEmpty()) {
 				try {
 					recentlyUsedPackages.value = json.toList()
@@ -58,7 +56,7 @@ internal class RecentsServiceImpl(
 		val trimmed = current.take(maxStored)
 		recentlyUsedPackages.value = trimmed
 		scope.launch {
-			DrawerSettingsStore.recentlyUsedPackages.set(ctx, trimmed)
+			DrawerSettingsStore.recentlyUsedPackages.set(trimmed)
 		}
 	}
 

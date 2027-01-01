@@ -107,6 +107,7 @@ dependencies {
 	api(project(":core:services:swipe"))
 	implementation(project(":core:services:logs"))
 	implementation(project(":core:services:backup"))
+	implementation(project(":core:services:migration"))
 	implementation(project(":core:services:widgets"))
 	implementation(project(":core:services:lifecycle"))
 	implementation(project(":core:services:applaunch"))

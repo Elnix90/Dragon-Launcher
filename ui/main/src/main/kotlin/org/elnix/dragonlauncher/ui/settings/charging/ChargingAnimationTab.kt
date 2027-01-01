@@ -73,7 +73,7 @@ fun ChargingAnimationTab() {
 			resetText = stringResource(R.string.charging_animation_reset),
 			onReset = {
 				scope.launch {
-					ChargingAnimationSettingsStore.resetAll(ctx)
+					ChargingAnimationSettingsStore.resetAll()
 				}
 			}
 		) {

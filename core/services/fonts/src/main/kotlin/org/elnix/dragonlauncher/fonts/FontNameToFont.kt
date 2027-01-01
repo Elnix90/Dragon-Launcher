@@ -7,7 +7,7 @@ import org.elnix.dragonlauncher.base.theme.GoogleSansFlex
 import org.elnix.dragonlauncher.base.theme.JetBrainsMono
 import java.io.File
 
-fun fontNameToFont(name: String, ctx: Context): FontFamily {
+fun Context.fontNameToFont(name: String): FontFamily {
 	if (name.isBlank()) return FontFamily.Default
 
 	val cleanName = name.substringBefore(" (")
@@ -24,7 +24,7 @@ fun fontNameToFont(name: String, ctx: Context): FontFamily {
 		}
 	if (base != null) return base
 	try {
-		val extDir = File(ctx.getExternalFilesDir(null), "fonts")
+		val extDir = File(getExternalFilesDir(null), "fonts")
 		val ttf = File(extDir, "$cleanName.ttf")
 		val otf = File(extDir, "$cleanName.otf")
 		val fontFile =

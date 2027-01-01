@@ -13,10 +13,10 @@ interface FontService {
 internal class FontServiceImpl(
 	private val ctx: Context
 ) : FontService {
-	private val globalFontNameFlow = UiSettingsStore.globalFont.flow(ctx)
+	private val globalFontNameFlow = UiSettingsStore.globalFont.flow()
 
 	override val fontFamily: Flow<FontFamily> =
 		globalFontNameFlow.map { fontName ->
-			fontNameToFont(fontName, ctx)
+			ctx.fontNameToFont(fontName)
 		}
 }

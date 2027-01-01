@@ -22,7 +22,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -168,7 +167,7 @@ import org.elnix.dragonlauncher.ui.warning.GoogleWarningReminder
 import kotlin.math.absoluteValue
 import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalGridApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @SuppressLint("LocalContextGetResourceValueCall")
 @SettingScreen(NavigationRoute.Settings::class)
 @Composable
@@ -206,7 +205,7 @@ fun SettingsScreen(
 		resetText = stringResource(R.string.every_setting_will_return_to_its_default_state_this_cannot_be_undone_the_app_will_kill_itself),
 		onReset = {
 			scope.launch {
-				clearAllData(ctx)
+				clearAllData()
 				closeApp(ctx as ComponentActivity)
 			}
 		},

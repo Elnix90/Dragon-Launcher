@@ -9,7 +9,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.github.elnix90.annotations.SettingScreen
 import io.github.elnix90.runtime.asMutableState
@@ -35,7 +34,6 @@ import org.elnix.dragonlauncher.ui.helpers.settings.SettingsScaffold
 @SettingScreen(NavigationRoute.AppDisplay::class)
 @Composable
 fun AppDisplayTab(pointsViewModel: PointsViewModel = activityViewModel()) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	var showPreview by remember { mutableStateOf(false) }
@@ -48,7 +46,7 @@ fun AppDisplayTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 		onReset = {
 			showPreview = false
 			scope.launch {
-				UiSettingsStore.resetAll(ctx)
+				UiSettingsStore.resetAll()
 			}
 		}
 	) {
@@ -68,12 +66,12 @@ fun AppDisplayTab(pointsViewModel: PointsViewModel = activityViewModel()) {
 				icon = R.drawable.visibility
 			) { showPreview = it }
 
-			Setting(UiSettingsStore.pointPreviewMode) {
+			Setting(UiSettingsStore.pointPreviewMode, desc = {
 				when (it) {
 					New -> stringResource(R.string.point_preview_mode_new)
 					Legacy -> stringResource(R.string.point_preview_mode_legacy)
 				}
-			}
+			})
 			val mode by UiSettingsStore.pointPreviewMode.asState()
 
 			Setting(UiSettingsStore.showLaunchingAppLabel)

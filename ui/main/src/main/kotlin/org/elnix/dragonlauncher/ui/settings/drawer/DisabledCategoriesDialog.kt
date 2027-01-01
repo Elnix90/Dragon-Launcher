@@ -16,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.elnix90.runtime.asState
@@ -29,7 +28,6 @@ import org.elnix.dragonlauncher.settings.stores.map.DrawerSettingsStore
 fun DisabledCategoriesDialog(
 	onDismiss: () -> Unit
 ) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 	val disabledCategories by DrawerSettingsStore.disabledSystemCategories.asState()
 
@@ -66,7 +64,7 @@ fun DisabledCategoriesDialog(
 										disabledCategories - category.name
 									}
 								scope.launch {
-									DrawerSettingsStore.disabledSystemCategories.set(ctx, newDisabled)
+									DrawerSettingsStore.disabledSystemCategories.set(newDisabled)
 								}
 							}
 						)

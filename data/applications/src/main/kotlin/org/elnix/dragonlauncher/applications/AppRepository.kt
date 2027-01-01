@@ -382,9 +382,9 @@ internal class AppRepositoryImpl(
 		getAllApps().map { apps ->
 			val allFinal = mutableSetOf<Application>()
 
-			for ((_, type, appIds1, removedAppIds1) in workspaces) {
-				val appIds = appIds1 ?: emptySet()
-				val removedAppIds = removedAppIds1 ?: emptySet()
+			for ((_, type, appIds, removedAppIds) in workspaces) {
+				val appIds = appIds ?: emptySet()
+				val removedAppIds = removedAppIds ?: emptySet()
 
 				val workspaceFiltered =
 					when (workspaceViewMode) {
@@ -454,10 +454,8 @@ internal class AppRepositoryImpl(
 		}
 
 	private val searchAllWorkspacesOnlyWhenFirstCharIs =
-		DrawerSettingsStore.searchAllWorkspacesOnlyWhenFirstCharIs.flow(
-			ctx
-		)
-	private val disableAutoLaunchWhenFirstCharIs = DrawerSettingsStore.disableAutoLaunchWhenFirstCharIs.flow(ctx)
+		DrawerSettingsStore.searchAllWorkspacesOnlyWhenFirstCharIs.flow()
+	private val disableAutoLaunchWhenFirstCharIs = DrawerSettingsStore.disableAutoLaunchWhenFirstCharIs.flow()
 
 	@OptIn(ExperimentalCoroutinesApi::class)
 	override fun search(

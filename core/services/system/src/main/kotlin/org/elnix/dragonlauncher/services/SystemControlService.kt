@@ -160,14 +160,14 @@ class SystemControlService : AccessibilityService() {
 
 	private fun listenToSettingsChanges() {
 		serviceScope.launch {
-			val pkg = DebugSettingsStore.systemLauncherPackageName.get(this@SystemControlService)
+			val pkg = DebugSettingsStore.systemLauncherPackageName.get()
 			systemLauncher = pkg.ifBlank { null }
 			logD(ACCESSIBILITY_TAG) { "Launcher setting updated: $pkg" }
 		}
 
 		serviceScope.launch {
 			val enabled =
-				DebugSettingsStore.autoRaiseDragonOnSystemLauncher.get(this@SystemControlService)
+				DebugSettingsStore.autoRaiseDragonOnSystemLauncher.get()
 			autoRaiseEnabled = enabled
 			logD(ACCESSIBILITY_TAG) { "Auto-raise toggled: $enabled" }
 		}

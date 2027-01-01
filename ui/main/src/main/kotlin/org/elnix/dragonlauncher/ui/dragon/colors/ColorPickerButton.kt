@@ -25,7 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import io.github.elnix90.core.objects.EnumSettingObject
+import io.github.elnix90.core.settings.Setting
 import io.github.elnix90.runtime.asMutableState
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.ColorPickerButtonAction
 import org.elnix.dragonlauncher.base.model.enumsui.toggle.ColorPickerButtonAction.Copy
@@ -39,7 +39,7 @@ import org.elnix.dragonlauncher.ktx.toHexWithAlpha
 
 @Composable
 fun ColorPickerButton(
-	button: EnumSettingObject<ColorPickerButtonAction>,
+	button: Setting<ColorPickerButtonAction>,
 	enabled: Boolean,
 	currentColor: Color?,
 	defaultColor: Color?,

@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import io.github.elnix90.logging.logD
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.shared.ui.dragon.components.DragonGroupScope
@@ -18,7 +17,6 @@ import org.elnix.dragonlauncher.ui.helpers.ShapeRow
 
 @Composable
 fun DragonGroupScope.DrawerIconShapePicker() {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	val iconShape by DrawerSettingsStore.iconShape.asState()
@@ -28,7 +26,7 @@ fun DragonGroupScope.DrawerIconShapePicker() {
 	ShapeRow(
 		selected = iconShape,
 		resetEnabled = iconShape != DrawerSettingsStore.iconShape.default,
-		onReset = { scope.launch { DrawerSettingsStore.iconShape.reset(ctx) } }
+		onReset = { scope.launch { DrawerSettingsStore.iconShape.reset() } }
 	) { showShapePickerDialog = true }
 
 	if (showShapePickerDialog) {
@@ -38,7 +36,7 @@ fun DragonGroupScope.DrawerIconShapePicker() {
 		) {
 			logD(SHAPES_TAG) { "Picked: $it" }
 			scope.launch {
-				DrawerSettingsStore.iconShape.set(ctx, it)
+				DrawerSettingsStore.iconShape.set(it)
 			}
 		}
 	}

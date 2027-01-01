@@ -2,9 +2,9 @@ package org.elnix.dragonlauncher.settings.stores.map
 
 import io.github.elnix90.annotations.SettingKey
 import io.github.elnix90.annotations.SettingsStore
-import io.github.elnix90.core.objects.boolean
-import io.github.elnix90.core.objects.string
-import io.github.elnix90.core.objects.stringSet
+import io.github.elnix90.core.settings.boolean
+import io.github.elnix90.core.settings.string
+import io.github.elnix90.core.settings.stringSet
 import io.github.elnix90.core.stores.MapSettingsStore
 import org.elnix.dragonlauncher.i18n.R
 
@@ -35,7 +35,7 @@ object BackupSettingsStore : MapSettingsStore() {
 			default = emptySet()
 		)
 
-	// TODO ( after  3.0.0 ) - Bruh
+	// TODO ( after  3.0.0 ) - Bruh * 2
 //    @SettingKey
 //    val numberOfBackupsToKeep = int(
 //        default = 2,

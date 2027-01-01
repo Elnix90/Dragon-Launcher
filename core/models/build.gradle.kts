@@ -51,6 +51,7 @@ dependencies {
 	api(project(":core:services:icons"))
 	api(project(":core:services:fonts"))
 	api(project(":core:services:backup"))
+	api(project(":core:services:migration"))
 	api(project(":core:services:swipe"))
 	api(project(":core:services:colors"))
 	api(project(":core:services:points"))

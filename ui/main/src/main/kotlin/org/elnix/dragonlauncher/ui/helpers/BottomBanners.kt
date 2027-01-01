@@ -74,14 +74,14 @@ fun BottomBanners(currentRoute: NavKey) {
 			AnimatedVisibility(showSetAsDefaultBanner) {
 				SetDefaultLauncherBanner {
 					scope.launch {
-						PrivateSettingsStore.showSetDefaultLauncherBanner.set(ctx, false)
+						PrivateSettingsStore.showSetDefaultLauncherBanner.set(false)
 					}
 				}
 			}
 			AnimatedVisibility(showReselectAutoBackupFile) {
 				ReselectAutoBackupBanner {
 					scope.launch {
-						PrivateSettingsStore.showReselectBackupBanner.set(ctx, false)
+						PrivateSettingsStore.showReselectBackupBanner.set(false)
 					}
 				}
 			}

@@ -83,7 +83,7 @@ fun BehaviorTab(
 			resetText = stringResource(R.string.reset_behavior_tab),
 			onReset = {
 				scope.launch {
-					BehaviorSettingsStore.resetAll(ctx)
+					BehaviorSettingsStore.resetAll()
 				}
 			}
 		) {

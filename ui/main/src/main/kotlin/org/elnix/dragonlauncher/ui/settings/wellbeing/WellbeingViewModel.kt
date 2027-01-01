@@ -59,13 +59,13 @@ class WellbeingViewModel
 			viewModelScope.launch {
 				if (reminderMode == ReminderMode.Overlay && !canShowOverlay) {
 					if (reminderEnabled) {
-						WellbeingSettingsStore.reminderEnabled.set(application, false)
+						WellbeingSettingsStore.reminderEnabled.set(false)
 						// The toggle itself already showed the dialog in this case.
 						if (!pendingReminderEnable.value) showOverlayPermissionDialog.value = true
 					}
 				} else if (pendingReminderEnable.value && canShowOverlay) {
 					pendingReminderEnable.value = false
-					WellbeingSettingsStore.reminderEnabled.set(application, true)
+					WellbeingSettingsStore.reminderEnabled.set(true)
 				}
 			}
 		}
@@ -73,33 +73,33 @@ class WellbeingViewModel
 		fun onAddSocialMedia(allPackages: Set<String>, pausedApps: Set<String>) {
 			viewModelScope.launch {
 				val socialApps = knownSocialMediaApps.filter { it in allPackages }
-				WellbeingSettingsStore.pausedApps.set(application, pausedApps + socialApps)
+				WellbeingSettingsStore.pausedApps.set(pausedApps + socialApps)
 			}
 		}
 
 		fun onRemovePausedApp(packageName: String, pausedApps: Set<String>) {
 			viewModelScope.launch {
-				WellbeingSettingsStore.pausedApps.set(application, pausedApps - packageName)
+				WellbeingSettingsStore.pausedApps.set(pausedApps - packageName)
 			}
 		}
 
 		fun onAppPicked(packageName: String, pausedApps: Set<String>) {
 			viewModelScope.launch {
-				WellbeingSettingsStore.pausedApps.set(application, pausedApps + packageName)
+				WellbeingSettingsStore.pausedApps.set(pausedApps + packageName)
 				showAppPicker.value = false
 			}
 		}
 
 		fun onMultipleAppsPicked(packageNames: Set<String>, pausedApps: Set<String>) {
 			viewModelScope.launch {
-				WellbeingSettingsStore.pausedApps.set(application, pausedApps + packageNames)
+				WellbeingSettingsStore.pausedApps.set(pausedApps + packageNames)
 				showAppPicker.value = false
 			}
 		}
 
 		fun onResetSettings() {
 			viewModelScope.launch {
-				WellbeingSettingsStore.resetAll(application)
+				WellbeingSettingsStore.resetAll()
 			}
 		}
 	}

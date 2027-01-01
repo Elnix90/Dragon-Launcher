@@ -159,7 +159,7 @@ fun BackupTab(backupViewModel: BackupViewModel = activityViewModel()) {
 				// If the user disabled the backup, also remove the uri
 				if (!it) {
 					scope.launch {
-						BackupSettingsStore.autoBackupUri.reset(ctx)
+						BackupSettingsStore.autoBackupUri.reset()
 					}
 				}
 			}

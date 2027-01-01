@@ -22,8 +22,8 @@ extensions.configure<ApplicationExtension> {
 
 	defaultConfig {
 		applicationId = "org.elnix.dragonlauncher"
-		versionName = "4.7.6"
-		versionCode = 85
+		versionName = "4.8.0"
+		versionCode = 86
 	}
 
 	val hasSigningConfig =
@@ -120,6 +120,7 @@ dependencies {
 	implementation(project(":core:services:compat"))
 	implementation(project(":core:services:system"))
 	implementation(project(":core:services:backup"))
+	implementation(project(":core:services:migration"))
 	implementation(project(":core:services:points"))
 	implementation(project(":core:services:widgets"))
 	implementation(project(":core:services:recents"))

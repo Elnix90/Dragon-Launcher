@@ -47,7 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import io.github.elnix90.annotations.SettingScreen
-import io.github.elnix90.core.objects.ColorSettingObject
+import io.github.elnix90.core.settings.Setting
 import io.github.elnix90.runtime.asState
 import io.github.elnix90.runtime.asStateNull
 import io.github.elnix90.shared.ui.animation.bouncySpec
@@ -193,8 +193,6 @@ fun ColorSelectorTab() {
 	var showAllColorsValidation by remember { mutableStateOf(false) }
 	var showExitTestValidation by remember { mutableStateOf(false) }
 
-	val ctx = LocalContext.current
-
 	SettingsScaffold(
 		title = stringResource(R.string.color_selector),
 		helpText = stringResource(R.string.color_selector_text),
@@ -202,8 +200,8 @@ fun ColorSelectorTab() {
 		resetText = stringResource(R.string.reset_colors_tab),
 		onReset = {
 			scope.launch {
-				ColorSettingsStore.resetAll(ctx)
-				ColorModesSettingsStore.resetAll(ctx)
+				ColorSettingsStore.resetAll()
+				ColorModesSettingsStore.resetAll()
 			}
 		},
 		specialSettingsTitleContent = {
@@ -234,8 +232,8 @@ fun ColorSelectorTab() {
 							MoreOptions(
 								onClick = {
 									scope.launch {
-										ColorSettingsStore.backupColors(ctx)
-										ColorModesSettingsStore.colorTestMode.set(ctx, true)
+										ColorSettingsStore.backupColors()
+										ColorModesSettingsStore.colorTestMode.set(true)
 										navigator.onBack()
 									}
 								},
@@ -273,7 +271,7 @@ fun ColorSelectorTab() {
 						icon = R.drawable.opacity
 					) {
 						scope.launch {
-							ColorModesSettingsStore.defaultTheme.set(ctx, if (it) Amoled else Dark)
+							ColorModesSettingsStore.defaultTheme.set(if (it) Amoled else Dark)
 						}
 					}
 				}
@@ -435,7 +433,7 @@ fun ColorSelectorTab() {
 			onDismiss = { showResetValidation = false }
 		) {
 			scope.launch {
-				ColorSettingsStore.resetAll(ctx)
+				ColorSettingsStore.resetAll()
 				showResetValidation = false
 			}
 		}
@@ -447,7 +445,7 @@ fun ColorSelectorTab() {
 			onDismiss = { showRandomColorsValidation = false }
 		) {
 			scope.launch {
-				ColorSettingsStore.setAllRandomColors(ctx)
+				ColorSettingsStore.setAllRandomColors()
 				showRandomColorsValidation = false
 			}
 		}
@@ -464,7 +462,7 @@ fun ColorSelectorTab() {
 					onCancel = { showAllColorsValidation = false }
 				) {
 					scope.launch {
-						ColorSettingsStore.setAllSameColors(ctx, applyColor)
+						ColorSettingsStore.setAllSameColors(applyColor)
 						showAllColorsValidation = false
 					}
 				}
@@ -498,14 +496,14 @@ fun ColorSelectorTab() {
 				),
 			onDismiss = {
 				scope.launch {
-					ColorSettingsStore.restoreColors(ctx)
-					ColorModesSettingsStore.colorTestMode.set(ctx, false)
+					ColorSettingsStore.restoreColors()
+					ColorModesSettingsStore.colorTestMode.set(false)
 					showExitTestValidation = false
 				}
 			},
 			onValidate = {
 				scope.launch {
-					ColorModesSettingsStore.colorTestMode.set(ctx, false)
+					ColorModesSettingsStore.colorTestMode.set(false)
 					showExitTestValidation = false
 				}
 			}
@@ -516,7 +514,7 @@ fun ColorSelectorTab() {
 @Composable
 private fun DragonGroupScope.ColorsGroup(
 	expandableSectionState: ExpandableSectionState,
-	colors: List<ColorSettingObject>,
+	colors: List<Setting<Color>>,
 	examples: @Composable (ColumnScope.() -> Unit)? = null
 ) {
 	ExpandableSection(expandableSectionState) {
@@ -637,7 +635,7 @@ fun AppThemePicker(
 								background(MaterialTheme.colorScheme.surfaceDim)
 							}.clickable {
 								scope.launch {
-									ColorModesSettingsStore.defaultTheme.set(ctx, it)
+									ColorModesSettingsStore.defaultTheme.set(it)
 								}
 							}.padding(5.dp),
 					horizontalAlignment = Alignment.CenterHorizontally

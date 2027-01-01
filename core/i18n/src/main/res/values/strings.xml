@@ -1226,4 +1226,11 @@
     <string name="logs_help">Inspect and share the launcher logs. Enable logging, pick log levels, filter by tag and open or clear the log files.</string>
     <string name="settings_json_help">Read the raw JSON of your settings. Choose which stores to include, copy it, or export all keys while debugging.</string>
     <string name="debug_help">Developer tools and system overrides. Everything here is meant for troubleshooting, not for everyday use.</string>
+    <string name="migrating_settings">Migrating settings to the new database…</string>
+    <string name="migrate_to_database_title">Update settings format</string>
+    <string name="migrate_to_database_desc_forced">Welcome to this new version of Dragon! Your settings will be migrated to the new database format. Keep the app open for a moment. It is recommended to keep an old backup file in case of issues.</string>
+    <string name="migrating_settings_desc">Moving your settings from the old store to Room. Please wait.</string>
+    <string name="migrating_settings_desc_kidding">Just kidding, it doesn\'t take that long :)</string>
+    <string name="migration_complete">Migration completed</string>
+    <string name="migration_had_issues">Migration had issues</string>
 </resources>

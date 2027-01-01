@@ -30,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -46,7 +45,6 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 @SuppressLint("MutableCollectionMutableState")
 @Composable
 fun ToolbarsOrderDialog(onDismiss: () -> Unit) {
-	val ctx = LocalContext.current
 	val scope = rememberCoroutineScope()
 
 	val showSearchBar by DrawerSettingsStore.showSearchBar.asState()
@@ -88,7 +86,7 @@ fun ToolbarsOrderDialog(onDismiss: () -> Unit) {
 				onCancel = onDismiss
 			) {
 				scope.launch {
-					DrawerSettingsStore.toolbarsOrder.set(ctx, toolbarItems)
+					DrawerSettingsStore.toolbarsOrder.set(toolbarItems)
 				}
 				onDismiss()
 			}
@@ -159,11 +157,11 @@ fun ToolbarsOrderDialog(onDismiss: () -> Unit) {
 											scope.launch {
 												when (item) {
 													DrawerToolbar.RecentlyUsed -> {
-														DrawerSettingsStore.showRecentlyUsedApps.set(ctx, !showRecentlyUsedApps)
+														DrawerSettingsStore.showRecentlyUsedApps.set(!showRecentlyUsedApps)
 													}
 
 													else -> {
-														DrawerSettingsStore.showSearchBar.set(ctx, !showSearchBar)
+														DrawerSettingsStore.showSearchBar.set(!showSearchBar)
 													}
 												}
 											}
