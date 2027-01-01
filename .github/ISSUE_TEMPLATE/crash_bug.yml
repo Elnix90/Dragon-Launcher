@@ -1,6 +1,5 @@
 name: Crash Bug Report
 description: Report crash bug
-title: ""
 labels: [ "CRASH" ]
 body:
   - type: checkboxes
