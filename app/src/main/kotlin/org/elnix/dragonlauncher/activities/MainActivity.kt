@@ -83,8 +83,6 @@ class MainActivity :
 	companion object {
 		private var appWidgetsHost: AppWidgetHost? = null
 		private const val REQUEST_WIDGET_CONFIG = 1001
-
-		private var offScreenTimeout: Int? = null
 	}
 
 	val appWidgetHost: AppWidgetHost by lazy {
@@ -375,11 +373,6 @@ class MainActivity :
 					}
 
 					val keepScreenOn by BehaviorSettingsStore.keepScreenOn.asState()
-
-					val offScreenTimeout by BehaviorSettingsStore.offScreenTimeout.asState()
-					LaunchedEffect(offScreenTimeout) {
-						Companion.offScreenTimeout = offScreenTimeout
-					}
 
 					val window = this@MainActivity.window
 

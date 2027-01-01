@@ -41,7 +41,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import io.github.elnix90.logging.logD
@@ -160,6 +159,7 @@ fun MainAppUi(
 	appLaunchViewModel: AppLaunchViewModel = activityViewModel(),
 	shizukuViewModel: ShizukuViewModel = activityViewModel(),
 	swipeViewModel: SwipeViewModel = activityViewModel(),
+	mainAppUiViewModel: MainAppUiViewModel = activityViewModel(),
 	onBindCustomWidget: (Int, ComponentName, nestId: Int) -> Unit,
 	onResetWidgetSize: (id: Int, widgetId: Int) -> Unit,
 	onRemoveWidget: (Widget) -> Unit
@@ -180,7 +180,7 @@ fun MainAppUi(
 
 	val homeAction by BehaviorSettingsStore.homeAction.asState()
 
-	val backStack = rememberNavBackStack(NavigationRoute.Main)
+	val backStack = mainAppUiViewModel.backStack
 
 	// Forced to use a state here, to make compose react to the changes, especially the hole events handles
 	val currentRoute: NavKey by produceState<NavKey>(initialValue = NavigationRoute.Main, backStack.lastOrNull()) {
@@ -247,17 +247,17 @@ fun MainAppUi(
 			}
 		}
 
-	val lastInteraction by lifecycleService.lastInteraction.asState()
+	val offScreenTimeout by BehaviorSettingsStore.offScreenTimeout.asState()
 	DisposableEffect(lifecycleOwner) {
 		val observer =
 			LifecycleEventObserver { _, event ->
 				if (event == Lifecycle.Event.ON_RESUME) {
-					val offScreenUserTimeout = lastInteraction.takeIf { it != -1L }
+					val offScreenUserTimeout = offScreenTimeout.takeIf { it != -1 }
 
 					if (offScreenUserTimeout != null) {
 						val isInIgnoredRoutes = currentRoute.isIgnoredReturnScreen
 
-						val userHasExceededTimeout = lifecycleService.isTimeoutExceeded(offScreenUserTimeout)
+						val userHasExceededTimeout = lifecycleService.isTimeoutExceeded(offScreenUserTimeout.toLong())
 
 						if (!isInIgnoredRoutes && userHasExceededTimeout) {
 							navigator.popBackMainScreen()
